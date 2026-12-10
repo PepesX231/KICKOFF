@@ -44,11 +44,11 @@
 
     <style>
       /* ======================================================================
-         AI Kickoff — Official Hamster Hub Holiday Landing Page (v19)
+         AI Kickoff — Official Hamster Hub Holiday Landing Page (v20)
          - Official Hamster Hub December Timeline mascot art style (native alpha)
          - Multi-layer parallax winter landscape with seamless misty snow slopes
          - Simple, silky GPU-composited motion (emil-design-eng / ui-animation)
-         - Gentle 12s sequential light-wave across hanging ornament cards
+         - Clean single-border hanging ornament wave + real classroom vibe video
          - Strict 1-Page No-Scroll (100dvh) + Hamster Hub iframe handoff ready
          ====================================================================== */
 
@@ -417,13 +417,11 @@
         --tag-accent: #e04656;
         --tag-accent-2: #bd2334;
         --tag-accent-ink: #b11f2e;
-        --tag-lip: #e37380;
         --tag-border: #f3bcc4;
         --tag-tint: #ffedf0;
         --tag-dome-1: #ffd8e0;
         --tag-dome-2: #fff1f4;
         --tag-card-bg: linear-gradient(180deg, #ffffff 0%, #fffafb 62%, #fff1f4 100%);
-        --tag-glow: rgba(224, 70, 86, 0.38);
       }
 
       .nav-tag--2 {
@@ -432,13 +430,11 @@
         --tag-accent: #3d6ee3;
         --tag-accent-2: #2149a8;
         --tag-accent-ink: #1e439c;
-        --tag-lip: #7097ec;
         --tag-border: #bdd4fb;
         --tag-tint: #eaf2ff;
         --tag-dome-1: #cfe2ff;
         --tag-dome-2: #eef5ff;
         --tag-card-bg: linear-gradient(180deg, #ffffff 0%, #fafcff 62%, #edf4ff 100%);
-        --tag-glow: rgba(61, 110, 227, 0.38);
       }
 
       .nav-tag--3 {
@@ -447,13 +443,11 @@
         --tag-accent: #eda324;
         --tag-accent-2: #c97709;
         --tag-accent-ink: #8f5400;
-        --tag-lip: #ecb454;
         --tag-border: #f5d48e;
         --tag-tint: #fff4d8;
         --tag-dome-1: #ffe4a6;
         --tag-dome-2: #fff8e4;
         --tag-card-bg: linear-gradient(180deg, #ffffff 0%, #fffdf7 62%, #fff4d8 100%);
-        --tag-glow: rgba(237, 163, 36, 0.42);
       }
 
       .nav-tag--4 {
@@ -462,13 +456,11 @@
         --tag-accent: #7f6ce0;
         --tag-accent-2: #5844ad;
         --tag-accent-ink: #4f3da2;
-        --tag-lip: #9b8be8;
         --tag-border: #d1c7fb;
         --tag-tint: #f1ecff;
         --tag-dome-1: #ded4ff;
         --tag-dome-2: #f4f0ff;
         --tag-card-bg: linear-gradient(180deg, #ffffff 0%, #fcfbff 62%, #f1edff 100%);
-        --tag-glow: rgba(127, 108, 224, 0.38);
       }
 
       .nav-tag:hover,
@@ -477,18 +469,18 @@
         z-index: 10;
       }
 
-      /* Silky Satin Cord + Soft Descending Light Droplet on Wave */
+      /* Silky Satin Cord + Soft Descending Pure-White Light Droplet on Wave */
       .nav-tag__cord {
         position: relative;
-        width: 2.5px;
+        width: 2px;
         border-radius: 999px;
         background: linear-gradient(
           180deg,
-          rgba(255, 255, 255, 0.22) 0%,
-          var(--tag-border) 42%,
-          var(--tag-accent) 100%
+          rgba(255, 255, 255, 0.25) 0%,
+          var(--tag-border) 55%,
+          var(--tag-border) 100%
         );
-        opacity: 0.88;
+        opacity: 0.9;
         transition: opacity 360ms ease;
       }
 
@@ -497,18 +489,16 @@
         position: absolute;
         left: 50%;
         top: 0;
-        width: 5px;
+        width: 4px;
         height: 100%;
         border-radius: 999px;
         background: linear-gradient(
           180deg,
           rgba(255, 255, 255, 0) 0%,
-          rgba(255, 255, 255, 0) 26%,
-          rgba(255, 255, 255, 0.96) 66%,
-          var(--tag-accent) 88%,
+          rgba(255, 255, 255, 0) 28%,
+          rgba(255, 255, 255, 0.96) 68%,
           rgba(255, 255, 255, 0) 100%
         );
-        filter: drop-shadow(0 0 6px var(--tag-glow));
         opacity: 0;
         transform: translate3d(-50%, -62%, 0);
         pointer-events: none;
@@ -520,11 +510,11 @@
         left: 50%;
         top: 52%;
         transform: translate(-50%, -50%);
-        width: 6px;
-        height: 6px;
+        width: 5px;
+        height: 5px;
         border-radius: 50%;
-        background: radial-gradient(circle at 35% 35%, #ffffff 0%, var(--tag-dome-1) 60%, var(--tag-accent) 100%);
-        box-shadow: 0 0 6px var(--tag-glow);
+        background: #ffffff;
+        box-shadow: 0 1px 4px rgba(28, 48, 98, 0.16);
         transition: transform 360ms var(--ease-smooth);
       }
 
@@ -537,7 +527,7 @@
       }
 
       .nav-tag.is-wave .nav-tag__cord::after {
-        transform: translate(-50%, -50%) scale(1.25);
+        transform: translate(-50%, -50%) scale(1.22);
       }
 
       .nav-tag--1 .nav-tag__cord,
@@ -550,19 +540,17 @@
         height: clamp(54px, 7vh, 88px);
       }
 
-      /* Enchanted Storybook Christmas Ornament Charm Card (Poised, Silky Transitions) */
+      /* Enchanted Storybook Christmas Ornament Charm Card (Single Clean Border, Zero Halo Stack) */
       .nav-tag__card {
         position: relative;
         min-width: 152px;
         padding: 16px 14px 12px;
         border-radius: 24px;
         background: var(--tag-card-bg);
-        border: 2px solid var(--tag-border);
+        border: 1.5px solid rgba(255, 255, 255, 0.96);
         box-shadow:
-          0 6px 0 var(--tag-lip),
-          0 16px 30px rgba(28, 48, 98, 0.14),
-          inset 0 2px 0 rgba(255, 255, 255, 0.98),
-          inset 0 0 0 3px rgba(255, 255, 255, 0.6);
+          0 4px 0 var(--tag-border),
+          0 12px 24px rgba(28, 48, 98, 0.11);
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -570,8 +558,7 @@
         transform-origin: top center;
         transition:
           transform var(--dur-wave-out) var(--ease-smooth),
-          box-shadow var(--dur-wave-out) var(--ease-smooth),
-          border-color 420ms ease;
+          box-shadow var(--dur-wave-out) var(--ease-smooth);
       }
 
       /* Pastel Satin Ribbon Bow & Golden Eyelet Clasp Welded to Card Top */
@@ -585,7 +572,7 @@
         display: block;
         z-index: 4;
         pointer-events: none;
-        filter: drop-shadow(0 3px 5px rgba(24, 44, 92, 0.16));
+        filter: drop-shadow(0 3px 5px rgba(24, 44, 92, 0.15));
         transition: transform 420ms var(--ease-smooth);
       }
 
@@ -593,7 +580,7 @@
       .nav-tag__fx {
         position: absolute;
         inset: 0;
-        border-radius: 22px;
+        border-radius: 22.5px;
         overflow: hidden;
         pointer-events: none;
         z-index: 1;
@@ -633,17 +620,16 @@
         opacity: 0.78;
       }
 
-      /* GPU-Composited Silky Diagonal Glass Specular Sheen */
+      /* GPU-Composited Pure-White Diagonal Glass Specular Sheen */
       .nav-tag__fx::after {
         content: '';
         position: absolute;
         inset: 0;
-        width: 76%;
+        width: 72%;
         background: linear-gradient(
           112deg,
           rgba(255, 255, 255, 0) 0%,
-          rgba(255, 255, 255, 0.78) 48%,
-          rgba(255, 248, 224, 0.32) 62%,
+          rgba(255, 255, 255, 0.72) 50%,
           rgba(255, 255, 255, 0) 100%
         );
         transform: translate3d(-165%, 0, 0);
@@ -652,7 +638,7 @@
       }
 
       .nav-tag.is-wave .nav-tag__fx::after {
-        animation: cardSpecularSweep 760ms var(--ease-out) 120ms both;
+        animation: cardSpecularSweep 740ms var(--ease-out) 110ms both;
       }
 
       @media (hover: hover) and (pointer: fine) {
@@ -663,40 +649,34 @@
         .nav-tag:hover .nav-tag__card {
           transition:
             transform var(--dur-ui) var(--ease-out) 0ms,
-            box-shadow var(--dur-ui) var(--ease-out) 0ms,
-            border-color 200ms ease 0ms;
-          transform: translate3d(0, -5px, 0) scale(1.018);
-          border-color: var(--tag-accent);
+            box-shadow var(--dur-ui) var(--ease-out) 0ms;
+          transform: translate3d(0, -6px, 0) scale(1.015);
           box-shadow:
-            0 9px 0 var(--tag-lip),
-            0 20px 36px rgba(24, 46, 98, 0.17),
-            0 0 22px var(--tag-glow),
-            inset 0 2px 0 rgba(255, 255, 255, 1);
+            0 4px 0 var(--tag-border),
+            0 18px 34px rgba(28, 48, 98, 0.16);
         }
 
         .nav-tag:hover .nav-tag__bow {
           transition-duration: var(--dur-ui);
           transition-delay: 0ms;
-          transform: translateX(-50%) scale(1.06);
+          transform: translateX(-50%) scale(1.05);
         }
 
         .nav-tag:hover .nav-tag__spark {
           transition-duration: var(--dur-ui);
           transition-delay: 0ms;
-          transform: scale(1.16) rotate(12deg);
+          transform: scale(1.14) rotate(12deg);
           opacity: 1;
         }
 
         .nav-tag:hover .nav-tag__fx::after {
-          animation: cardSpecularSweep 660ms var(--ease-out) both;
+          animation: cardSpecularSweep 640ms var(--ease-out) both;
         }
 
         .nav-tag:hover .nav-tag__cta {
-          transition-duration: var(--dur-ui);
+          transition-duration: 180ms;
           transition-delay: 0ms;
-          border-color: transparent;
           color: #ffffff;
-          box-shadow: 0 4px 12px var(--tag-glow);
         }
 
         .nav-tag:hover .nav-tag__cta::before {
@@ -713,56 +693,51 @@
       }
 
       .nav-tag:focus-visible .nav-tag__card {
-        transform: translate3d(0, -4px, 0) scale(1.016);
-        border-color: var(--tag-accent);
+        transform: translate3d(0, -5px, 0) scale(1.015);
+        outline: 2px solid var(--tag-accent);
+        outline-offset: 4px;
         box-shadow:
-          0 8px 0 var(--tag-lip),
-          0 18px 34px rgba(24, 46, 98, 0.17),
-          0 0 22px var(--tag-glow),
-          inset 0 2px 0 rgba(255, 255, 255, 1);
+          0 4px 0 var(--tag-border),
+          0 18px 32px rgba(28, 48, 98, 0.15);
       }
 
       .nav-tag:active .nav-tag__card {
         transition-duration: var(--dur-press);
         transition-delay: 0ms;
-        transform: translate3d(0, 2.5px, 0) scale(0.975);
+        transform: translate3d(0, 2px, 0) scale(0.975);
         box-shadow:
-          0 2px 0 var(--tag-lip),
-          0 6px 12px rgba(22, 38, 84, 0.14);
+          0 2px 0 var(--tag-border),
+          0 6px 12px rgba(22, 38, 84, 0.12);
       }
 
-      /* Simple, Silky Periodic Wave State (Cord Light -> Buoyant Lift + Sheen + Smooth Pill) */
+      /* Simple, Silky Periodic Wave State (Clean Lift + Pure Sheen + Smooth Borderless Pill) */
       .nav-tag.is-wave .nav-tag__card {
         transition:
           transform var(--dur-wave-in) var(--ease-out) 75ms,
-          box-shadow var(--dur-wave-in) var(--ease-out) 75ms,
-          border-color 360ms ease 75ms;
-        transform: translate3d(0, -5px, 0) scale(1.016);
-        border-color: var(--tag-accent);
+          box-shadow var(--dur-wave-in) var(--ease-out) 75ms;
+        transform: translate3d(0, -6px, 0) scale(1.015);
         box-shadow:
-          0 9px 0 var(--tag-lip),
-          0 20px 36px rgba(24, 46, 98, 0.17),
-          0 0 26px var(--tag-glow),
-          inset 0 2px 0 rgba(255, 255, 255, 1);
+          0 4px 0 var(--tag-border),
+          0 18px 34px rgba(28, 48, 98, 0.15);
       }
 
       .nav-tag.is-wave .nav-tag__bow {
         transition-delay: 75ms;
-        transform: translateX(-50%) scale(1.06);
+        transform: translateX(-50%) scale(1.05);
       }
 
       .nav-tag.is-wave .nav-tag__spark {
         transition-delay: 90ms;
-        transform: scale(1.18) rotate(12deg);
+        transform: scale(1.15) rotate(12deg);
         opacity: 1;
       }
 
       .nav-tag.is-wave .nav-tag__badge {
         transition-delay: 75ms;
-        transform: scale(1.05);
+        transform: scale(1.04);
       }
 
-      /* Jewel Enamel Icon Medallion with Crisp Snowy White Halo Ring */
+      /* Jewel Enamel Icon Medallion with Crisp Snowy White Ring (Clean Neutral Shadow) */
       .nav-tag__badge {
         position: relative;
         z-index: 3;
@@ -776,9 +751,8 @@
         margin-top: 4px;
         margin-bottom: 5px;
         box-shadow:
-          0 0 0 3.5px rgba(255, 255, 255, 0.96),
-          0 8px 18px var(--tag-glow),
-          inset 0 2px 0 rgba(255, 255, 255, 0.42);
+          0 0 0 3px rgba(255, 255, 255, 0.96),
+          0 6px 14px rgba(24, 44, 92, 0.14);
         transition: transform 420ms var(--ease-smooth);
       }
 
@@ -808,7 +782,7 @@
         white-space: nowrap;
       }
 
-      /* Explicit Action Micro-Pill (True GPU Opacity Gradient Crossfade — Zero Snap) */
+      /* Explicit Action Micro-Pill (Clean Borderless Pill + Pure GPU Opacity Fill) */
       .nav-tag__cta {
         position: relative;
         z-index: 2;
@@ -818,44 +792,39 @@
         display: inline-flex;
         align-items: center;
         gap: 4px;
-        padding: 3.5px 11px;
+        padding: 4px 12px;
         border-radius: var(--radius-pill);
         background: var(--tag-tint);
-        border: 1px solid var(--tag-border);
+        border: 0;
         color: var(--tag-accent-ink);
         font-family: var(--font-heading);
         font-size: 0.69rem;
         font-weight: 700;
         line-height: 1.3;
-        transition:
-          border-color 380ms ease,
-          color 340ms ease,
-          box-shadow 420ms var(--ease-smooth);
+        transition: color 220ms ease;
       }
 
       .nav-tag__cta::before {
         content: '';
         position: absolute;
-        inset: -1px;
+        inset: 0;
         border-radius: inherit;
         background: linear-gradient(135deg, var(--tag-accent) 0%, var(--tag-accent-2) 100%);
         opacity: 0;
         z-index: -1;
         pointer-events: none;
-        transition: opacity 420ms var(--ease-smooth);
+        transition: opacity 320ms var(--ease-smooth);
       }
 
       .nav-tag__cta svg {
         width: 11px;
         height: 11px;
-        transition: transform 380ms var(--ease-smooth);
+        transition: transform 340ms var(--ease-smooth);
       }
 
       .nav-tag.is-wave .nav-tag__cta {
         transition-delay: 85ms;
-        border-color: transparent;
         color: #ffffff;
-        box-shadow: 0 4px 12px var(--tag-glow);
       }
 
       .nav-tag.is-wave .nav-tag__cta::before {
@@ -869,9 +838,7 @@
       }
 
       .nav-tag:focus-visible .nav-tag__cta {
-        border-color: transparent;
         color: #ffffff;
-        box-shadow: 0 4px 12px var(--tag-glow);
       }
 
       .nav-tag:focus-visible .nav-tag__cta::before {
@@ -1342,6 +1309,7 @@
       .seg-btn:focus-visible,
       .sheet-close:focus-visible,
       .m-tag-btn:focus-visible,
+      .vibe-play-overlay:focus-visible,
       .nav-tag:focus-visible .nav-tag__card {
         outline: 3px solid var(--accent-blue);
         outline-offset: 3px;
@@ -2202,6 +2170,207 @@
         color: #6b470c;
       }
 
+      /* Tab 4: Vibe — Real Classroom Discord Video Showcase + Compact Highlights */
+      .vibe-showcase {
+        display: flex;
+        flex-direction: column;
+        gap: 13px;
+      }
+
+      .vibe-stage {
+        position: relative;
+        width: min(100%, calc(clamp(190px, 40vh, 344px) * 1.8028));
+        margin-inline: auto;
+        aspect-ratio: 1280 / 710;
+        border-radius: 20px;
+        overflow: hidden;
+        background: #0e1424;
+        border: 1px solid #dfe7f7;
+        box-shadow: 0 12px 28px rgba(20, 34, 72, 0.14);
+      }
+
+      .vibe-video {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: contain;
+        background: #0e1424;
+      }
+
+      .vibe-play-overlay {
+        position: absolute;
+        inset: 0;
+        border: 0;
+        padding: 14px;
+        background: linear-gradient(
+          180deg,
+          rgba(12, 18, 34, 0.34) 0%,
+          rgba(12, 18, 34, 0.16) 44%,
+          rgba(12, 18, 34, 0.56) 100%
+        );
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        cursor: pointer;
+        touch-action: manipulation;
+        color: #ffffff;
+        font-family: var(--font-heading);
+        transition: opacity 240ms var(--ease-out);
+      }
+
+      .vibe-play-overlay.is-hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .vibe-badge {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 5px 12px;
+        border-radius: var(--radius-pill);
+        background: rgba(16, 24, 46, 0.72);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        font-size: 0.76rem;
+        font-weight: 600;
+        color: #ffffff;
+      }
+
+      .vibe-badge__dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #3ee07a;
+        flex-shrink: 0;
+      }
+
+      .vibe-duration {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        padding: 4px 10px;
+        border-radius: var(--radius-pill);
+        background: rgba(16, 24, 46, 0.72);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        font-size: 0.75rem;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        color: rgba(255, 255, 255, 0.94);
+      }
+
+      .vibe-play-btn {
+        width: 62px;
+        height: 62px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.94);
+        color: var(--accent-violet);
+        display: grid;
+        place-items: center;
+        box-shadow: 0 12px 28px rgba(10, 16, 34, 0.34);
+        transition:
+          transform var(--dur-ui) var(--ease-out),
+          background-color var(--dur-ui) ease;
+      }
+
+      .vibe-play-btn svg {
+        width: 24px;
+        height: 24px;
+        margin-left: 3px;
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        .vibe-play-overlay:hover .vibe-play-btn {
+          transform: scale(1.07);
+          background: #ffffff;
+        }
+      }
+
+      .vibe-play-overlay:active .vibe-play-btn {
+        transition-duration: var(--dur-press);
+        transform: scale(0.95);
+      }
+
+      .vibe-play-hint {
+        padding: 5px 14px;
+        border-radius: var(--radius-pill);
+        background: rgba(16, 24, 46, 0.68);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: #ffffff;
+      }
+
+      .vibe-highlights {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .vibe-card {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding: 13px 14px;
+        border-radius: 18px;
+        background: var(--surface-soft);
+        border: 1px solid #e6eefc;
+      }
+
+      .vibe-card__head {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+
+      .vibe-card__icon {
+        width: 30px;
+        height: 30px;
+        border-radius: 10px;
+        background: #ffffff;
+        display: grid;
+        place-items: center;
+        color: var(--accent-blue);
+        flex-shrink: 0;
+        box-shadow: 0 2px 6px rgba(24, 46, 98, 0.08);
+      }
+
+      .vibe-card__icon--violet {
+        color: var(--accent-violet);
+      }
+
+      .vibe-card__icon--berry {
+        color: var(--accent-berry);
+      }
+
+      .vibe-card__icon svg {
+        width: 15px;
+        height: 15px;
+      }
+
+      .vibe-card__title {
+        font-family: var(--font-heading);
+        font-size: 0.84rem;
+        font-weight: 700;
+        line-height: 1.3;
+        color: var(--ink-primary);
+      }
+
+      .vibe-card__desc {
+        margin: 0;
+        font-size: 0.77rem;
+        font-weight: 400;
+        line-height: 1.48;
+        color: var(--ink-secondary);
+      }
+
       .sheet-foot {
         display: flex;
         align-items: center;
@@ -2400,7 +2569,7 @@
           gap: 4px;
           padding: 7px 4px 6px;
           border-radius: 14px;
-          border: 1.5px solid var(--m-border, #c5d8f8);
+          border: 1.5px solid rgba(255, 255, 255, 0.96);
           background: #ffffff;
           color: var(--ink-primary);
           font-family: var(--font-heading);
@@ -2409,26 +2578,24 @@
           cursor: pointer;
           touch-action: manipulation;
           box-shadow:
-            0 3px 0 var(--m-lip, #aec5ec),
-            0 6px 14px rgba(24, 46, 98, 0.1);
+            0 3px 0 var(--m-border, #c5d8f8),
+            0 6px 14px rgba(24, 46, 98, 0.09);
           transition:
             transform 380ms var(--ease-smooth),
-            border-color 340ms ease,
             box-shadow 380ms var(--ease-smooth);
         }
 
         .m-tag-btn:active {
           transition-duration: var(--dur-press);
           transform: translate3d(0, 2px, 0) scale(0.97);
-          box-shadow: 0 1px 0 var(--m-lip, #aec5ec);
+          box-shadow: 0 1px 0 var(--m-border, #c5d8f8);
         }
 
         .m-tag-btn.is-wave {
-          transform: translate3d(0, -3px, 0) scale(1.025);
-          border-color: var(--m-accent, var(--accent-blue));
+          transform: translate3d(0, -3px, 0) scale(1.02);
           box-shadow:
-            0 5px 0 var(--m-lip, #aec5ec),
-            0 8px 18px rgba(42, 74, 152, 0.18);
+            0 3px 0 var(--m-border, #c5d8f8),
+            0 10px 20px rgba(24, 46, 98, 0.14);
         }
 
         .m-tag-btn__badge {
@@ -2449,22 +2616,18 @@
         .m-tag-btn--berry {
           --m-accent: #e04656;
           --m-border: #f5c6cd;
-          --m-lip: #e36c79;
         }
         .m-tag-btn--blue {
           --m-accent: #3d6ee3;
           --m-border: #c5d9fc;
-          --m-lip: #6991ea;
         }
         .m-tag-btn--gold {
           --m-accent: #eda324;
           --m-border: #f7dda2;
-          --m-lip: #ebb24d;
         }
         .m-tag-btn--violet {
           --m-accent: #7f6ce0;
           --m-border: #d8d0fc;
-          --m-lip: #9584e6;
         }
       }
 
@@ -2562,6 +2725,26 @@
         .apple-split {
           grid-template-columns: 1fr;
           gap: 14px;
+        }
+
+        .vibe-stage {
+          width: 100%;
+          border-radius: 16px;
+        }
+
+        .vibe-highlights {
+          grid-template-columns: 1fr;
+          gap: 8px;
+        }
+
+        .vibe-play-btn {
+          width: 52px;
+          height: 52px;
+        }
+
+        .vibe-play-btn svg {
+          width: 20px;
+          height: 20px;
         }
       }
 
@@ -3478,8 +3661,6 @@
             '<svg class="tile-snow-rim" viewBox="0 0 700 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H700 V9 C662 14 624 8 580 11 C534 14 494 7 444 10 C392 13 356 8 306 11 C254 14 218 7 166 11 C116 15 80 9 38 13 C18 15 0 12 0 9 Z" fill="rgba(255,255,255,0.92)"/></svg>',
           leadBenefits:
             '<svg class="tile-snow-rim" viewBox="0 0 280 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H280 V9 C252 14 226 8 192 13 C158 18 136 10 100 16 C68 21 44 12 20 17 C8 19 0 16 0 12 Z" fill="rgba(255,255,255,0.94)"/></svg>',
-          leadVibe:
-            '<svg class="tile-snow-rim" viewBox="0 0 280 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H280 V13 C262 19 238 18 210 13 C182 8 158 16 124 12 C90 8 66 15 36 11 C18 8 0 12 0 8 Z" fill="rgba(255,255,255,0.94)"/></svg>',
         };
 
         const detailSheet = document.getElementById('detailSheet');
@@ -3649,7 +3830,90 @@
         let sheetCloseTimer = 0;
         let currentTabKey = null;
 
+        function pauseSheetMedia() {
+          sheetBody.querySelectorAll('video').forEach((vid) => {
+            try {
+              vid.pause();
+            } catch (err) {
+              // ignore media pause errors
+            }
+          });
+        }
+
+        function renderVibe() {
+          const cards = CONTENT.vibe
+            .map(
+              (item) =>
+                '<div class="vibe-card">' +
+                '<div class="vibe-card__head">' +
+                '<span class="vibe-card__icon vibe-card__icon--' +
+                escapeHtml(item.tone) +
+                '">' +
+                (ICONS[item.icon] || '') +
+                '</span>' +
+                '<span class="vibe-card__title">' +
+                escapeHtml(item.title) +
+                '</span>' +
+                '</div>' +
+                '<p class="vibe-card__desc">' +
+                escapeHtml(item.desc) +
+                '</p>' +
+                '</div>'
+            )
+            .join('');
+
+          return (
+            '<div class="vibe-showcase">' +
+            '<div class="vibe-stage">' +
+            '<video class="vibe-video" src="vid/vibe.mp4" poster="img/vibe-poster.jpg" playsinline preload="metadata" aria-label="คลิปบรรยากาศการเรียนจริงผ่าน Discord ของ Hamster Hub"></video>' +
+            '<button type="button" class="vibe-play-overlay" aria-label="เล่นคลิปบรรยากาศการเรียน">' +
+            '<span class="vibe-badge"><span class="vibe-badge__dot" aria-hidden="true"></span>บรรยากาศจริงใน ' +
+            escapeHtml(COURSE.platform) +
+            '</span>' +
+            '<span class="vibe-duration">0:36</span>' +
+            '<span class="vibe-play-btn" aria-hidden="true">' +
+            '<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="8 5 19 12 8 19 8 5"/></svg>' +
+            '</span>' +
+            '<span class="vibe-play-hint">กดเพื่อดูคลิปบรรยากาศในคลาส</span>' +
+            '</button>' +
+            '</div>' +
+            '<div class="vibe-highlights">' +
+            cards +
+            '</div>' +
+            '</div>'
+          );
+        }
+
+        function bindVibePlayer() {
+          const video = sheetBody.querySelector('.vibe-video');
+          const overlay = sheetBody.querySelector('.vibe-play-overlay');
+          if (!video || !overlay) return;
+
+          overlay.addEventListener('click', () => {
+            video.controls = true;
+            overlay.classList.add('is-hidden');
+            const p = video.play();
+            if (p && typeof p.catch === 'function') {
+              p.catch(() => {
+                video.controls = false;
+                overlay.classList.remove('is-hidden');
+              });
+            }
+          });
+
+          video.addEventListener('play', () => {
+            video.controls = true;
+            overlay.classList.add('is-hidden');
+          });
+
+          video.addEventListener('ended', () => {
+            video.controls = false;
+            overlay.classList.remove('is-hidden');
+          });
+        }
+
         function renderTabContent(key) {
+          pauseSheetMedia();
           if (key === 'overview') {
             sheetBody.innerHTML = renderOverview();
           } else if (key === 'schedule') {
@@ -3664,14 +3928,8 @@
               'img/art-gift.png?v=14'
             );
           } else {
-            sheetBody.innerHTML = renderSplitBlocks(
-              'บรรยากาศการเรียน',
-              'สนุก เป็นกันเอง สอนจับมือทำ',
-              'เรียนออนไลน์สดผ่าน ' + COURSE.platform + ' พี่ๆ คอยดูแลและตอบคำถามตลอด 2 ชั่วโมง',
-              CONTENT.vibe,
-              SNOW_RIMS.leadVibe,
-              'img/art-santahat.png?v=14'
-            );
+            sheetBody.innerHTML = renderVibe();
+            bindVibePlayer();
           }
           sheetBody.scrollTop = 0;
         }
@@ -3718,6 +3976,7 @@
           }
 
           currentTabKey = key;
+          pauseSheetMedia();
           sheetBody.classList.add('is-swapping');
           window.setTimeout(() => {
             renderTabContent(key);
@@ -3752,6 +4011,7 @@
 
         function closeSheet() {
           if (detailSheet.hidden) return;
+          pauseSheetMedia();
           detailSheet.classList.remove('is-open');
           window.clearTimeout(sheetCloseTimer);
           sheetCloseTimer = window.setTimeout(() => {
@@ -3761,6 +4021,10 @@
             lastTriggerEl.focus();
           }
         }
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) pauseSheetMedia();
+        });
 
         document.querySelectorAll('[data-open-sheet]').forEach((btn) => {
           btn.addEventListener('click', () => {
@@ -4097,9 +4361,9 @@
             clearWave();
             const isMobile = window.innerWidth <= 960;
             const targets = isMobile ? mobileTags : desktopTags;
-            // Non-uniform shrinking gaps (emil-choreograph): reads as one smooth wave, not a metronome
-            const delays = isMobile ? [0, 110, 200, 275] : [0, 165, 310, 435];
-            const holdMs = isMobile ? 760 : 1080;
+            // Clean passing wave across 1-2 adjacent cards at a time
+            const delays = isMobile ? [0, 130, 245, 345] : [0, 210, 400, 570];
+            const holdMs = isMobile ? 540 : 680;
 
             targets.forEach((el, idx) => {
               const tOn = window.setTimeout(() => {

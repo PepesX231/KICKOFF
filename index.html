@@ -44,10 +44,11 @@
 
     <style>
       /* ======================================================================
-         AI Kickoff — Official Hamster Hub Holiday Landing Page (v13)
+         AI Kickoff — Official Hamster Hub Holiday Landing Page (v17)
          - Official Hamster Hub December Timeline mascot art style (native alpha)
          - Multi-layer parallax winter landscape with seamless misty snow slopes
-         - Tactile 3D pressable hanging topic buttons, CTAs, and clean modal copy
+         - Crafted motion choreography (emil-design-eng / ui-animation standards)
+         - Vector aurora silk-ribbon wave + damped-pendulum ornament physics (12s)
          - Strict 1-Page No-Scroll (100dvh) + Hamster Hub iframe handoff ready
          ====================================================================== */
 
@@ -80,6 +81,15 @@
         --font-heading: 'Prompt', 'Noto Sans Thai', sans-serif;
         --font-body: 'Noto Sans Thai', 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif;
         --radius-pill: 999px;
+
+        /* Canonical Motion Tokens (Emil Kowalski / UI Animation Standards) */
+        --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+        --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+        --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+        --dur-press: 140ms;
+        --dur-ui: 200ms;
+        --dur-sheet-in: 260ms;
+        --dur-sheet-out: 180ms;
       }
 
       *,
@@ -286,12 +296,12 @@
       }
 
       .mascot-sprite--left {
-        animation: mascotBreathA 4.8s ease-in-out infinite;
+        animation: mascotBreathA 5.7s ease-in-out infinite;
         transform-origin: bottom center;
       }
 
       .mascot-sprite--right {
-        animation: mascotBreathB 5.2s ease-in-out infinite;
+        animation: mascotBreathB 6.9s ease-in-out infinite;
         transform-origin: bottom center;
       }
 
@@ -369,18 +379,19 @@
         pointer-events: none;
       }
 
-      /* Shooting Starlight Guiding Comet Overlay (Triggers Every 12s Toward the 4 Cards) */
+      /* Crisp Vector SVG Silk-Light Conduit Overlay (Triggers Every 12s Toward the 4 Cards) */
       .guide-stage {
         position: fixed;
         inset: 0;
         z-index: 8;
         width: 100%;
         height: 100%;
+        overflow: visible;
         pointer-events: none;
       }
 
       /* ======================================================================
-         Enchanted Frosted-Pastel Tactile Hanging Cards + 12s Guiding Wave
+         Enchanted Storybook Christmas Ornament Hanging Cards + 12s Silk Guide
          ====================================================================== */
 
       .hanging-nav {
@@ -398,16 +409,19 @@
         align-items: center;
         pointer-events: auto;
         cursor: pointer;
+        touch-action: manipulation;
         background: none;
         border: 0;
         padding: 0;
         text-align: center;
         font-family: inherit;
         outline: none;
+        transform-origin: top center;
       }
 
       .nav-tag--1 {
         left: clamp(20px, 3vw, 72px);
+        animation: ornamentDropIn 380ms var(--ease-out) 130ms both;
         --tag-accent: #e04656;
         --tag-accent-2: #bd2334;
         --tag-accent-ink: #b11f2e;
@@ -422,6 +436,7 @@
 
       .nav-tag--2 {
         left: clamp(180px, 14.8vw, 248px);
+        animation: ornamentDropIn 380ms var(--ease-out) 80ms both;
         --tag-accent: #3d6ee3;
         --tag-accent-2: #2149a8;
         --tag-accent-ink: #1e439c;
@@ -436,6 +451,7 @@
 
       .nav-tag--3 {
         right: clamp(180px, 14.8vw, 248px);
+        animation: ornamentDropIn 380ms var(--ease-out) 80ms both;
         --tag-accent: #eda324;
         --tag-accent-2: #c97709;
         --tag-accent-ink: #8f5400;
@@ -450,6 +466,7 @@
 
       .nav-tag--4 {
         right: clamp(20px, 3vw, 72px);
+        animation: ornamentDropIn 380ms var(--ease-out) 130ms both;
         --tag-accent: #7f6ce0;
         --tag-accent-2: #5844ad;
         --tag-accent-ink: #4f3da2;
@@ -480,7 +497,7 @@
           var(--tag-accent) 100%
         );
         opacity: 0.9;
-        transition: opacity 0.22s ease, filter 0.22s ease;
+        transition: opacity var(--dur-ui) ease;
       }
 
       .nav-tag__cord::after {
@@ -496,10 +513,8 @@
         box-shadow: 0 0 6px var(--tag-glow);
       }
 
-      .nav-tag:hover .nav-tag__cord,
       .nav-tag.is-beckon .nav-tag__cord {
         opacity: 1;
-        filter: drop-shadow(0 0 8px var(--tag-glow));
       }
 
       .nav-tag--1 .nav-tag__cord,
@@ -512,7 +527,7 @@
         height: clamp(54px, 7vh, 88px);
       }
 
-      /* Enchanted Storybook Christmas Ornament Charm Card */
+      /* Enchanted Storybook Christmas Ornament Charm Card (Poised at Rest) */
       .nav-tag__card {
         position: relative;
         min-width: 152px;
@@ -531,19 +546,9 @@
         gap: 3px;
         transform-origin: top center;
         transition:
-          transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-          box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-          border-color 0.22s ease;
-      }
-
-      .nav-tag--1 .nav-tag__card,
-      .nav-tag--3 .nav-tag__card {
-        animation: cardFloatA 4.6s ease-in-out infinite;
-      }
-
-      .nav-tag--2 .nav-tag__card,
-      .nav-tag--4 .nav-tag__card {
-        animation: cardFloatB 5.1s ease-in-out infinite;
+          transform var(--dur-ui) var(--ease-out),
+          box-shadow var(--dur-ui) var(--ease-out),
+          border-color var(--dur-ui) ease;
       }
 
       /* Pastel Satin Ribbon Bow & Golden Eyelet Clasp Welded to Card Top */
@@ -558,18 +563,10 @@
         z-index: 4;
         pointer-events: none;
         filter: drop-shadow(0 3px 5px rgba(24, 44, 92, 0.16));
-        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        transition: transform var(--dur-ui) var(--ease-out);
       }
 
-      .nav-tag:hover .nav-tag__bow {
-        transform: translateX(-50%) scale(1.1) rotate(-3deg);
-      }
-
-      .nav-tag.is-beckon .nav-tag__bow {
-        animation: bowWiggle 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
-      }
-
-      /* Inner Clipping Layer for Pastel Dome, Scalloped Snow Rim & Diagonal Shimmer */
+      /* Inner Clipping Layer for Pastel Dome, Scalloped Snow Rim & GPU Specular Sheen */
       .nav-tag__fx {
         position: absolute;
         inset: 0;
@@ -594,7 +591,7 @@
         position: absolute;
         z-index: 2;
         pointer-events: none;
-        transition: transform 0.28s ease, opacity 0.28s ease;
+        transition: transform var(--dur-ui) var(--ease-out), opacity var(--dur-ui) ease;
       }
 
       .nav-tag__spark--l {
@@ -613,83 +610,104 @@
         opacity: 0.78;
       }
 
-      .nav-tag:hover .nav-tag__spark,
-      .nav-tag.is-beckon .nav-tag__spark {
-        transform: scale(1.28) rotate(18deg);
-        opacity: 1;
-      }
-
-      /* Glossy Diagonal Pearl-Gold Shimmer Sweep */
+      /* GPU-Composited Diagonal Glass Specular Sheen (Transform Only — Zero Layout/Paint) */
       .nav-tag__fx::after {
         content: '';
         position: absolute;
-        top: 0;
-        left: -135%;
-        width: 82%;
-        height: 100%;
+        inset: 0;
+        width: 72%;
         background: linear-gradient(
-          110deg,
+          112deg,
           rgba(255, 255, 255, 0) 0%,
-          rgba(255, 255, 255, 0.88) 48%,
-          rgba(255, 245, 210, 0.42) 60%,
+          rgba(255, 255, 255, 0.85) 48%,
+          rgba(255, 248, 224, 0.36) 62%,
           rgba(255, 255, 255, 0) 100%
         );
-        transition: left 0.68s cubic-bezier(0.22, 1, 0.36, 1);
-      }
-
-      /* Expanding Guiding Ripple Ring */
-      .nav-tag__card::after {
-        content: '';
-        position: absolute;
-        inset: -4px;
-        border-radius: 27px;
-        border: 3px solid var(--tag-accent);
+        transform: translate3d(-160%, 0, 0);
         opacity: 0;
-        transform: scale(0.96);
         pointer-events: none;
       }
 
-      .nav-tag:hover .nav-tag__card,
+      .nav-tag.is-sheen .nav-tag__fx::after {
+        animation: cardSpecularSweep 580ms var(--ease-out) both;
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        .nav-tag:hover .nav-tag__cord {
+          opacity: 1;
+        }
+
+        .nav-tag:hover .nav-tag__card {
+          transform: translateY(-5px) scale(1.025);
+          border-color: var(--tag-accent);
+          box-shadow:
+            0 9px 0 var(--tag-lip),
+            0 20px 36px rgba(24, 46, 98, 0.18),
+            0 0 22px var(--tag-glow),
+            inset 0 2px 0 rgba(255, 255, 255, 1);
+        }
+
+        .nav-tag:hover .nav-tag__bow {
+          transform: translateX(-50%) scale(1.06);
+        }
+
+        .nav-tag:hover .nav-tag__spark {
+          transform: scale(1.18) rotate(12deg);
+          opacity: 1;
+        }
+
+        .nav-tag:hover .nav-tag__fx::after {
+          animation: cardSpecularSweep 560ms var(--ease-out) both;
+        }
+
+        .nav-tag:hover .nav-tag__cta {
+          background: linear-gradient(135deg, var(--tag-accent) 0%, var(--tag-accent-2) 100%);
+          border-color: transparent;
+          color: #ffffff;
+          box-shadow: 0 4px 10px var(--tag-glow);
+        }
+
+        .nav-tag:hover .nav-tag__cta svg {
+          transform: translateX(3px);
+        }
+      }
+
       .nav-tag:focus-visible .nav-tag__card {
-        animation-play-state: paused;
-        transform: translateY(-6px) scale(1.035);
+        transform: translateY(-4px) scale(1.02);
         border-color: var(--tag-accent);
         box-shadow:
-          0 9px 0 var(--tag-lip),
-          0 22px 38px rgba(24, 46, 98, 0.2),
+          0 8px 0 var(--tag-lip),
+          0 18px 34px rgba(24, 46, 98, 0.18),
+          0 0 22px var(--tag-glow),
+          inset 0 2px 0 rgba(255, 255, 255, 1);
+      }
+
+      .nav-tag:active .nav-tag__card {
+        transition-duration: var(--dur-press);
+        transform: translateY(3px) scale(0.97);
+        box-shadow:
+          0 2px 0 var(--tag-lip),
+          0 6px 12px rgba(22, 38, 84, 0.14);
+      }
+
+      /* Calm, Refined Silk-Light Arrival Highlight State */
+      .nav-tag.is-beckon .nav-tag__card {
+        border-color: var(--tag-accent);
+        box-shadow:
+          0 8px 0 var(--tag-lip),
+          0 18px 36px rgba(24, 46, 98, 0.18),
+          0 0 0 3px rgba(255, 255, 255, 0.85),
           0 0 28px var(--tag-glow),
           inset 0 2px 0 rgba(255, 255, 255, 1);
       }
 
-      .nav-tag:hover .nav-tag__fx::after,
-      .nav-tag:focus-visible .nav-tag__fx::after {
-        left: 148%;
+      .nav-tag.is-beckon .nav-tag__spark {
+        transform: scale(1.24) rotate(16deg);
+        opacity: 1;
       }
 
-      .nav-tag:active .nav-tag__card {
-        transform: translateY(4px) scale(0.99);
-        box-shadow:
-          0 1px 0 var(--tag-lip),
-          0 4px 10px rgba(22, 38, 84, 0.14);
-      }
-
-      /* Guiding Wave Beckon State (Triggered When Shooting Starlight Arrives) */
-      .nav-tag.is-beckon .nav-tag__card {
-        animation: cardBeckonPop 1.15s cubic-bezier(0.22, 1, 0.36, 1) both;
-        border-color: var(--tag-accent);
-        box-shadow:
-          0 9px 0 var(--tag-lip),
-          0 20px 36px rgba(24, 46, 98, 0.2),
-          0 0 32px var(--tag-glow),
-          inset 0 2px 0 rgba(255, 255, 255, 1);
-      }
-
-      .nav-tag.is-beckon .nav-tag__card::after {
-        animation: cardRippleRing 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      }
-
-      .nav-tag.is-beckon .nav-tag__fx::after {
-        left: 148%;
+      .nav-tag.is-beckon .nav-tag__badge {
+        transform: scale(1.06);
       }
 
       /* Jewel Enamel Icon Medallion with Crisp Snowy White Halo Ring */
@@ -709,17 +727,12 @@
           0 0 0 3.5px rgba(255, 255, 255, 0.96),
           0 8px 18px var(--tag-glow),
           inset 0 2px 0 rgba(255, 255, 255, 0.42);
-        transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+        transition: transform var(--dur-ui) var(--ease-out);
       }
 
       .nav-tag__badge svg {
         width: 21px;
         height: 21px;
-      }
-
-      .nav-tag:hover .nav-tag__badge,
-      .nav-tag.is-beckon .nav-tag__badge {
-        transform: scale(1.12) rotate(-6deg);
       }
 
       .nav-tag__title {
@@ -761,19 +774,18 @@
         font-weight: 700;
         line-height: 1.3;
         transition:
-          background-color 0.22s ease,
-          border-color 0.22s ease,
-          color 0.22s ease,
-          box-shadow 0.22s ease;
+          background-color var(--dur-ui) ease,
+          border-color var(--dur-ui) ease,
+          color var(--dur-ui) ease,
+          box-shadow var(--dur-ui) ease;
       }
 
       .nav-tag__cta svg {
         width: 11px;
         height: 11px;
-        transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+        transition: transform var(--dur-ui) var(--ease-out);
       }
 
-      .nav-tag:hover .nav-tag__cta,
       .nav-tag:focus-visible .nav-tag__cta,
       .nav-tag.is-beckon .nav-tag__cta {
         background: linear-gradient(135deg, var(--tag-accent) 0%, var(--tag-accent-2) 100%);
@@ -782,7 +794,6 @@
         box-shadow: 0 4px 10px var(--tag-glow);
       }
 
-      .nav-tag:hover .nav-tag__cta svg,
       .nav-tag:focus-visible .nav-tag__cta svg,
       .nav-tag.is-beckon .nav-tag__cta svg {
         transform: translateX(3px);
@@ -811,7 +822,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        animation: heroSlideDown 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+        animation: fadeIn 340ms var(--ease-out) both;
       }
 
       .brand-link {
@@ -829,18 +840,40 @@
           inset 0 0 0 1.5px rgba(255, 255, 255, 0.92);
         text-decoration: none;
         color: var(--ink-primary);
+        touch-action: manipulation;
         transition:
-          padding 0.36s cubic-bezier(0.22, 1, 0.36, 1),
-          background-color 0.28s ease,
-          box-shadow 0.28s ease,
-          transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+          padding 260ms var(--ease-out),
+          background-color var(--dur-ui) ease,
+          box-shadow var(--dur-ui) ease,
+          transform var(--dur-press) var(--ease-out);
       }
 
-      .brand-link.is-pulse {
-        animation: brandPulseHalo 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+      .brand-link:active {
+        transform: scale(0.97);
       }
 
-      .brand-link:hover,
+      @media (hover: hover) and (pointer: fine) {
+        .brand-link:hover {
+          padding: 5px 20px 5px 6px;
+          background: rgba(255, 255, 255, 0.96);
+          box-shadow:
+            0 12px 30px rgba(24, 46, 94, 0.18),
+            0 0 0 2px rgba(38, 81, 181, 0.24),
+            inset 0 0 0 1.5px rgba(255, 255, 255, 1);
+          transform: translateY(-1px);
+        }
+
+        .brand-link:hover .brand-logo {
+          transform: scale(0.94);
+        }
+
+        .brand-link:hover .brand-wordmark {
+          max-width: 170px;
+          opacity: 1;
+          margin-left: 10px;
+        }
+      }
+
       .brand-link:focus-visible {
         padding: 5px 20px 5px 6px;
         background: rgba(255, 255, 255, 0.96);
@@ -848,7 +881,6 @@
           0 12px 30px rgba(24, 46, 94, 0.18),
           0 0 0 2px rgba(38, 81, 181, 0.24),
           inset 0 0 0 1.5px rgba(255, 255, 255, 1);
-        transform: translateY(-1px);
       }
 
       .brand-logo {
@@ -857,12 +889,11 @@
         border-radius: 50%;
         object-fit: contain;
         flex-shrink: 0;
-        transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+        transition: transform 240ms var(--ease-out);
       }
 
-      .brand-link:hover .brand-logo,
       .brand-link:focus-visible .brand-logo {
-        transform: scale(0.92) rotate(-6deg);
+        transform: scale(0.94);
       }
 
       .brand-wordmark {
@@ -878,12 +909,11 @@
         letter-spacing: -0.015em;
         color: var(--ink-primary);
         transition:
-          max-width 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-          opacity 0.26s ease 0.06s,
-          margin-left 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+          max-width 260ms var(--ease-out),
+          opacity 200ms ease 40ms,
+          margin-left 260ms var(--ease-out);
       }
 
-      .brand-link:hover .brand-wordmark,
       .brand-link:focus-visible .brand-wordmark {
         max-width: 170px;
         opacity: 1;
@@ -902,7 +932,6 @@
         text-align: center;
         padding-bottom: clamp(8px, 2vh, 26px);
         min-height: 0;
-        will-change: transform;
       }
 
       .gift-editorial {
@@ -911,7 +940,7 @@
         justify-content: center;
         gap: 12px;
         margin-bottom: clamp(8px, 1.3vh, 14px);
-        animation: heroSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+        animation: fadeIn 340ms var(--ease-out) both;
       }
 
       .gift-flourish {
@@ -942,7 +971,7 @@
         display: flex;
         justify-content: center;
         width: 100%;
-        animation: titlePopIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+        animation: titlePopIn 420ms var(--ease-out) both;
       }
 
       .title-artwork {
@@ -953,7 +982,6 @@
         filter: drop-shadow(0 16px 28px rgba(28, 46, 94, 0.22));
         user-select: none;
         -webkit-user-drag: none;
-        animation: titleFloat 5.2s ease-in-out 0.8s infinite;
       }
 
       .ribbon-banner {
@@ -974,7 +1002,7 @@
         );
         filter: drop-shadow(0 6px 0 rgba(178, 204, 246, 0.8))
           drop-shadow(0 16px 26px rgba(28, 52, 108, 0.14));
-        animation: heroSlideUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
+        animation: heroSlideUp 380ms var(--ease-out) 60ms both;
       }
 
       .ribbon-banner::before {
@@ -1005,23 +1033,37 @@
         align-items: center;
         justify-content: center;
         gap: 16px;
-        animation: heroSlideUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+        animation: heroSlideUp 360ms var(--ease-out) 110ms both;
       }
 
       /* Primary 3D Raised Berry CTA Button with Seamless Snow Cap */
       .btn-cta-wrap {
         position: relative;
         display: inline-flex;
-        transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
-        will-change: transform;
+        touch-action: manipulation;
+        transition: transform var(--dur-press) var(--ease-out);
       }
 
-      .btn-cta-wrap:hover {
-        transform: translateY(-3px);
+      @media (hover: hover) and (pointer: fine) {
+        .btn-cta-wrap:hover {
+          transform: translateY(-2.5px);
+        }
+
+        .btn-cta-wrap:hover .btn-cta {
+          filter: brightness(1.04);
+          box-shadow:
+            0 8px 0 #89131f,
+            0 20px 36px rgba(176, 32, 46, 0.44),
+            inset 0 2px 0 rgba(255, 255, 255, 0.48);
+        }
+
+        .btn-cta-wrap:hover .btn-cta__arrow {
+          transform: translateX(3px);
+        }
       }
 
       .btn-cta-wrap:active {
-        transform: translateY(4px);
+        transform: translateY(3px) scale(0.97);
       }
 
       .btn-cta-snow-svg {
@@ -1057,8 +1099,8 @@
           0 16px 30px rgba(176, 32, 46, 0.36),
           inset 0 2px 0 rgba(255, 255, 255, 0.38);
         transition:
-          box-shadow 0.18s cubic-bezier(0.22, 1, 0.36, 1),
-          filter 0.18s ease;
+          box-shadow var(--dur-press) var(--ease-out),
+          filter var(--dur-ui) ease;
         white-space: nowrap;
       }
 
@@ -1066,19 +1108,7 @@
         width: 20px;
         height: 20px;
         flex-shrink: 0;
-        transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-      }
-
-      .btn-cta-wrap:hover .btn-cta {
-        filter: brightness(1.04);
-        box-shadow:
-          0 8px 0 #89131f,
-          0 20px 36px rgba(176, 32, 46, 0.44),
-          inset 0 2px 0 rgba(255, 255, 255, 0.48);
-      }
-
-      .btn-cta-wrap:hover .btn-cta__arrow {
-        transform: translateX(3px);
+        transition: transform var(--dur-ui) var(--ease-out);
       }
 
       .btn-cta-wrap:active .btn-cta {
@@ -1091,48 +1121,50 @@
       .btn-cta::after {
         content: '';
         position: absolute;
-        top: 0;
-        left: -130%;
-        width: 68%;
-        height: 100%;
+        inset: 0;
+        width: 64%;
         background: linear-gradient(
           105deg,
           rgba(255, 255, 255, 0) 0%,
-          rgba(255, 255, 255, 0.26) 50%,
+          rgba(255, 255, 255, 0.24) 50%,
           rgba(255, 255, 255, 0) 100%
         );
-        animation: ctaSheen 5.4s ease-in-out infinite;
+        transform: translate3d(-160%, 0, 0);
+        animation: ctaSheen 7.5s var(--ease-in-out) infinite;
         pointer-events: none;
       }
 
       .btn-cta-sm {
         padding: 10px 22px 10px 24px;
         font-size: 0.9rem;
+        touch-action: manipulation;
         box-shadow:
           0 4px 0 #89131f,
           0 10px 20px rgba(176, 32, 46, 0.3),
           inset 0 2px 0 rgba(255, 255, 255, 0.36);
         transition:
-          transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
-          box-shadow 0.18s ease,
-          filter 0.18s ease;
+          transform var(--dur-press) var(--ease-out),
+          box-shadow var(--dur-press) var(--ease-out),
+          filter var(--dur-ui) ease;
       }
 
-      .btn-cta-sm:hover {
-        transform: translateY(-2px);
-        filter: brightness(1.04);
-        box-shadow:
-          0 6px 0 #89131f,
-          0 14px 26px rgba(176, 32, 46, 0.4),
-          inset 0 2px 0 rgba(255, 255, 255, 0.45);
-      }
+      @media (hover: hover) and (pointer: fine) {
+        .btn-cta-sm:hover {
+          transform: translateY(-2px);
+          filter: brightness(1.04);
+          box-shadow:
+            0 6px 0 #89131f,
+            0 14px 26px rgba(176, 32, 46, 0.4),
+            inset 0 2px 0 rgba(255, 255, 255, 0.45);
+        }
 
-      .btn-cta-sm:hover .btn-cta__arrow {
-        transform: translateX(3px);
+        .btn-cta-sm:hover .btn-cta__arrow {
+          transform: translateX(3px);
+        }
       }
 
       .btn-cta-sm:active {
-        transform: translateY(3px);
+        transform: translateY(2px) scale(0.97);
         box-shadow:
           0 1px 0 #89131f,
           0 4px 10px rgba(176, 32, 46, 0.24);
@@ -1153,15 +1185,16 @@
         font-size: clamp(1.02rem, min(1.26vw, 2.02vh), 1.28rem);
         font-weight: 700;
         cursor: pointer;
+        touch-action: manipulation;
         box-shadow:
           0 6px 0 #aec5ec,
           0 14px 26px rgba(30, 54, 108, 0.13),
           inset 0 1px 0 #ffffff;
         transition:
-          transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
-          box-shadow 0.18s cubic-bezier(0.22, 1, 0.36, 1),
-          border-color 0.18s ease,
-          color 0.18s ease;
+          transform var(--dur-press) var(--ease-out),
+          box-shadow var(--dur-press) var(--ease-out),
+          border-color var(--dur-ui) ease,
+          color var(--dur-ui) ease;
         white-space: nowrap;
       }
 
@@ -1177,27 +1210,29 @@
         height: 16px;
         color: var(--ink-muted);
         flex-shrink: 0;
-        transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), color 0.18s ease;
+        transition: transform var(--dur-ui) var(--ease-out), color var(--dur-ui) ease;
       }
 
-      .btn-secondary:hover {
-        background: #ffffff;
-        border-color: #8ab0f0;
-        color: var(--accent-blue);
-        transform: translateY(-3px);
-        box-shadow:
-          0 8px 0 #9ab6e8,
-          0 16px 30px rgba(30, 54, 108, 0.18),
-          inset 0 1px 0 #ffffff;
-      }
+      @media (hover: hover) and (pointer: fine) {
+        .btn-secondary:hover {
+          background: #ffffff;
+          border-color: #8ab0f0;
+          color: var(--accent-blue);
+          transform: translateY(-2.5px);
+          box-shadow:
+            0 8px 0 #9ab6e8,
+            0 16px 30px rgba(30, 54, 108, 0.18),
+            inset 0 1px 0 #ffffff;
+        }
 
-      .btn-secondary:hover .btn-secondary__chev {
-        transform: translateX(3px);
-        color: var(--accent-blue);
+        .btn-secondary:hover .btn-secondary__chev {
+          transform: translateX(3px);
+          color: var(--accent-blue);
+        }
       }
 
       .btn-secondary:active {
-        transform: translateY(4px);
+        transform: translateY(3px) scale(0.97);
         box-shadow:
           0 1px 0 #9ab6e8,
           0 4px 10px rgba(30, 54, 108, 0.12);
@@ -1227,7 +1262,7 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        animation: heroSlideUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+        animation: heroSlideUp 340ms var(--ease-out) 150ms both;
       }
 
       .spec-dock-wrap {
@@ -1283,21 +1318,24 @@
         background: transparent;
         border: 1.5px solid transparent;
         cursor: pointer;
+        touch-action: manipulation;
         color: var(--ink-primary);
         transition:
-          background-color 0.16s ease,
-          border-color 0.16s ease,
-          transform 0.16s ease;
+          background-color var(--dur-ui) ease,
+          border-color var(--dur-ui) ease,
+          transform var(--dur-press) var(--ease-out);
       }
 
-      .spec-btn:hover {
-        background: #eef4ff;
-        border-color: #c7dafb;
-        transform: translateY(-2px);
+      @media (hover: hover) and (pointer: fine) {
+        .spec-btn:hover {
+          background: #eef4ff;
+          border-color: #c7dafb;
+          transform: translateY(-2px);
+        }
       }
 
       .spec-btn:active {
-        transform: translateY(1px);
+        transform: scale(0.97);
       }
 
       .spec-btn__k {
@@ -1335,9 +1373,15 @@
         justify-content: center;
         padding: clamp(12px, 3%, 34px);
         background: rgba(18, 28, 56, 0.44);
-        backdrop-filter: blur(18px);
-        -webkit-backdrop-filter: blur(18px);
-        animation: fadeIn 0.2s ease-out;
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        opacity: 0;
+        transition: opacity var(--dur-sheet-out) var(--ease-out);
+      }
+
+      .sheet-backdrop.is-open {
+        opacity: 1;
+        transition: opacity var(--dur-sheet-in) var(--ease-out);
       }
 
       .sheet-backdrop[hidden] {
@@ -1352,7 +1396,19 @@
         max-height: min(88dvh, 710px);
         display: flex;
         flex-direction: column;
-        animation: sheetIn 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+        opacity: 0;
+        transform: translate3d(0, 8px, 0) scale(0.95);
+        transition:
+          transform var(--dur-sheet-out) var(--ease-out),
+          opacity var(--dur-sheet-out) var(--ease-out);
+      }
+
+      .sheet-backdrop.is-open .sheet-wrap {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+        transition:
+          transform var(--dur-sheet-in) var(--ease-out),
+          opacity var(--dur-sheet-in) var(--ease-out);
       }
 
       .sheet-snow-cornice {
@@ -1399,6 +1455,7 @@
       }
 
       .segmented {
+        position: relative;
         display: inline-flex;
         align-items: center;
         gap: 4px;
@@ -1416,7 +1473,26 @@
         display: none;
       }
 
+      .seg-indicator {
+        position: absolute;
+        top: 4px;
+        bottom: 4px;
+        left: 0;
+        border-radius: var(--radius-pill);
+        background: #ffffff;
+        box-shadow: 0 2px 8px rgba(20, 34, 72, 0.11);
+        pointer-events: none;
+        z-index: 0;
+        opacity: 0;
+        transition:
+          transform 220ms var(--ease-out),
+          width 220ms var(--ease-out),
+          opacity 140ms ease;
+      }
+
       .seg-btn {
+        position: relative;
+        z-index: 1;
         padding: 7px 18px;
         border-radius: var(--radius-pill);
         border: 0;
@@ -1426,19 +1502,26 @@
         font-size: 0.87rem;
         font-weight: 600;
         cursor: pointer;
+        touch-action: manipulation;
         white-space: nowrap;
-        transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+        transition:
+          color var(--dur-ui) ease,
+          transform var(--dur-press) var(--ease-out);
       }
 
-      .seg-btn:hover {
-        color: var(--ink-primary);
+      @media (hover: hover) and (pointer: fine) {
+        .seg-btn:hover {
+          color: var(--ink-primary);
+        }
+      }
+
+      .seg-btn:active {
+        transform: scale(0.97);
       }
 
       .seg-btn.is-active {
-        background: #ffffff;
         color: var(--accent-blue);
         font-weight: 700;
-        box-shadow: 0 2px 8px rgba(20, 34, 72, 0.1);
       }
 
       .sheet-close {
@@ -1451,16 +1534,26 @@
         font-size: 1.15rem;
         line-height: 1;
         cursor: pointer;
+        touch-action: manipulation;
         display: grid;
         place-items: center;
         flex-shrink: 0;
-        transition: background-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+        transition:
+          background-color var(--dur-ui) ease,
+          color var(--dur-ui) ease,
+          transform var(--dur-press) var(--ease-out);
       }
 
-      .sheet-close:hover {
-        background: #e7eefb;
-        color: var(--ink-primary);
-        transform: scale(1.06);
+      @media (hover: hover) and (pointer: fine) {
+        .sheet-close:hover {
+          background: #e7eefb;
+          color: var(--ink-primary);
+          transform: scale(1.05);
+        }
+      }
+
+      .sheet-close:active {
+        transform: scale(0.95);
       }
 
       .sheet-body {
@@ -1471,6 +1564,16 @@
         outline: none;
         scrollbar-width: thin;
         scrollbar-color: rgba(20, 28, 56, 0.18) transparent;
+        transition:
+          opacity 140ms ease,
+          filter 140ms ease,
+          transform 160ms var(--ease-out);
+      }
+
+      .sheet-body.is-swapping {
+        opacity: 0.6;
+        filter: blur(2px);
+        transform: translate3d(0, 4px, 0);
       }
 
       .sheet-body::-webkit-scrollbar {
@@ -2020,105 +2123,23 @@
       }
 
       /* ======================================================================
-         Cinema Animations
+         Crafted Motion Keyframes (GPU Transform & Opacity Only)
          ====================================================================== */
 
-      @keyframes cardFloatA {
-        0%,
-        100% {
-          transform: translate3d(0, 0, 0);
-        }
-        50% {
-          transform: translate3d(0, -3px, 0);
-        }
-      }
-
-      @keyframes cardFloatB {
-        0%,
-        100% {
-          transform: translate3d(0, -1px, 0);
-        }
-        50% {
-          transform: translate3d(0, 2.5px, 0);
-        }
-      }
-
-      @keyframes cardBeckonPop {
+      @keyframes cardSpecularSweep {
         0% {
-          transform: translateY(0) scale(1) rotate(0deg);
+          opacity: 0;
+          transform: translate3d(-155%, 0, 0);
         }
-        22% {
-          transform: translateY(-9px) scale(1.055) rotate(-2.4deg);
+        18% {
+          opacity: 1;
         }
-        46% {
-          transform: translateY(-6px) scale(1.038) rotate(1.9deg);
-        }
-        72% {
-          transform: translateY(-3px) scale(1.015) rotate(-0.8deg);
-        }
-        100% {
-          transform: translateY(0) scale(1) rotate(0deg);
-        }
-      }
-
-      @keyframes bowWiggle {
-        0%,
-        100% {
-          transform: translateX(-50%) scale(1) rotate(0deg);
-        }
-        26% {
-          transform: translateX(-50%) scale(1.18) rotate(-8deg);
-        }
-        54% {
-          transform: translateX(-50%) scale(1.12) rotate(7deg);
-        }
-        80% {
-          transform: translateX(-50%) scale(1.04) rotate(-3deg);
-        }
-      }
-
-      @keyframes brandPulseHalo {
-        0% {
-          transform: scale(1);
-          box-shadow:
-            0 8px 22px rgba(24, 46, 94, 0.14),
-            0 0 0 0 rgba(242, 182, 54, 0.55),
-            inset 0 0 0 1.5px rgba(255, 255, 255, 0.92);
-        }
-        35% {
-          transform: scale(1.08);
-          box-shadow:
-            0 12px 28px rgba(45, 92, 212, 0.24),
-            0 0 0 12px rgba(242, 182, 54, 0.18),
-            inset 0 0 0 2px rgba(255, 255, 255, 1);
-        }
-        100% {
-          transform: scale(1);
-          box-shadow:
-            0 8px 22px rgba(24, 46, 94, 0.14),
-            0 0 0 22px rgba(242, 182, 54, 0),
-            inset 0 0 0 1.5px rgba(255, 255, 255, 0.92);
-        }
-      }
-
-      @keyframes cardRippleRing {
-        0% {
-          opacity: 0.9;
-          transform: scale(0.98);
+        82% {
+          opacity: 1;
         }
         100% {
           opacity: 0;
-          transform: scale(1.22);
-        }
-      }
-
-      @keyframes mobileBeckonPop {
-        0%,
-        100% {
-          transform: translateY(0) scale(1);
-        }
-        40% {
-          transform: translateY(-4px) scale(1.05);
+          transform: translate3d(255%, 0, 0);
         }
       }
 
@@ -2128,7 +2149,7 @@
           transform: translate3d(0, 0, 0) scale(1);
         }
         50% {
-          transform: translate3d(0, -4px, 0) scale(1.012);
+          transform: translate3d(0, -2.5px, 0) scale(1.008);
         }
       }
 
@@ -2138,86 +2159,82 @@
           transform: translate3d(0, 0, 0) scale(1);
         }
         50% {
-          transform: translate3d(0, -3.5px, 0) scale(1.011);
+          transform: translate3d(0, -2.2px, 0) scale(1.007);
         }
       }
 
       @keyframes glowBreath {
         0% {
-          opacity: 0.45;
-          transform: scale(0.92);
+          opacity: 0.48;
+          transform: scale(0.94);
         }
         100% {
-          opacity: 0.9;
-          transform: scale(1.06);
-        }
-      }
-
-      @keyframes heroSlideDown {
-        from {
-          transform: translate3d(0, -10px, 0);
-        }
-        to {
-          transform: translate3d(0, 0, 0);
+          opacity: 0.86;
+          transform: scale(1.04);
         }
       }
 
       @keyframes heroSlideUp {
         from {
-          transform: translate3d(0, 14px, 0);
+          opacity: 0;
+          transform: translate3d(0, 9px, 0);
         }
         to {
+          opacity: 1;
+          transform: translate3d(0, 0, 0);
+        }
+      }
+
+      @keyframes ornamentDropIn {
+        from {
+          opacity: 0;
+          transform: translate3d(0, -10px, 0);
+        }
+        to {
+          opacity: 1;
           transform: translate3d(0, 0, 0);
         }
       }
 
       @keyframes titlePopIn {
         from {
-          transform: translate3d(0, 14px, 0) scale(0.95);
+          opacity: 0;
+          transform: translate3d(0, 12px, 0) scale(0.965);
         }
         to {
+          opacity: 1;
           transform: translate3d(0, 0, 0) scale(1);
-        }
-      }
-
-      @keyframes titleFloat {
-        0%,
-        100% {
-          transform: translate3d(0, 0, 0);
-        }
-        50% {
-          transform: translate3d(0, -5px, 0);
         }
       }
 
       @keyframes ctaSheen {
         0%,
-        70%,
+        76%,
         100% {
-          left: -130%;
+          transform: translate3d(-165%, 0, 0);
         }
-        88% {
-          left: 145%;
+        92% {
+          transform: translate3d(265%, 0, 0);
         }
       }
 
       @keyframes pendulumA {
         0%,
         100% {
-          transform: rotate(-3deg);
+          transform: rotate(-2.4deg);
         }
         50% {
-          transform: rotate(3.2deg);
+          transform: rotate(2.6deg);
         }
       }
 
       @keyframes gentleBob {
         0%,
         100% {
-          transform: translate3d(0, 0, 0) rotate(-1.5deg);
+          transform: translate3d(0, 0, 0) rotate(-1deg);
         }
         50% {
-          transform: translate3d(0, -4px, 0) rotate(1.5deg);
+          transform: translate3d(0, -3px, 0) rotate(1deg);
         }
       }
 
@@ -2227,17 +2244,6 @@
         }
         to {
           opacity: 1;
-        }
-      }
-
-      @keyframes sheetIn {
-        from {
-          opacity: 0;
-          transform: translate3d(0, 12px, 0) scale(0.98);
-        }
-        to {
-          opacity: 1;
-          transform: translate3d(0, 0, 0) scale(1);
         }
       }
 
@@ -2303,19 +2309,22 @@
           font-size: 0.72rem;
           font-weight: 700;
           cursor: pointer;
+          touch-action: manipulation;
           box-shadow:
             0 3px 0 var(--m-lip, #aec5ec),
             0 6px 14px rgba(24, 46, 98, 0.1);
-          transition: transform 0.15s ease, box-shadow 0.15s ease;
+          transition:
+            transform var(--dur-press) var(--ease-out),
+            border-color var(--dur-ui) ease,
+            box-shadow var(--dur-press) var(--ease-out);
         }
 
         .m-tag-btn:active {
-          transform: translateY(2px);
+          transform: translateY(2px) scale(0.97);
           box-shadow: 0 1px 0 var(--m-lip, #aec5ec);
         }
 
         .m-tag-btn.is-beckon {
-          animation: mobileBeckonPop 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
           border-color: var(--m-accent, var(--accent-blue));
           box-shadow:
             0 4px 0 var(--m-lip, #aec5ec),
@@ -2588,12 +2597,47 @@
       }
 
       @media (prefers-reduced-motion: reduce) {
-        *,
-        *::before,
-        *::after {
-          animation-duration: 0.01ms !important;
-          animation-iteration-count: 1 !important;
-          transition-duration: 0.01ms !important;
+        .course-title,
+        .ribbon-banner,
+        .hero-actions,
+        .bottom-strip,
+        .top-brand,
+        .gift-editorial,
+        .nav-tag {
+          animation: fadeIn 180ms ease both;
+          animation-delay: 0ms;
+        }
+
+        .mascot-sprite--left,
+        .mascot-sprite--right,
+        .scene-glow,
+        .btn-cta::after,
+        .schedule-bauble-img,
+        .chibi-prop-img {
+          animation-play-state: paused;
+        }
+
+        .sheet-wrap,
+        .sheet-body.is-swapping {
+          transform: none;
+          filter: none;
+        }
+
+        .seg-indicator {
+          transition: opacity 150ms ease;
+        }
+
+        .nav-tag__card,
+        .btn-cta-wrap,
+        .btn-secondary,
+        .spec-btn,
+        .m-tag-btn {
+          transition:
+            background-color 180ms ease,
+            border-color 180ms ease,
+            color 180ms ease,
+            opacity 180ms ease,
+            box-shadow 180ms ease;
         }
       }
     </style>
@@ -2679,8 +2723,8 @@
     <!-- Front Crystal Snowfall Canvas -->
     <canvas id="snowFrontCanvas" class="snow-canvas-front" aria-hidden="true"></canvas>
 
-    <!-- Shooting Starlight Guiding Comet Canvas (Arcs to the 4 Cards Every 12s) -->
-    <canvas id="guideCometCanvas" class="guide-stage" aria-hidden="true"></canvas>
+    <!-- Crisp Vector SVG Silk-Light Guiding Conduit (Flows Down Cords Every 12s) -->
+    <svg id="guideSvgStage" class="guide-stage" aria-hidden="true"></svg>
 
     <!-- 4 Enchanted Storybook Christmas Ornament Hanging Topic Cards -->
     <nav class="hanging-nav" aria-label="หัวข้อรายละเอียดกิจกรรม">
@@ -3118,6 +3162,7 @@
         <div class="sheet">
           <div class="sheet-head">
             <div class="segmented" role="tablist" aria-label="หมวดหมู่รายละเอียด">
+              <span class="seg-indicator" id="segIndicator" aria-hidden="true"></span>
               <button
                 type="button"
                 class="seg-btn is-active"
@@ -3332,6 +3377,7 @@
 
         const detailSheet = document.getElementById('detailSheet');
         const sheetBody = document.getElementById('sheetBody');
+        const segIndicator = document.getElementById('segIndicator');
         const segBtns = Array.from(document.querySelectorAll('.seg-btn'));
         const VALID_TABS = ['overview', 'schedule', 'benefits', 'vibe'];
 
@@ -3493,15 +3539,10 @@
           );
         }
 
-        function selectTab(tabKey) {
-          const key = VALID_TABS.includes(tabKey) ? tabKey : 'overview';
+        let sheetCloseTimer = 0;
+        let currentTabKey = null;
 
-          segBtns.forEach((btn) => {
-            const active = btn.dataset.tab === key;
-            btn.classList.toggle('is-active', active);
-            btn.setAttribute('aria-selected', String(active));
-          });
-
+        function renderTabContent(key) {
           if (key === 'overview') {
             sheetBody.innerHTML = renderOverview();
           } else if (key === 'schedule') {
@@ -3525,19 +3566,90 @@
               'img/art-santahat.png?v=14'
             );
           }
-
           sheetBody.scrollTop = 0;
         }
 
+        function positionSegIndicator(activeBtn, instant) {
+          if (!segIndicator || !activeBtn) return;
+          const x = activeBtn.offsetLeft;
+          const w = activeBtn.offsetWidth;
+          if (!w) return;
+          if (instant) {
+            segIndicator.style.transition = 'none';
+          }
+          segIndicator.style.width = w + 'px';
+          segIndicator.style.transform = 'translate3d(' + x + 'px, 0, 0)';
+          segIndicator.style.opacity = '1';
+          if (instant) {
+            void segIndicator.offsetWidth;
+            segIndicator.style.transition = '';
+          }
+        }
+
+        function selectTab(tabKey, immediate) {
+          const key = VALID_TABS.includes(tabKey) ? tabKey : 'overview';
+          let activeBtn = null;
+
+          segBtns.forEach((btn) => {
+            const active = btn.dataset.tab === key;
+            btn.classList.toggle('is-active', active);
+            btn.setAttribute('aria-selected', String(active));
+            if (active) activeBtn = btn;
+          });
+
+          if (!detailSheet.hidden) {
+            positionSegIndicator(activeBtn, Boolean(immediate));
+          }
+
+          const prefersReduced =
+            window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (immediate || prefersReduced || currentTabKey === null || currentTabKey === key) {
+            currentTabKey = key;
+            sheetBody.classList.remove('is-swapping');
+            renderTabContent(key);
+            return;
+          }
+
+          currentTabKey = key;
+          sheetBody.classList.add('is-swapping');
+          window.setTimeout(() => {
+            renderTabContent(key);
+            requestAnimationFrame(() => {
+              sheetBody.classList.remove('is-swapping');
+            });
+          }, 75);
+        }
+
         function openSheet(tabKey, triggerEl) {
+          window.clearTimeout(sheetCloseTimer);
           lastTriggerEl = triggerEl || document.activeElement;
-          selectTab(tabKey);
+          selectTab(tabKey, true);
           detailSheet.hidden = false;
+          void detailSheet.offsetWidth;
+          const activeBtn = segBtns.find((b) => b.classList.contains('is-active'));
+          positionSegIndicator(activeBtn, true);
+          detailSheet.classList.add('is-open');
           sheetBody.focus({ preventScroll: true });
         }
 
+        window.addEventListener(
+          'resize',
+          () => {
+            if (!detailSheet.hidden) {
+              const activeBtn = segBtns.find((b) => b.classList.contains('is-active'));
+              positionSegIndicator(activeBtn, true);
+            }
+          },
+          { passive: true }
+        );
+
         function closeSheet() {
-          detailSheet.hidden = true;
+          if (detailSheet.hidden) return;
+          detailSheet.classList.remove('is-open');
+          window.clearTimeout(sheetCloseTimer);
+          sheetCloseTimer = window.setTimeout(() => {
+            detailSheet.hidden = true;
+          }, 190);
           if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
             lastTriggerEl.focus();
           }
@@ -3573,7 +3685,7 @@
         }
 
         // ====================================================================
-        // Subtle 3D Parallax Camera Rig
+        // Calm Pointer-Responsive Damped Parallax (Still at Rest)
         // ====================================================================
         function initCameraRig() {
           if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -3588,14 +3700,20 @@
           let currentX = 0;
           let currentY = 0;
           let rafId = 0;
-          let startTs = performance.now();
+
+          function ensureLoop() {
+            if (!rafId && !document.hidden) {
+              rafId = requestAnimationFrame(tick);
+            }
+          }
 
           window.addEventListener(
             'pointermove',
             (e) => {
-              if (e.pointerType === 'touch' || !detailSheet.hidden) return;
+              if (e.pointerType === 'touch' || !detailSheet.hidden || window.innerWidth <= 820) return;
               targetX = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
               targetY = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
+              ensureLoop();
             },
             { passive: true }
           );
@@ -3605,59 +3723,49 @@
             () => {
               targetX = 0;
               targetY = 0;
+              ensureLoop();
             },
             { passive: true }
           );
 
-          function tick(now) {
-            if (!document.hidden && detailSheet.hidden && window.innerWidth > 820) {
-              const t = (now - startTs) * 0.001;
-              const autoX = Math.sin(t * 0.56) * 0.24;
-              const autoY = Math.cos(t * 0.42) * 0.14;
+          function tick() {
+            if (document.hidden || !detailSheet.hidden || window.innerWidth <= 820) {
+              rafId = 0;
+              return;
+            }
 
-              const goalX = targetX * 0.72 + autoX;
-              const goalY = targetY * 0.64 + autoY;
+            currentX += (targetX * 0.62 - currentX) * 0.08;
+            currentY += (targetY * 0.54 - currentY) * 0.08;
 
-              currentX += (goalX - currentX) * 0.06;
-              currentY += (goalY - currentY) * 0.06;
+            for (let i = 0; i < layers.length; i++) {
+              const el = layers[i];
+              const depth = parseFloat(el.dataset.depth) || 0;
+              const tx = -currentX * depth * 28;
+              const ty = -currentY * depth * 14;
 
-              for (let i = 0; i < layers.length; i++) {
-                const el = layers[i];
-                const depth = parseFloat(el.dataset.depth) || 0;
-                const tx = -currentX * depth * 36;
-                const ty = -currentY * depth * 18;
-
-                if (el.classList.contains('hero-center')) {
-                  const rotY = currentX * 1.4;
-                  const rotX = -currentY * 0.95;
-                  el.style.transform =
-                    'translate3d(' +
-                    (tx * 0.55).toFixed(2) +
-                    'px,' +
-                    (ty * 0.55).toFixed(2) +
-                    'px,0) rotateY(' +
-                    rotY.toFixed(2) +
-                    'deg) rotateX(' +
-                    rotX.toFixed(2) +
-                    'deg)';
-                } else {
-                  el.style.transform =
-                    'translate3d(' + tx.toFixed(2) + 'px,' + ty.toFixed(2) + 'px,0)';
-                }
+              if (el.classList.contains('hero-center')) {
+                el.style.transform =
+                  'translate3d(' + (tx * 0.45).toFixed(2) + 'px,' + (ty * 0.45).toFixed(2) + 'px,0)';
+              } else {
+                el.style.transform =
+                  'translate3d(' + tx.toFixed(2) + 'px,' + ty.toFixed(2) + 'px,0)';
               }
             }
-            rafId = requestAnimationFrame(tick);
-          }
 
-          rafId = requestAnimationFrame(tick);
+            const settled =
+              Math.abs(targetX * 0.62 - currentX) < 0.001 &&
+              Math.abs(targetY * 0.54 - currentY) < 0.001;
+            if (!settled) {
+              rafId = requestAnimationFrame(tick);
+            } else {
+              rafId = 0;
+            }
+          }
 
           document.addEventListener('visibilitychange', () => {
             if (document.hidden && rafId) {
               cancelAnimationFrame(rafId);
               rafId = 0;
-            } else if (!document.hidden && !rafId) {
-              startTs = performance.now();
-              rafId = requestAnimationFrame(tick);
             }
           });
         }
@@ -3824,355 +3932,733 @@
         }
 
         // ====================================================================
-        // Shooting Starlight Guiding Comets (Runs Toward the 4 Cards Every 12s)
+        // Aurora Silk Ribbons + Analytical Damped-Pendulum Chime (Every 12s)
+        // Engineered to emil-design-eng, emil-choreograph & ui-animation specs
         // ====================================================================
-        function initGuideComets() {
-          if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            return;
-          }
-
-          const canvas = document.getElementById('guideCometCanvas');
+        function initAuroraGuideWave() {
+          const svg = document.getElementById('guideSvgStage');
           const brandEl = document.querySelector('.brand-link');
           const desktopTags = [
-            { el: document.querySelector('.nav-tag--2'), color: '#295CE0', glow: 'rgba(41, 92, 224, 0.85)', delay: 0 },
-            { el: document.querySelector('.nav-tag--3'), color: '#E8920E', glow: 'rgba(232, 146, 14, 0.88)', delay: 0 },
-            { el: document.querySelector('.nav-tag--1'), color: '#DC2D42', glow: 'rgba(220, 45, 66, 0.85)', delay: 240 },
-            { el: document.querySelector('.nav-tag--4'), color: '#6F54DC', glow: 'rgba(111, 84, 220, 0.85)', delay: 240 },
+            {
+              id: 'schedule',
+              el: document.querySelector('.nav-tag--2'),
+              color: '#3266E3',
+              soft: '#8EB5FF',
+              gold: '#FFE29E',
+              delay: 50,
+              isOuter: false,
+            },
+            {
+              id: 'benefits',
+              el: document.querySelector('.nav-tag--3'),
+              color: '#E69412',
+              soft: '#FBD276',
+              gold: '#FFF0BE',
+              delay: 50,
+              isOuter: false,
+            },
+            {
+              id: 'overview',
+              el: document.querySelector('.nav-tag--1'),
+              color: '#E03D50',
+              soft: '#FA9BA7',
+              gold: '#FFE4AF',
+              delay: 230,
+              isOuter: true,
+            },
+            {
+              id: 'vibe',
+              el: document.querySelector('.nav-tag--4'),
+              color: '#755EE0',
+              soft: '#C1B3FA',
+              gold: '#FFE6B8',
+              delay: 230,
+              isOuter: true,
+            },
           ].filter((item) => item.el);
           const mobileTags = Array.from(document.querySelectorAll('.m-tag-btn'));
 
-          if (!canvas || !brandEl || !desktopTags.length) return;
-          const ctx = canvas.getContext('2d');
-          if (!ctx) return;
+          if (!svg || !brandEl || !desktopTags.length) return;
 
-          let w = 0;
-          let h = 0;
-          let isHoveringNav = false;
-          let activeComets = [];
-          let sparks = [];
-          let shockwaves = [];
+          const SVG_NS = 'http://www.w3.org/2000/svg';
+          const reducedMotionQuery = window.matchMedia
+            ? window.matchMedia('(prefers-reduced-motion: reduce)')
+            : null;
+
+          let isUserInteracting = false;
           let rafId = 0;
+          let activeTracks = [];
+          let activeAnims = [];
+          let activeTimers = [];
 
-          desktopTags.forEach((item) => {
-            item.el.addEventListener('mouseenter', () => {
-              isHoveringNav = true;
-            });
-            item.el.addEventListener('mouseleave', () => {
-              isHoveringNav = false;
-            });
-          });
-
-          function resize() {
-            const dpr = Math.min(window.devicePixelRatio || 1, 2);
-            w = window.innerWidth;
-            h = window.innerHeight;
-            canvas.width = Math.floor(w * dpr);
-            canvas.height = Math.floor(h * dpr);
-            canvas.style.width = w + 'px';
-            canvas.style.height = h + 'px';
-            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          }
-
-          function drawFourStar(x, y, r, rot, fill, glow) {
-            ctx.save();
-            ctx.translate(x, y);
-            ctx.rotate(rot);
-            ctx.shadowColor = glow;
-            ctx.shadowBlur = 14;
-            ctx.fillStyle = fill;
-            ctx.beginPath();
-            for (let i = 0; i < 8; i++) {
-              const rad = i % 2 === 0 ? r : r * 0.34;
-              const ang = (Math.PI / 4) * i;
-              const px = Math.cos(ang) * rad;
-              const py = Math.sin(ang) * rad;
-              if (i === 0) ctx.moveTo(px, py);
-              else ctx.lineTo(px, py);
-            }
-            ctx.closePath();
-            ctx.fill();
-            ctx.restore();
-          }
-
-          function quadPoint(p0, p1, p2, t) {
-            const mt = 1 - t;
-            return {
-              x: mt * mt * p0.x + 2 * mt * t * p1.x + t * t * p2.x,
-              y: mt * mt * p0.y + 2 * mt * t * p1.y + t * t * p2.y,
+          // Exact cubic-bezier solver matching CSS tokens (--ease-in-out / --ease-out)
+          function makeCubicBezier(x1, y1, x2, y2) {
+            const cx = 3 * x1;
+            const bx = 3 * (x2 - x1) - cx;
+            const ax = 1 - cx - bx;
+            const cy = 3 * y1;
+            const by = 3 * (y2 - y1) - cy;
+            const ay = 1 - cy - by;
+            const sampleX = (t) => ((ax * t + bx) * t + cx) * t;
+            const sampleY = (t) => ((ay * t + by) * t + cy) * t;
+            const sampleDX = (t) => (3 * ax * t + 2 * bx) * t + cx;
+            return (x) => {
+              let t = x;
+              for (let i = 0; i < 6; i++) {
+                const err = sampleX(t) - x;
+                const d = sampleDX(t);
+                if (Math.abs(err) < 1e-4 || Math.abs(d) < 1e-6) break;
+                t = Math.min(1, Math.max(0, t - err / d));
+              }
+              return sampleY(t);
             };
           }
 
-          function spawnBurst(x, y, color, glow) {
-            shockwaves.push({
-              x: x,
-              y: y,
-              r: 6,
-              maxR: 48,
-              color: color,
-              glow: glow,
-              life: 1,
-            });
-            for (let i = 0; i < 16; i++) {
-              const ang = (Math.PI * 2 * i) / 16 + (Math.random() - 0.5) * 0.28;
-              const spd = 1.6 + Math.random() * 3.1;
-              sparks.push({
-                x: x,
-                y: y,
-                vx: Math.cos(ang) * spd,
-                vy: Math.sin(ang) * spd - 0.65,
-                size: 3.2 + Math.random() * 4.4,
-                life: 1,
-                decay: 0.018 + Math.random() * 0.012,
-                color: i % 3 === 0 ? '#FFE27A' : i % 3 === 1 ? color : '#FFFFFF',
-                glow: glow,
+          const easeInOut = makeCubicBezier(0.77, 0, 0.175, 1);
+          const easeOut = makeCubicBezier(0.23, 1, 0.32, 1);
+
+          function svgEl(tag, attrs) {
+            const node = document.createElementNS(SVG_NS, tag);
+            if (attrs) {
+              Object.keys(attrs).forEach((k) => node.setAttribute(k, String(attrs[k])));
+            }
+            return node;
+          }
+
+          // Analytical damped harmonic pendulum keyframes (GPU WAAPI, physically exact)
+          function buildPendulumFrames(dir) {
+            const steps = 24;
+            const frames = [];
+            for (let i = 0; i <= steps; i++) {
+              const t = i / steps;
+              if (i === 0 || i === steps) {
+                frames.push({ transform: 'translate3d(0, 0, 0) rotate(0deg) scale(1)' });
+                continue;
+              }
+              const decay = Math.exp(-4.5 * t);
+              const angle = -dir * 3.1 * decay * Math.sin(t * Math.PI * 3);
+              const liftEnv = Math.sin(Math.PI * Math.min(1, t * 1.9)) * Math.exp(-2.6 * t);
+              const ty = -4.6 * liftEnv;
+              const sc = 1 + 0.022 * liftEnv;
+              frames.push({
+                transform:
+                  'translate3d(0, ' +
+                  ty.toFixed(2) +
+                  'px, 0) rotate(' +
+                  angle.toFixed(2) +
+                  'deg) scale(' +
+                  sc.toFixed(4) +
+                  ')',
               });
             }
+            return frames;
           }
 
-          function triggerBeckon(el) {
-            el.classList.remove('is-beckon');
-            void el.offsetWidth;
+          function cancelActiveWave() {
+            if (rafId) {
+              cancelAnimationFrame(rafId);
+              rafId = 0;
+            }
+            activeTimers.forEach((id) => window.clearTimeout(id));
+            activeTimers = [];
+            activeAnims.forEach((a) => {
+              try {
+                a.cancel();
+              } catch (e) {
+                /* no-op */
+              }
+            });
+            activeAnims = [];
+            activeTracks = [];
+            svg.innerHTML = '';
+            desktopTags.forEach((item) => {
+              item.el.classList.remove('is-beckon', 'is-sheen');
+            });
+            mobileTags.forEach((btn) => {
+              btn.classList.remove('is-beckon');
+            });
+          }
+
+          desktopTags.forEach((item) => {
+            item.el.addEventListener('pointerenter', () => {
+              isUserInteracting = true;
+              cancelActiveWave();
+            });
+            item.el.addEventListener('pointerleave', () => {
+              isUserInteracting = false;
+            });
+            item.el.addEventListener('focus', () => {
+              isUserInteracting = true;
+              cancelActiveWave();
+            });
+            item.el.addEventListener('blur', () => {
+              isUserInteracting = false;
+            });
+            item.el.addEventListener('click', () => {
+              cancelActiveWave();
+            });
+          });
+
+          // Graceful sweeping Bezier garland curves through open pastel winter sky
+          // Both wings enter each golden eyelet cleanly from ABOVE (zero card-corner clipping)
+          function buildSilkArc(brandCx, brandCy, brandR, bowX, bowY, isOuter, innerBowY) {
+            const dir = bowX < brandCx ? -1 : 1;
+            const dx = Math.abs(bowX - brandCx);
+
+            if (!isOuter) {
+              // Inner wing: serene swoop across wide open center sky rising smoothly over & into eyelet
+              const x0 = brandCx + dir * (brandR + 8);
+              const y0 = brandCy + 4;
+              const cp1x = x0 + dir * dx * 0.4;
+              const cp1y = Math.min(brandCy + 36, bowY + 22);
+              const cp2x = bowX - dir * Math.min(54, dx * 0.16);
+              const cp2y = Math.max(8, bowY - 28);
+              return (
+                'M ' +
+                x0.toFixed(1) +
+                ' ' +
+                y0.toFixed(1) +
+                ' C ' +
+                cp1x.toFixed(1) +
+                ' ' +
+                cp1y.toFixed(1) +
+                ', ' +
+                cp2x.toFixed(1) +
+                ' ' +
+                cp2y.toFixed(1) +
+                ', ' +
+                bowX.toFixed(1) +
+                ' ' +
+                bowY.toFixed(1)
+              );
+            }
+
+            // Outer wing: graceful high arch gliding cleanly ABOVE inner cord & entering outer eyelet from above
+            const x0 = brandCx + dir * (brandR + 6);
+            const y0 = brandCy - 10;
+            const archY = Math.max(8, Math.min(brandCy - 26, innerBowY - 30));
+            const cp1x = x0 + dir * dx * 0.3;
+            const cp1y = archY;
+            const cp2x = bowX - dir * Math.min(62, dx * 0.16);
+            const cp2y = Math.max(6, bowY - 16);
+            return (
+              'M ' +
+              x0.toFixed(1) +
+              ' ' +
+              y0.toFixed(1) +
+              ' C ' +
+              cp1x.toFixed(1) +
+              ' ' +
+              cp1y.toFixed(1) +
+              ', ' +
+              cp2x.toFixed(1) +
+              ' ' +
+              cp2y.toFixed(1) +
+              ', ' +
+              bowX.toFixed(1) +
+              ' ' +
+              bowY.toFixed(1)
+            );
+          }
+
+          function triggerCardArrival(el, card, bow, dir, reduced) {
             el.classList.add('is-beckon');
-            window.setTimeout(() => {
-              el.classList.remove('is-beckon');
-            }, 1500);
-          }
+            if (!reduced) {
+              el.classList.remove('is-sheen');
+              void el.offsetWidth;
+              el.classList.add('is-sheen');
 
-          function triggerBrandPulse() {
-            brandEl.classList.remove('is-pulse');
-            void brandEl.offsetWidth;
-            brandEl.classList.add('is-pulse');
-            window.setTimeout(() => {
-              brandEl.classList.remove('is-pulse');
-            }, 1050);
-          }
-
-          function startLoop() {
-            if (rafId) return;
-            function frame() {
-              const now = performance.now();
-              ctx.clearRect(0, 0, w, h);
-
-              // Render active shooting starlight comets
-              for (let i = activeComets.length - 1; i >= 0; i--) {
-                const c = activeComets[i];
-                const elapsed = now - c.startTime;
-                if (elapsed < 0) continue;
-
-                const rawT = Math.min(1, elapsed / c.duration);
-                // Energetic snappy launch that glides gracefully into the bow
-                const t = 1 - Math.pow(1 - rawT, 2.15);
-                const head = quadPoint(c.p0, c.p1, c.p2, t);
-
-                // Build smooth dense geometric ribbon tail directly along Bezier curve
-                const tailSpan = 0.38;
-                const segs = 24;
-                const tStart = Math.max(0, t - tailSpan);
-                const pts = [];
-                for (let s = 0; s <= segs; s++) {
-                  const st = tStart + ((t - tStart) * s) / segs;
-                  pts.push(quadPoint(c.p0, c.p1, c.p2, st));
-                }
-
-                // Shed twinkling fairy-dust particles along flight path
-                if (rawT < 0.96 && Math.random() < 0.72) {
-                  sparks.push({
-                    x: head.x + (Math.random() - 0.5) * 10,
-                    y: head.y + (Math.random() - 0.5) * 10,
-                    vx: (Math.random() - 0.5) * 1.1,
-                    vy: 0.3 + Math.random() * 0.75,
-                    size: 2.8 + Math.random() * 3.8,
-                    life: 0.96,
-                    decay: 0.022,
-                    color: Math.random() < 0.5 ? '#FFE484' : c.color,
-                    glow: c.glow,
-                  });
-                }
-
-                // Draw 3-layer high-contrast luminous magic ribbon
-                for (let j = 1; j < pts.length; j++) {
-                  const frac = j / pts.length;
-                  const a = pts[j - 1];
-                  const b = pts[j];
-                  ctx.save();
-                  ctx.lineCap = 'round';
-
-                  // 1. Wide outer colored aurora bloom
-                  ctx.strokeStyle = c.color;
-                  ctx.globalAlpha = frac * 0.36;
-                  ctx.lineWidth = frac * 15;
-                  ctx.shadowColor = c.glow;
-                  ctx.shadowBlur = 18;
-                  ctx.beginPath();
-                  ctx.moveTo(a.x, a.y);
-                  ctx.lineTo(b.x, b.y);
-                  ctx.stroke();
-
-                  // 2. Crisp vivid saturated magic beam
-                  ctx.strokeStyle = c.color;
-                  ctx.globalAlpha = frac * 0.92;
-                  ctx.lineWidth = frac * 6.4;
-                  ctx.shadowBlur = 8;
-                  ctx.beginPath();
-                  ctx.moveTo(a.x, a.y);
-                  ctx.lineTo(b.x, b.y);
-                  ctx.stroke();
-
-                  // 3. Bright ivory-gold inner starlight filament
-                  ctx.strokeStyle = '#FFFDF2';
-                  ctx.globalAlpha = frac * 0.98;
-                  ctx.lineWidth = frac * 2.6;
-                  ctx.shadowBlur = 0;
-                  ctx.beginPath();
-                  ctx.moveTo(a.x, a.y);
-                  ctx.lineTo(b.x, b.y);
-                  ctx.stroke();
-                  ctx.restore();
-                }
-
-                // Luminous glowing halo + spinning double 4-point star head
-                ctx.save();
-                const haloGrad = ctx.createRadialGradient(head.x, head.y, 1, head.x, head.y, 20);
-                haloGrad.addColorStop(0, 'rgba(255, 253, 240, 0.96)');
-                haloGrad.addColorStop(0.45, c.glow);
-                haloGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
-                ctx.fillStyle = haloGrad;
-                ctx.beginPath();
-                ctx.arc(head.x, head.y, 20, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.restore();
-
-                drawFourStar(head.x, head.y, 14.5, elapsed * 0.009, c.color, c.glow);
-                drawFourStar(head.x, head.y, 8.6, -elapsed * 0.007, '#FFFDF2', 'rgba(255, 226, 122, 0.95)');
-
-                if (rawT >= 1) {
-                  spawnBurst(c.p2.x, c.p2.y, c.color, c.glow);
-                  triggerBeckon(c.targetEl);
-                  activeComets.splice(i, 1);
-                }
+              if (card && typeof card.animate === 'function') {
+                const cardAnim = card.animate(buildPendulumFrames(dir), {
+                  duration: 820,
+                  easing: 'linear',
+                });
+                activeAnims.push(cardAnim);
               }
 
-              // Render expanding impact shockwave rings
-              for (let i = shockwaves.length - 1; i >= 0; i--) {
-                const sw = shockwaves[i];
-                sw.r += (sw.maxR - sw.r) * 0.16;
-                sw.life -= 0.034;
-                if (sw.life <= 0) {
-                  shockwaves.splice(i, 1);
-                  continue;
-                }
-                ctx.save();
-                ctx.globalAlpha = Math.max(0, sw.life * 0.88);
-                ctx.strokeStyle = sw.color;
-                ctx.lineWidth = 3 * sw.life + 1;
-                ctx.shadowColor = sw.glow;
-                ctx.shadowBlur = 14;
-                ctx.beginPath();
-                ctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
-                ctx.stroke();
-                ctx.restore();
-              }
-
-              // Render twinkling stardust particles
-              for (let i = sparks.length - 1; i >= 0; i--) {
-                const s = sparks[i];
-                s.x += s.vx;
-                s.y += s.vy;
-                s.vy += 0.032;
-                s.life -= s.decay;
-                if (s.life <= 0) {
-                  sparks.splice(i, 1);
-                  continue;
-                }
-                ctx.save();
-                ctx.globalAlpha = Math.max(0, s.life);
-                drawFourStar(s.x, s.y, s.size, s.life * 2.4, s.color, s.glow);
-                ctx.restore();
-              }
-
-              if (activeComets.length > 0 || sparks.length > 0 || shockwaves.length > 0) {
-                rafId = requestAnimationFrame(frame);
-              } else {
-                ctx.clearRect(0, 0, w, h);
-                rafId = 0;
+              if (bow && typeof bow.animate === 'function') {
+                const bowAnim = bow.animate(
+                  [
+                    { transform: 'translateX(-50%) scale(1)' },
+                    { transform: 'translateX(-50%) scale(1.13) translateY(-1px)', offset: 0.28 },
+                    { transform: 'translateX(-50%) scale(0.97)', offset: 0.62 },
+                    { transform: 'translateX(-50%) scale(1)' },
+                  ],
+                  {
+                    duration: 500,
+                    easing: 'cubic-bezier(0.23, 1, 0.32, 1)',
+                  }
+                );
+                activeAnims.push(bowAnim);
               }
             }
-            rafId = requestAnimationFrame(frame);
+
+            const tClear = window.setTimeout(() => {
+              el.classList.remove('is-beckon', 'is-sheen');
+            }, 960);
+            activeTimers.push(tClear);
           }
 
-          function launchGuideWave() {
-            if (document.hidden || !detailSheet.hidden || isHoveringNav) return;
+          function launchWave() {
+            if (document.hidden || !detailSheet.hidden || isUserInteracting) return;
 
+            cancelActiveWave();
+            const isReduced = !!(reducedMotionQuery && reducedMotionQuery.matches);
+
+            // Mobile: clean non-uniform left-to-right tactile cascade (shrinking gaps: 0, 80, 145, 195ms)
             if (window.innerWidth <= 960) {
+              const delays = [0, 80, 145, 195];
               mobileTags.forEach((btn, idx) => {
-                window.setTimeout(() => {
-                  if (!detailSheet.hidden) return;
-                  triggerBeckon(btn);
-                }, idx * 170);
+                const tId = window.setTimeout(() => {
+                  if (!detailSheet.hidden || document.hidden) return;
+                  btn.classList.add('is-beckon');
+                  if (!isReduced && typeof btn.animate === 'function') {
+                    const anim = btn.animate(
+                      [
+                        { transform: 'translate3d(0, 0, 0) scale(1)' },
+                        { transform: 'translate3d(0, -4px, 0) scale(1.035)', offset: 0.36 },
+                        { transform: 'translate3d(0, 0, 0) scale(1)' },
+                      ],
+                      { duration: 420, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' }
+                    );
+                    activeAnims.push(anim);
+                  }
+                  const tOff = window.setTimeout(() => btn.classList.remove('is-beckon'), 720);
+                  activeTimers.push(tOff);
+                }, delays[idx] || idx * 75);
+                activeTimers.push(tId);
               });
               return;
             }
 
-            triggerBrandPulse();
+            // Reduced motion on desktop: serene highlight pulse without spatial movement
+            if (isReduced) {
+              desktopTags.forEach((item) => {
+                triggerCardArrival(item.el, null, null, 1, true);
+              });
+              return;
+            }
+
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+            svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+
+            const defs = svgEl('defs');
+            svg.appendChild(defs);
 
             const bRect = brandEl.getBoundingClientRect();
-            const brandCenterX = bRect.left + bRect.width / 2;
-            const brandTopY = bRect.top + bRect.height * 0.34;
-            const brandBottomY = bRect.bottom - 4;
+            const brandCx = bRect.left + bRect.width / 2;
+            const brandCy = bRect.top + bRect.height / 2;
+            const brandR = bRect.width / 2;
             const now = performance.now();
+
+            // Subtle golden-pearl departure halo around centered emblem rim (never overlaps face)
+            const emblemHalo = svgEl('circle', {
+              cx: brandCx.toFixed(1),
+              cy: brandCy.toFixed(1),
+              r: (brandR + 2).toFixed(1),
+              fill: 'none',
+              stroke: '#F2B844',
+              'stroke-width': '2',
+              opacity: '0',
+            });
+            svg.appendChild(emblemHalo);
+
+            // Measure inner bow height first so outer ribbon arches cleanly above inner cord
+            let innerBowY = brandCy + 10;
+            const innerCard = desktopTags[0]?.el?.querySelector('.nav-tag__card');
+            if (innerCard) {
+              innerBowY = innerCard.getBoundingClientRect().top - 12;
+            }
 
             desktopTags.forEach((item) => {
               const card = item.el.querySelector('.nav-tag__card');
+              const bow = item.el.querySelector('.nav-tag__bow');
               if (!card) return;
               const r = card.getBoundingClientRect();
-              const target = {
-                x: r.left + r.width / 2,
-                y: r.top - 2,
-              };
-              const dir = target.x < brandCenterX ? -1 : 1;
-              const isOuter = item.delay > 0;
-              const origin = {
-                x: brandCenterX + dir * (bRect.width * 0.48),
-                y: isOuter ? brandTopY : brandBottomY,
-              };
-              const midX = (origin.x + target.x) * 0.5;
-              const ctrl = isOuter
-                ? {
-                    x: midX,
-                    y: Math.max(8, Math.min(origin.y, target.y) - 26),
-                  }
-                : {
-                    x: midX,
-                    y: Math.max(origin.y, target.y) + Math.abs(target.x - origin.x) * 0.22 + 46,
-                  };
-              activeComets.push({
-                p0: origin,
-                p1: ctrl,
-                p2: target,
-                color: item.color,
-                glow: item.glow,
-                targetEl: item.el,
+              const bowX = r.left + r.width / 2;
+              const bowY = r.top - 12;
+              const dir = bowX < brandCx ? -1 : 1;
+
+              const d = buildSilkArc(brandCx, brandCy, brandR, bowX, bowY, item.isOuter, innerBowY);
+
+              // Dynamic gradient aligned live along the curve segment (tail -> jewel -> white-gold tip)
+              const gradId = 'silkGrad-' + item.id;
+              const grad = svgEl('linearGradient', {
+                id: gradId,
+                gradientUnits: 'userSpaceOnUse',
+                x1: brandCx,
+                y1: brandCy,
+                x2: bowX,
+                y2: bowY,
+              });
+              grad.appendChild(svgEl('stop', { offset: '0%', 'stop-color': item.soft, 'stop-opacity': '0' }));
+              grad.appendChild(svgEl('stop', { offset: '38%', 'stop-color': item.soft, 'stop-opacity': '0.52' }));
+              grad.appendChild(svgEl('stop', { offset: '78%', 'stop-color': item.color, 'stop-opacity': '0.96' }));
+              grad.appendChild(svgEl('stop', { offset: '96%', 'stop-color': item.gold, 'stop-opacity': '1' }));
+              grad.appendChild(svgEl('stop', { offset: '100%', 'stop-color': '#FFFFFF', 'stop-opacity': '1' }));
+              defs.appendChild(grad);
+
+              // 1. Delicate architectural trace thread (gently draws & clears)
+              const guidePath = svgEl('path', {
+                d: d,
+                fill: 'none',
+                stroke: item.color,
+                'stroke-width': '1.4',
+                'stroke-linecap': 'round',
+                opacity: '0',
+              });
+
+              // 2. Soft airy pastel ribbon aura (pure vector — zero expensive SVG blur filter!)
+              const auraPath = svgEl('path', {
+                d: d,
+                fill: 'none',
+                stroke: 'url(#' + gradId + ')',
+                'stroke-width': '10',
+                'stroke-linecap': 'round',
+                opacity: '0',
+              });
+
+              // 3. Crisp vivid silk ribbon core
+              const ribbonPath = svgEl('path', {
+                d: d,
+                fill: 'none',
+                stroke: 'url(#' + gradId + ')',
+                'stroke-width': '4.2',
+                'stroke-linecap': 'round',
+                opacity: '0',
+              });
+
+              // 4. Inner pure-white liquid-pearl specular filament
+              const pearlPath = svgEl('path', {
+                d: d,
+                fill: 'none',
+                stroke: '#FFFFFF',
+                'stroke-width': '1.8',
+                'stroke-linecap': 'round',
+                opacity: '0',
+              });
+
+              // 5. Two delicate trailing stardust pearls riding behind the tip
+              const trailDot1 = svgEl('circle', {
+                cx: brandCx,
+                cy: brandCy,
+                r: '2.7',
+                fill: '#FFFFFF',
+                stroke: item.color,
+                'stroke-width': '1',
+                opacity: '0',
+              });
+              const trailDot2 = svgEl('circle', {
+                cx: brandCx,
+                cy: brandCy,
+                r: '1.9',
+                fill: '#FFFFFF',
+                stroke: item.soft,
+                'stroke-width': '0.9',
+                opacity: '0',
+              });
+
+              // 6. Crisp 4-point storybook diamond spark riding the exact leading tip
+              const tipGroup = svgEl('g', { opacity: '0' });
+              tipGroup.appendChild(
+                svgEl('circle', {
+                  cx: '0',
+                  cy: '0',
+                  r: '12',
+                  fill: item.color,
+                  opacity: '0.2',
+                })
+              );
+              tipGroup.appendChild(
+                svgEl('circle', {
+                  cx: '0',
+                  cy: '0',
+                  r: '6.5',
+                  fill: '#FFFFFF',
+                  opacity: '0.55',
+                })
+              );
+              tipGroup.appendChild(
+                svgEl('path', {
+                  d: 'M0 -9.5 L2.3 -2.3 L9.5 0 L2.3 2.3 L0 9.5 L-2.3 2.3 L-9.5 0 L-2.3 -2.3 Z',
+                  fill: '#FFFFFF',
+                  stroke: item.color,
+                  'stroke-width': '1.35',
+                  'stroke-linejoin': 'round',
+                })
+              );
+
+              // 7. Delicate clasp bloom ring + diamond glint right at golden eyelet on arrival
+              const claspRing = svgEl('circle', {
+                cx: bowX.toFixed(1),
+                cy: bowY.toFixed(1),
+                r: '4',
+                fill: 'none',
+                stroke: item.color,
+                'stroke-width': '1.9',
+                opacity: '0',
+              });
+              const claspStar = svgEl('path', {
+                d: 'M0 -8 L2 -2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2 -2 Z',
+                fill: '#FFFBF0',
+                stroke: '#E29E1C',
+                'stroke-width': '1.2',
+                'stroke-linejoin': 'round',
+                transform: 'translate(' + bowX.toFixed(1) + ' ' + bowY.toFixed(1) + ') scale(0.4)',
+                opacity: '0',
+              });
+
+              svg.appendChild(guidePath);
+              svg.appendChild(auraPath);
+              svg.appendChild(ribbonPath);
+              svg.appendChild(pearlPath);
+              svg.appendChild(trailDot2);
+              svg.appendChild(trailDot1);
+              svg.appendChild(tipGroup);
+              svg.appendChild(claspRing);
+              svg.appendChild(claspStar);
+
+              const totalLen = ribbonPath.getTotalLength();
+              const beamLen = Math.min(185, totalLen * 0.42);
+              const pearlLen = beamLen * 0.56;
+              const gapLen = totalLen + beamLen + 60;
+
+              [auraPath, ribbonPath].forEach((p) => {
+                p.setAttribute('stroke-dasharray', beamLen.toFixed(1) + ' ' + gapLen.toFixed(1));
+                p.setAttribute('stroke-dashoffset', beamLen.toFixed(1));
+              });
+              pearlPath.setAttribute('stroke-dasharray', pearlLen.toFixed(1) + ' ' + gapLen.toFixed(1));
+              pearlPath.setAttribute('stroke-dashoffset', pearlLen.toFixed(1));
+
+              guidePath.setAttribute('stroke-dasharray', totalLen.toFixed(1) + ' ' + (totalLen + 40).toFixed(1));
+              guidePath.setAttribute('stroke-dashoffset', totalLen.toFixed(1));
+
+              activeTracks.push({
+                item: item,
+                card: card,
+                bow: bow,
+                dir: dir,
+                bowX: bowX,
+                bowY: bowY,
+                grad: grad,
+                guidePath: guidePath,
+                auraPath: auraPath,
+                ribbonPath: ribbonPath,
+                pearlPath: pearlPath,
+                trailDot1: trailDot1,
+                trailDot2: trailDot2,
+                tipGroup: tipGroup,
+                claspRing: claspRing,
+                claspStar: claspStar,
+                totalLen: totalLen,
+                beamLen: beamLen,
+                pearlLen: pearlLen,
                 startTime: now + item.delay,
-                duration: isOuter ? 840 : 760,
+                travelDur: item.isOuter ? 800 : 720,
+                drainDur: 220,
+                ringDur: 420,
+                arrived: false,
+                arrivalTime: 0,
               });
             });
 
-            startLoop();
+            function step() {
+              if (document.hidden || !detailSheet.hidden || isUserInteracting) {
+                cancelActiveWave();
+                return;
+              }
+
+              const tNow = performance.now();
+              let anyRunning = false;
+
+              // Animate subtle golden departure halo around centered emblem rim
+              const haloElapsed = tNow - now;
+              if (haloElapsed >= 0 && haloElapsed <= 480) {
+                anyRunning = true;
+                const hp = easeOut(haloElapsed / 480);
+                emblemHalo.setAttribute('r', (brandR + 2 + hp * 16).toFixed(1));
+                emblemHalo.setAttribute('opacity', ((1 - hp) * 0.62).toFixed(3));
+              } else {
+                emblemHalo.setAttribute('opacity', '0');
+              }
+
+              for (let i = 0; i < activeTracks.length; i++) {
+                const tr = activeTracks[i];
+                const elapsed = tNow - tr.startTime;
+                if (elapsed < 0) {
+                  anyRunning = true;
+                  continue;
+                }
+
+                const totalLife = tr.travelDur + tr.drainDur + tr.ringDur;
+                if (elapsed < totalLife) {
+                  anyRunning = true;
+                }
+
+                // Flowing silk ribbon + leading storybook diamond star
+                if (elapsed <= tr.travelDur + tr.drainDur) {
+                  let headDist;
+                  if (elapsed <= tr.travelDur) {
+                    const rawP = elapsed / tr.travelDur;
+                    const easedP = easeInOut(rawP);
+                    headDist = easedP * tr.totalLen;
+
+                    // Draw whisper guide trace softly right up to the leading star
+                    const guideFade = rawP < 0.14 ? rawP / 0.14 : 1;
+                    tr.guidePath.setAttribute('stroke-dashoffset', (tr.totalLen - headDist).toFixed(1));
+                    tr.guidePath.setAttribute('opacity', (0.3 * guideFade).toFixed(3));
+
+                    // Trigger synced card arrival right as silk light lands on the golden eyelet
+                    if (!tr.arrived && rawP >= 0.86) {
+                      tr.arrived = true;
+                      tr.arrivalTime = tNow;
+                      triggerCardArrival(tr.item.el, tr.card, tr.bow, tr.dir, false);
+                    }
+
+                    // Position leading 4-point storybook star + gentle velocity tilt
+                    const tipDist = Math.min(tr.totalLen, headDist);
+                    const tipPt = tr.ribbonPath.getPointAtLength(tipDist);
+                    const starFade =
+                      rawP < 0.08 ? rawP / 0.08 : rawP > 0.92 ? Math.max(0, (1 - rawP) / 0.08) : 1;
+                    const starScale = 0.72 + 0.34 * Math.sin(rawP * Math.PI);
+                    const starRot = tr.dir * (rawP * 38);
+                    tr.tipGroup.setAttribute(
+                      'transform',
+                      'translate(' +
+                        tipPt.x.toFixed(1) +
+                        ' ' +
+                        tipPt.y.toFixed(1) +
+                        ') rotate(' +
+                        starRot.toFixed(1) +
+                        ') scale(' +
+                        starScale.toFixed(3) +
+                        ')'
+                    );
+                    tr.tipGroup.setAttribute('opacity', starFade.toFixed(3));
+
+                    // Trailing stardust pearls gliding calmly behind tip
+                    const d1 = tipDist - 26;
+                    if (d1 > 4) {
+                      const p1 = tr.ribbonPath.getPointAtLength(d1);
+                      tr.trailDot1.setAttribute('cx', p1.x.toFixed(1));
+                      tr.trailDot1.setAttribute('cy', p1.y.toFixed(1));
+                      tr.trailDot1.setAttribute('opacity', (0.86 * starFade).toFixed(3));
+                    } else {
+                      tr.trailDot1.setAttribute('opacity', '0');
+                    }
+                    const d2 = tipDist - 56;
+                    if (d2 > 4) {
+                      const p2 = tr.ribbonPath.getPointAtLength(d2);
+                      tr.trailDot2.setAttribute('cx', p2.x.toFixed(1));
+                      tr.trailDot2.setAttribute('cy', p2.y.toFixed(1));
+                      tr.trailDot2.setAttribute('opacity', (0.68 * starFade).toFixed(3));
+                    } else {
+                      tr.trailDot2.setAttribute('opacity', '0');
+                    }
+                  } else {
+                    const drainP = (elapsed - tr.travelDur) / tr.drainDur;
+                    const easedDrain = easeOut(drainP);
+                    headDist = tr.totalLen + easedDrain * (tr.beamLen + 10);
+                    tr.tipGroup.setAttribute('opacity', '0');
+                    tr.trailDot1.setAttribute('opacity', '0');
+                    tr.trailDot2.setAttribute('opacity', '0');
+
+                    // Retract whisper guide trace smoothly from tail as wave drains into clasp
+                    tr.guidePath.setAttribute('stroke-dashoffset', (-easedDrain * tr.totalLen).toFixed(1));
+                    tr.guidePath.setAttribute('opacity', (0.3 * (1 - drainP)).toFixed(3));
+                  }
+
+                  const ribbonOffset = tr.beamLen - headDist;
+                  tr.auraPath.setAttribute('stroke-dashoffset', ribbonOffset.toFixed(1));
+                  tr.ribbonPath.setAttribute('stroke-dashoffset', ribbonOffset.toFixed(1));
+                  tr.pearlPath.setAttribute('stroke-dashoffset', (tr.pearlLen - headDist).toFixed(1));
+
+                  const launchFade = elapsed < tr.travelDur ? Math.min(1, elapsed / (tr.travelDur * 0.14)) : 1;
+                  const drainFade =
+                    elapsed > tr.travelDur
+                      ? Math.max(0, 1 - (elapsed - tr.travelDur) / tr.drainDur)
+                      : 1;
+                  const vis = launchFade * drainFade;
+                  tr.auraPath.setAttribute('opacity', (0.24 * vis).toFixed(3));
+                  tr.ribbonPath.setAttribute('opacity', (0.94 * vis).toFixed(3));
+                  tr.pearlPath.setAttribute('opacity', (0.9 * vis).toFixed(3));
+
+                  // Keep linearGradient seamlessly aligned from live tail to live tip
+                  const tailDist = Math.max(0, Math.min(tr.totalLen - 2, headDist - tr.beamLen));
+                  const tipDist = Math.max(tailDist + 4, Math.min(tr.totalLen, headDist));
+                  const tailPt = tr.ribbonPath.getPointAtLength(tailDist);
+                  const tipPt = tr.ribbonPath.getPointAtLength(Math.min(tr.totalLen, tipDist));
+                  tr.grad.setAttribute('x1', tailPt.x.toFixed(1));
+                  tr.grad.setAttribute('y1', tailPt.y.toFixed(1));
+                  tr.grad.setAttribute('x2', tipPt.x.toFixed(1));
+                  tr.grad.setAttribute('y2', tipPt.y.toFixed(1));
+                } else {
+                  tr.guidePath.setAttribute('opacity', '0');
+                  tr.auraPath.setAttribute('opacity', '0');
+                  tr.ribbonPath.setAttribute('opacity', '0');
+                  tr.pearlPath.setAttribute('opacity', '0');
+                  tr.tipGroup.setAttribute('opacity', '0');
+                  tr.trailDot1.setAttribute('opacity', '0');
+                  tr.trailDot2.setAttribute('opacity', '0');
+                }
+
+                // Delicate clasp ring + diamond glint right on the golden eyelet
+                if (tr.arrived) {
+                  const ringElapsed = tNow - tr.arrivalTime;
+                  if (ringElapsed >= 0 && ringElapsed <= tr.ringDur) {
+                    const rp = easeOut(ringElapsed / tr.ringDur);
+                    tr.claspRing.setAttribute('r', (4 + rp * 20).toFixed(1));
+                    tr.claspRing.setAttribute('opacity', ((1 - rp) * 0.78).toFixed(3));
+
+                    const sp = Math.sin(Math.min(1, ringElapsed / 320) * Math.PI);
+                    tr.claspStar.setAttribute(
+                      'transform',
+                      'translate(' +
+                        tr.bowX.toFixed(1) +
+                        ' ' +
+                        tr.bowY.toFixed(1) +
+                        ') rotate(' +
+                        (rp * 26).toFixed(1) +
+                        ') scale(' +
+                        (0.45 + sp * 0.78).toFixed(3) +
+                        ')'
+                    );
+                    tr.claspStar.setAttribute('opacity', (sp * 0.96).toFixed(3));
+                  } else {
+                    tr.claspRing.setAttribute('opacity', '0');
+                    tr.claspStar.setAttribute('opacity', '0');
+                  }
+                }
+              }
+
+              if (anyRunning) {
+                rafId = requestAnimationFrame(step);
+              } else {
+                svg.innerHTML = '';
+                activeTracks = [];
+                rafId = 0;
+              }
+            }
+
+            rafId = requestAnimationFrame(step);
           }
 
-          resize();
-          window.addEventListener('resize', resize, { passive: true });
+          window.addEventListener('resize', cancelActiveWave, { passive: true });
+          document.addEventListener('visibilitychange', () => {
+            if (document.hidden) cancelActiveWave();
+          });
 
-          // Welcome tour wave at 1.2s after load, then repeat cleanly every 12 seconds (10–15s cadence)
+          // Attention Loop (emil-choreograph): settles cleanly first (~2s), repeats every 12s (10–15s cadence)
           window.setTimeout(() => {
-            launchGuideWave();
-            window.setInterval(launchGuideWave, 12000);
-          }, 1200);
+            launchWave();
+            window.setInterval(launchWave, 12000);
+          }, 2000);
         }
 
         initCameraRig();
         initDualSnowfall();
-        initGuideComets();
+        initAuroraGuideWave();
       })();
     </script>
   </body>

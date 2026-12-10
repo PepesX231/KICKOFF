@@ -3,9 +3,10 @@
 Single-file, zero-build, single-screen Christmas landing page for **AI Kickoff** by **Hamster Hub**, built to merge directly into `hamsterhub.co` via the Hamster Hub site-sync script (`ROUTE: kickoff`).
 
 ## Structure
-- `index.html` — Complete self-contained landing page (HTML + inline `<style>` + inline `<script>`).
-- `img/hamster-hero.svg` — Christmas AI Hamster mascot illustration matching the Hamster Hub December Timeline art style.
-- `img/favicon.svg` — Hamster Hub Christmas browser icon.
+- `index.html` — Complete self-contained single-screen interactive Christmas landing page (HTML + inline `<style>` + inline `<script>`).
+- `img/hero-scene.jpg` — Full-bleed 16:9 Hamster Hub Christmas winter wonderland illustration.
+- `img/logo.png` — Official Hamster Hub mascot logo.
+- `img/favicon.png` — Official Hamster Hub browser tab icon.
 - `img/og.jpg` — `1200×630` Open Graph social preview image for Facebook / LINE.
 
 ## Editable Course Data (`const COURSE`)

@@ -1,29 +1,18 @@
-# AI Kickoff — Hamster Hub (`hamsterhub.co/kickoff`)
+# AI Kickoff — Hamster Hub (`https://hamsterhub.co/kickoff`)
 
-Single-screen, zero-scroll Christmas-themed landing page for **AI Kickoff** by **Hamster Hub** — *"ใช้ AI เป็นใน 2 ชั่วโมง · ของขวัญวันปีใหม่ ให้เด็กไทยทุกคน"*.
+Single-file, zero-build, single-screen Christmas landing page for **AI Kickoff** by **Hamster Hub**, built to merge directly into `hamsterhub.co` via the Hamster Hub site-sync script (`ROUTE: kickoff`).
 
-## Highlights
-- **1-Screen No-Scroll Layout (`100dvh`)**: Keeps the Core Message front and center with frosted-glass interactive modals (`กดดูเพิ่มเติม`) for Event Content, Timeline, Outcomes, and Learning Atmosphere.
-- **Hamster Hub Winter / Christmas Art Style**: Soft pastel winter sky gradient, snow-capped pines & gifts, midnight navy typography, golden sparkles, and the signature Hamster Hub vertical timeline.
-- **Zero Build Required**: Pure HTML, CSS, and vanilla JavaScript — ready to deploy immediately to GitHub Pages, Cloudflare Pages, Netlify, or Vercel.
+## Structure
+- `index.html` — Complete self-contained landing page (HTML + inline `<style>` + inline `<script>`).
+- `img/hamster-hero.svg` — Christmas AI Hamster mascot illustration matching the Hamster Hub December Timeline art style.
+- `img/favicon.svg` — Hamster Hub Christmas browser icon.
+- `img/og.jpg` — `1200×630` Open Graph social preview image for Facebook / LINE.
 
-## Project Structure
-- `index.html` — Single-screen layout, winter SVG scenery, and frosted-glass modals.
-- `styles.css` — Design tokens, no-scroll responsive layout, and subtle animations.
-- `data.js` — All event copy, schedule, Discord/registration URLs, and benefits (edit here to update content).
-- `app.js` — Modal tabs, keyboard accessibility, share-link copy, and gentle snowfall canvas.
-- `assets/hamster-hero.svg` — Custom Christmas AI Hamster mascot vector illustration (easy to swap for a PNG/SVG cover image anytime).
-- `assets/favicon.svg` — Hamster Hub Christmas browser tab icon.
+## Editable Course Data (`const COURSE`)
+All mutable course values (course name, price, dates, time, platform, registration deadline, seats) are centralized in `const COURSE` at the top of the `<script>` tag inside `index.html`.
+Note: If date or price changes, also update the static SEO copy in `<title>` and `<meta>` tags.
 
-## Quick Local Preview
-Open `index.html` directly in a browser, or run a local server:
-
-```bash
-npx serve .
-```
-
-## Updating Links & Content
-Edit `data.js` to update:
-- `discordInviteUrl` / `registerUrl`
-- `schedule`, `contents`, `benefits`, `atmosphere`
-- `introClipUrl` (when the 1-minute intro video is ready)
+## Merge Notes
+- Registration CTAs use the exact URL `https://www.hamsterhub.co/kickoff`.
+- Top logo links to `https://www.hamsterhub.co/`.
+- No `package.json`, no external local CSS/JS files, no custom registration forms/popups.

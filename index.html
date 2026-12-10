@@ -6,19 +6,35 @@
     <title>AI Kickoff — ใช้ AI เป็นใน 2 ชั่วโมง | Hamster Hub</title>
     <meta
       name="description"
-      content="ใช้ AI เป็นใน 2 ชั่วโมง ของขวัญวันปีใหม่ ให้เด็กไทยทุกคน — สร้างนิทาน 1 เรื่อง ทั้งรูปภาพและเสียงพากย์ด้วย AI ฟรี! วันที่ 18 ธันวาคม 2569 เวลา 19:00-21:00 น. ผ่าน Discord โดย Hamster Hub"
+      content="ใช้ AI เป็นใน 2 ชั่วโมง ของขวัญวันปีใหม่ ให้เด็กไทยทุกคน — สร้างนิทาน 1 เรื่อง ทั้งรูปภาพและเสียงพากย์ด้วย AI ฟรี! วันที่ 18 ธันวาคม 2569 เวลา 19:00–21:00 น. ผ่าน Discord โดย Hamster Hub"
     />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="canonical" href="https://hamsterhub.co/kickoff" />
+
+    <!-- Open Graph / Social Preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Hamster Hub" />
+    <meta property="og:url" content="https://hamsterhub.co/kickoff" />
     <meta property="og:title" content="AI Kickoff — ใช้ AI เป็นใน 2 ชั่วโมง | Hamster Hub" />
     <meta
       property="og:description"
-      content="ของขวัญวันปีใหม่ ให้เด็กไทยทุกคน เรียนฟรีผ่าน Discord วันที่ 18 ธันวาคม 2569 เวลา 19:00-21:00 น."
+      content="ของขวัญวันปีใหม่ ให้เด็กไทยทุกคน เรียนฟรีผ่าน Discord วันที่ 18 ธันวาคม 2569 เวลา 19:00–21:00 น."
     />
-    <meta property="og:url" content="https://hamsterhub.co/kickoff" />
-    <meta property="og:type" content="website" />
-    <meta name="theme-color" content="#C9DFFF" />
-    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <meta property="og:image" content="https://hamsterhub.co/kickoff-site/img/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Kickoff — ใช้ AI เป็นใน 2 ชั่วโมง | Hamster Hub" />
+    <meta
+      name="twitter:description"
+      content="ของขวัญวันปีใหม่ ให้เด็กไทยทุกคน เรียนฟรีผ่าน Discord วันที่ 18 ธันวาคม 2569 เวลา 19:00–21:00 น."
+    />
+    <meta name="twitter:image" content="https://hamsterhub.co/kickoff-site/img/og.jpg" />
 
-    <!-- Fonts: Rounded playful display + crisp readable Thai -->
+    <meta name="theme-color" content="#C9DFFF" />
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg" />
+
+    <!-- Google Fonts: Rounded Playful Display + Crisp Thai -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -26,7 +42,1323 @@
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="./styles.css" />
+    <style>
+      /* ======================================================================
+         AI Kickoff — Hamster Hub Christmas Winter Landing Page
+         Art Style: Soft Pastel Winter Snow, Rounded Frosted Cards, Navy Ink
+         Layout: 1-Screen No-Scroll (100dvh) + Interactive Frosted Detail Modal
+         ====================================================================== */
+
+      :root {
+        --sky-top: #c7dfff;
+        --sky-mid: #deeaff;
+        --sky-lavender: #e7e1ff;
+        --sky-bottom: #f6f4ff;
+
+        --ink-primary: #182144;
+        --ink-secondary: #435075;
+        --ink-muted: #68759b;
+
+        --accent-blue: #2f5bb0;
+        --accent-blue-soft: #eaf1ff;
+        --accent-violet: #6153b8;
+        --accent-violet-soft: #efeaff;
+        --accent-berry: #c94b53;
+        --accent-berry-hover: #b63d45;
+        --accent-berry-soft: #ffecee;
+        --accent-gold: #ffb830;
+        --accent-gold-soft: #fff5db;
+        --swoosh-ice: #b7d7ff;
+
+        --glass-bg: rgba(255, 255, 255, 0.85);
+        --glass-bg-strong: rgba(255, 255, 255, 0.95);
+        --glass-border: rgba(255, 255, 255, 0.96);
+        --shadow-soft: 0 12px 32px rgba(72, 98, 162, 0.13);
+        --shadow-hover: 0 16px 36px rgba(72, 98, 162, 0.2);
+        --shadow-cta: 0 10px 24px rgba(201, 75, 83, 0.32);
+
+        --font-display: 'Fredoka', 'Prompt', 'Noto Sans Thai', sans-serif;
+        --font-heading: 'Prompt', 'Noto Sans Thai', sans-serif;
+        --font-body: 'Noto Sans Thai', 'Prompt', system-ui, -apple-system, sans-serif;
+
+        --radius-pill: 999px;
+        --radius-xl: 32px;
+        --radius-lg: 24px;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        height: 100dvh;
+        overflow: hidden;
+        overflow-x: clip;
+        font-family: var(--font-body);
+        color: var(--ink-primary);
+        background: linear-gradient(
+          158deg,
+          var(--sky-top) 0%,
+          var(--sky-mid) 38%,
+          var(--sky-lavender) 76%,
+          var(--sky-bottom) 100%
+        );
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+
+      /* Ambient Winter Background (Never Competing with Core Message) */
+      .winter-bg {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        overflow: hidden;
+      }
+
+      .light-beam {
+        position: absolute;
+        top: -25%;
+        width: 34%;
+        height: 145%;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.36) 0%,
+          rgba(255, 255, 255, 0.06) 65%,
+          rgba(255, 255, 255, 0) 100%
+        );
+        transform: rotate(24deg);
+        filter: blur(8px);
+      }
+
+      .beam-1 {
+        left: -8%;
+      }
+      .beam-2 {
+        left: 34%;
+        width: 22%;
+        opacity: 0.7;
+      }
+      .beam-3 {
+        right: -6%;
+        width: 30%;
+        opacity: 0.8;
+      }
+
+      .snow-canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+
+      .winter-floor {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -2px;
+        width: 100%;
+        height: clamp(104px, 17vh, 190px);
+      }
+
+      /* Single-Screen No-Scroll Shell (100% width — safe inside iframe) */
+      .page-shell {
+        position: relative;
+        z-index: 1;
+        width: min(1160px, 100%);
+        max-width: 100%;
+        height: 100%;
+        height: 100dvh;
+        margin: 0 auto;
+        padding: clamp(12px, 2.1vh, 24px) clamp(16px, 3%, 40px) clamp(14px, 2.4vh, 26px);
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr) auto;
+        grid-template-columns: minmax(0, 1fr);
+        gap: clamp(10px, 1.6vh, 20px);
+      }
+
+      /* Top Brand Bar */
+      .top-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        min-width: 0;
+        animation: fadeSlideDown 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      .brand-lockup {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+      }
+
+      .brand-line {
+        width: clamp(18px, 3vw, 44px);
+        height: 1.5px;
+        background: rgba(24, 33, 68, 0.28);
+        border-radius: 2px;
+        flex-shrink: 0;
+      }
+
+      .brand-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+        color: var(--ink-primary);
+        transition: opacity 0.18s ease;
+      }
+
+      .brand-badge:hover {
+        opacity: 0.82;
+      }
+
+      .hamster-mark {
+        width: 28px;
+        height: 25px;
+        flex-shrink: 0;
+      }
+
+      .brand-name {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: clamp(0.95rem, 1.25vw, 1.12rem);
+        letter-spacing: 0.01em;
+        color: var(--ink-primary);
+        white-space: nowrap;
+      }
+
+      .top-meta {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+
+      .meta-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 14px;
+        border-radius: var(--radius-pill);
+        background: var(--glass-bg);
+        border: 1.5px solid var(--glass-border);
+        box-shadow: 0 4px 14px rgba(72, 98, 162, 0.1);
+        font-family: var(--font-heading);
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--ink-primary);
+        backdrop-filter: blur(10px);
+        white-space: nowrap;
+      }
+
+      .meta-pill--free {
+        background: var(--accent-berry);
+        border-color: var(--accent-berry);
+        color: #ffffff;
+        letter-spacing: 0.04em;
+        padding: 6px 12px;
+      }
+
+      .meta-pill--status {
+        background: rgba(234, 241, 255, 0.92);
+        color: var(--accent-blue);
+      }
+
+      .status-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #22a06b;
+        display: inline-block;
+        flex-shrink: 0;
+      }
+
+      .status-dot--ended {
+        background: var(--ink-muted);
+      }
+
+      /* Main Hero Stage */
+      .hero-stage {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        align-items: center;
+        gap: clamp(18px, 3.4vw, 54px);
+        min-height: 0;
+        min-width: 0;
+        width: 100%;
+      }
+
+      .hero-copy {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: clamp(9px, 1.5vh, 17px);
+        min-width: 0;
+        max-width: 100%;
+        animation: fadeSlideUp 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      .gift-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 16px;
+        max-width: 100%;
+        border-radius: var(--radius-pill);
+        background: var(--glass-bg-strong);
+        border: 2px solid var(--glass-border);
+        box-shadow: 0 6px 18px rgba(72, 98, 162, 0.12);
+        font-family: var(--font-heading);
+        font-size: clamp(0.82rem, 1.05vw, 0.95rem);
+        font-weight: 600;
+        color: var(--accent-berry);
+      }
+
+      .title-wrap {
+        position: relative;
+        display: inline-block;
+        padding-bottom: 6px;
+        max-width: 100%;
+      }
+
+      .course-title {
+        position: relative;
+        z-index: 1;
+        margin: 0;
+        display: inline-flex;
+        align-items: flex-start;
+        gap: 4px;
+        font-family: var(--font-display);
+        font-size: clamp(2.5rem, 5.2vw, 4.4rem);
+        font-weight: 700;
+        line-height: 1.02;
+        letter-spacing: -0.02em;
+        color: var(--ink-primary);
+      }
+
+      .title-burst {
+        width: clamp(26px, 3vw, 40px);
+        height: auto;
+        margin-top: -5px;
+        margin-left: 2px;
+        flex-shrink: 0;
+        animation: gentlePulse 3.6s ease-in-out infinite;
+      }
+
+      .title-swoosh {
+        position: absolute;
+        left: -4px;
+        right: 24px;
+        bottom: 4px;
+        height: clamp(11px, 1.5vh, 17px);
+        border-radius: var(--radius-pill);
+        background: var(--swoosh-ice);
+        opacity: 0.9;
+        z-index: 0;
+        transform: rotate(-1.2deg);
+      }
+
+      .core-headline {
+        margin: 0;
+        font-family: var(--font-heading);
+        font-size: clamp(1.38rem, 2.55vw, 2.3rem);
+        font-weight: 700;
+        line-height: 1.2;
+        color: var(--accent-blue);
+      }
+
+      .core-subtext {
+        margin: 0;
+        max-width: 500px;
+        font-size: clamp(0.88rem, 1.08vw, 1rem);
+        line-height: 1.6;
+        color: var(--ink-secondary);
+      }
+
+      /* Scannable Fact Chips */
+      .fact-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 10px;
+        max-width: 100%;
+      }
+
+      .fact-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 7px 13px;
+        border-radius: var(--radius-pill);
+        background: rgba(255, 255, 255, 0.8);
+        border: 1.5px solid rgba(255, 255, 255, 0.95);
+        box-shadow: 0 4px 12px rgba(72, 98, 162, 0.08);
+        font-size: clamp(0.76rem, 0.92vw, 0.86rem);
+        color: var(--ink-primary);
+        backdrop-filter: blur(8px);
+      }
+
+      .fact-chip__dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+
+      .fact-chip__dot--blue {
+        background: var(--accent-blue);
+      }
+      .fact-chip__dot--violet {
+        background: var(--accent-violet);
+      }
+      .fact-chip__dot--berry {
+        background: var(--accent-berry);
+      }
+
+      /* Primary & Secondary Action Buttons */
+      .cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 11px;
+        margin-top: clamp(2px, 0.6vh, 8px);
+        max-width: 100%;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: clamp(10px, 1.35vh, 14px) clamp(18px, 2.1vw, 25px);
+        border-radius: var(--radius-pill);
+        font-family: var(--font-heading);
+        font-size: clamp(0.88rem, 1.02vw, 0.98rem);
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        border: 2px solid transparent;
+        white-space: nowrap;
+        transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+          box-shadow 0.2s ease,
+          background-color 0.2s ease;
+      }
+
+      .btn:focus-visible,
+      .dock-btn:focus-visible,
+      .modal-tab:focus-visible,
+      .modal-close:focus-visible,
+      .brand-badge:focus-visible {
+        outline: 3px solid var(--accent-blue);
+        outline-offset: 3px;
+      }
+
+      .btn-primary {
+        background: linear-gradient(180deg, #d8575f 0%, var(--accent-berry) 100%);
+        color: #ffffff;
+        border-color: rgba(255, 255, 255, 0.24);
+        box-shadow: var(--shadow-cta);
+      }
+
+      .btn-primary:hover {
+        background: linear-gradient(180deg, #cf4a52 0%, var(--accent-berry-hover) 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 14px 28px rgba(201, 75, 83, 0.38);
+      }
+
+      .btn-primary:active {
+        transform: translateY(0);
+      }
+
+      .btn-secondary {
+        background: var(--glass-bg-strong);
+        color: var(--ink-primary);
+        border-color: var(--glass-border);
+        box-shadow: 0 8px 20px rgba(72, 98, 162, 0.13);
+      }
+
+      .btn-secondary:hover {
+        background: #ffffff;
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-hover);
+      }
+
+      .btn-arrow {
+        width: 17px;
+        height: 17px;
+        transition: transform 0.2s ease;
+      }
+
+      .btn-secondary:hover .btn-arrow {
+        transform: translateX(3px);
+      }
+
+      .btn-sm {
+        padding: 9px 18px;
+        font-size: 0.88rem;
+      }
+
+      /* Right Column: Frosted Snow Mascot Card */
+      .hero-visual {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 0;
+        min-width: 0;
+        animation: fadeSlideUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      .mascot-card {
+        position: relative;
+        width: min(100%, clamp(260px, 33vw, 400px));
+        aspect-ratio: 1 / 0.96;
+        max-height: clamp(250px, 48vh, 410px);
+        border-radius: var(--radius-xl);
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.94) 0%,
+          rgba(246, 249, 255, 0.9) 100%
+        );
+        border: 3px solid #ffffff;
+        box-shadow: 0 20px 46px rgba(72, 98, 162, 0.16),
+          inset 0 2px 10px rgba(255, 255, 255, 0.9);
+        padding: clamp(12px, 1.8vh, 20px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: softFloat 5.6s ease-in-out infinite;
+      }
+
+      .mascot-frame {
+        width: 100%;
+        height: 100%;
+        border-radius: 22px;
+        background: radial-gradient(circle at 50% 48%, #ffffff 0%, #f5f8ff 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+
+      .mascot-img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+      }
+
+      .sparkle {
+        position: absolute;
+        pointer-events: none;
+      }
+
+      .sparkle-1 {
+        width: 24px;
+        height: 24px;
+        top: -10px;
+        right: 18px;
+        animation: twinkle 3.2s ease-in-out infinite;
+      }
+
+      .sparkle-2 {
+        width: 18px;
+        height: 18px;
+        bottom: 24px;
+        left: -8px;
+        animation: twinkle 3.8s ease-in-out 1.1s infinite;
+      }
+
+      .floating-badge {
+        position: absolute;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 8px 14px;
+        border-radius: var(--radius-pill);
+        background: rgba(255, 255, 255, 0.96);
+        border: 2px solid #ffffff;
+        box-shadow: 0 10px 24px rgba(72, 98, 162, 0.16);
+        font-family: var(--font-heading);
+        font-size: clamp(0.74rem, 0.88vw, 0.84rem);
+        font-weight: 600;
+        color: var(--ink-primary);
+        white-space: nowrap;
+      }
+
+      .floating-badge--top {
+        top: -14px;
+        left: 14px;
+      }
+
+      .floating-badge--bottom {
+        bottom: -14px;
+        right: 14px;
+        color: var(--accent-berry);
+      }
+
+      /* Bottom Quick-Explore Dock (Click to View Details Without Scrolling) */
+      .explore-dock {
+        width: min(940px, 100%);
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: clamp(8px, 1.2vw, 14px);
+        min-width: 0;
+        animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      .dock-btn {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        min-width: 0;
+        padding: clamp(9px, 1.3vh, 13px) clamp(11px, 1.4vw, 16px);
+        border-radius: var(--radius-lg);
+        background: var(--glass-bg);
+        border: 2px solid var(--glass-border);
+        box-shadow: 0 8px 22px rgba(72, 98, 162, 0.12);
+        backdrop-filter: blur(12px);
+        text-align: left;
+        cursor: pointer;
+        color: var(--ink-primary);
+        transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+          background-color 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+
+      .dock-btn:hover {
+        background: rgba(255, 255, 255, 0.97);
+        transform: translateY(-3px);
+        box-shadow: var(--shadow-hover);
+      }
+
+      .dock-btn__icon {
+        width: clamp(32px, 3vw, 42px);
+        height: clamp(32px, 3vw, 42px);
+        border-radius: 13px;
+        display: grid;
+        place-items: center;
+        font-size: clamp(0.96rem, 1.3vw, 1.18rem);
+        flex-shrink: 0;
+      }
+
+      .dock-btn__icon--blue {
+        background: var(--accent-blue-soft);
+      }
+      .dock-btn__icon--violet {
+        background: var(--accent-violet-soft);
+      }
+      .dock-btn__icon--berry {
+        background: var(--accent-berry-soft);
+      }
+      .dock-btn__icon--gold {
+        background: var(--accent-gold-soft);
+      }
+
+      .dock-btn__text {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+      }
+
+      .dock-btn__text strong {
+        font-family: var(--font-heading);
+        font-size: clamp(0.8rem, 0.98vw, 0.94rem);
+        font-weight: 600;
+        color: var(--ink-primary);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .dock-btn__text small {
+        font-size: clamp(0.68rem, 0.84vw, 0.78rem);
+        color: var(--ink-muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      /* Frosted-Glass Detail Modal ("กดดูเพิ่มเติม") */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 40;
+        display: grid;
+        place-items: center;
+        padding: clamp(12px, 2.4%, 28px);
+        background: rgba(24, 33, 68, 0.36);
+        backdrop-filter: blur(8px);
+        animation: fadeIn 0.2s ease-out;
+      }
+
+      .modal-backdrop[hidden] {
+        display: none;
+      }
+
+      .modal-card {
+        width: min(760px, 100%);
+        max-height: min(88dvh, 720px);
+        border-radius: var(--radius-xl);
+        background: linear-gradient(
+          180deg,
+          rgba(247, 250, 255, 0.97) 0%,
+          rgba(244, 241, 255, 0.97) 100%
+        );
+        border: 2.5px solid #ffffff;
+        box-shadow: 0 24px 64px rgba(24, 33, 68, 0.26);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        animation: modalPop 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .modal-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 20px 24px 12px;
+      }
+
+      .modal-eyebrow {
+        display: block;
+        font-family: var(--font-display);
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        color: var(--accent-violet);
+        margin-bottom: 2px;
+      }
+
+      .modal-title {
+        margin: 0;
+        font-family: var(--font-heading);
+        font-size: clamp(1.16rem, 1.9vw, 1.48rem);
+        font-weight: 700;
+        color: var(--ink-primary);
+      }
+
+      .modal-close {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        border: 1.5px solid rgba(24, 33, 68, 0.12);
+        background: #ffffff;
+        color: var(--ink-primary);
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        transition: background-color 0.18s ease, transform 0.18s ease;
+      }
+
+      .modal-close:hover {
+        background: var(--accent-berry-soft);
+        color: var(--accent-berry);
+        transform: scale(1.06);
+      }
+
+      .modal-tabs {
+        display: flex;
+        gap: 8px;
+        padding: 0 24px 14px;
+        border-bottom: 1.5px solid rgba(72, 98, 162, 0.12);
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+
+      .modal-tabs::-webkit-scrollbar {
+        display: none;
+      }
+
+      .modal-tab {
+        padding: 8px 15px;
+        border-radius: var(--radius-pill);
+        border: 1.5px solid transparent;
+        background: rgba(255, 255, 255, 0.75);
+        color: var(--ink-secondary);
+        font-family: var(--font-heading);
+        font-size: 0.87rem;
+        font-weight: 600;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: all 0.18s ease;
+      }
+
+      .modal-tab:hover {
+        background: #ffffff;
+        color: var(--ink-primary);
+      }
+
+      .modal-tab.is-active {
+        background: var(--ink-primary);
+        color: #ffffff;
+        box-shadow: 0 6px 16px rgba(24, 33, 68, 0.2);
+      }
+
+      .modal-body {
+        padding: 18px 24px 20px;
+        overflow-y: auto;
+        flex: 1;
+        min-height: 0;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(97, 83, 184, 0.32) transparent;
+      }
+
+      .modal-body::-webkit-scrollbar {
+        width: 7px;
+      }
+      .modal-body::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .modal-body::-webkit-scrollbar-thumb {
+        background: rgba(97, 83, 184, 0.28);
+        border-radius: 999px;
+      }
+      .modal-body::-webkit-scrollbar-thumb:hover {
+        background: rgba(97, 83, 184, 0.45);
+      }
+
+      .modal-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 24px;
+        background: rgba(255, 255, 255, 0.88);
+        border-top: 1.5px solid rgba(72, 98, 162, 0.1);
+      }
+
+      .modal-footer__meta {
+        font-size: 0.84rem;
+        color: var(--ink-secondary);
+      }
+
+      /* Modal Inner Cards & Signature Hamster Hub Timeline */
+      .tab-intro {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+
+      .tab-intro p {
+        margin: 0;
+        font-size: 0.91rem;
+        color: var(--ink-secondary);
+      }
+
+      .tag-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 12px;
+        border-radius: var(--radius-pill);
+        background: var(--accent-blue-soft);
+        color: var(--accent-blue);
+        font-family: var(--font-heading);
+        font-size: 0.79rem;
+        font-weight: 600;
+      }
+
+      .card-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .info-card {
+        padding: 15px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.93);
+        border: 2px solid #ffffff;
+        box-shadow: 0 8px 20px rgba(72, 98, 162, 0.09);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .info-card__head {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .info-card__badge {
+        width: 38px;
+        height: 38px;
+        border-radius: 13px;
+        display: grid;
+        place-items: center;
+        font-family: var(--font-display);
+        font-size: 1.08rem;
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+
+      .tone-blue {
+        background: var(--accent-blue-soft);
+        color: var(--accent-blue);
+      }
+      .tone-violet {
+        background: var(--accent-violet-soft);
+        color: var(--accent-violet);
+      }
+      .tone-berry {
+        background: var(--accent-berry-soft);
+        color: var(--accent-berry);
+      }
+      .tone-gold {
+        background: var(--accent-gold-soft);
+        color: #b57600;
+      }
+
+      .info-card h3 {
+        margin: 0;
+        font-family: var(--font-heading);
+        font-size: 0.96rem;
+        font-weight: 600;
+        line-height: 1.35;
+        color: var(--ink-primary);
+      }
+
+      .info-card p {
+        margin: 0;
+        font-size: 0.85rem;
+        line-height: 1.55;
+        color: var(--ink-secondary);
+      }
+
+      /* Signature Hamster Hub Vertical Connected-Dot Timeline */
+      .hh-timeline {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding-left: 28px;
+      }
+
+      .hh-timeline::before {
+        content: '';
+        position: absolute;
+        left: 9px;
+        top: 22px;
+        bottom: 22px;
+        width: 3px;
+        border-radius: 3px;
+        background: linear-gradient(
+          180deg,
+          var(--accent-blue) 0%,
+          var(--accent-violet) 52%,
+          var(--accent-berry) 100%
+        );
+        opacity: 0.72;
+      }
+
+      .timeline-item {
+        position: relative;
+        display: grid;
+        grid-template-columns: 118px minmax(0, 1fr);
+        align-items: center;
+        gap: 14px;
+        padding: 11px 16px;
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.94);
+        border: 2px solid #ffffff;
+        box-shadow: 0 7px 18px rgba(72, 98, 162, 0.09);
+      }
+
+      .timeline-item::before {
+        content: '';
+        position: absolute;
+        left: -25px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 15px;
+        height: 15px;
+        border-radius: 50%;
+        background: #ffffff;
+        border: 3.5px solid var(--accent-blue);
+        box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.8);
+      }
+
+      .timeline-item--violet::before {
+        border-color: var(--accent-violet);
+      }
+      .timeline-item--berry::before {
+        border-color: var(--accent-berry);
+      }
+
+      .timeline-badge {
+        padding: 8px 10px;
+        border-radius: 15px;
+        color: #ffffff;
+        text-align: center;
+        font-family: var(--font-display);
+        line-height: 1.25;
+      }
+
+      .timeline-badge strong {
+        display: block;
+        font-size: 0.85rem;
+        font-weight: 700;
+      }
+
+      .timeline-badge span {
+        display: block;
+        font-family: var(--font-heading);
+        font-size: 0.7rem;
+        opacity: 0.92;
+        margin-top: 1px;
+      }
+
+      .timeline-badge--blue {
+        background: var(--accent-blue);
+      }
+      .timeline-badge--violet {
+        background: var(--accent-violet);
+      }
+      .timeline-badge--berry {
+        background: var(--accent-berry);
+      }
+
+      .timeline-content h3 {
+        margin: 0 0 3px;
+        font-family: var(--font-heading);
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: var(--ink-primary);
+      }
+
+      .timeline-content p {
+        margin: 0;
+        font-size: 0.83rem;
+        line-height: 1.48;
+        color: var(--ink-secondary);
+      }
+
+      /* Atmosphere Stack */
+      .vibe-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+      }
+
+      .vibe-card {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 15px 18px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.94);
+        border: 2px solid #ffffff;
+        box-shadow: 0 8px 20px rgba(72, 98, 162, 0.09);
+      }
+
+      .vibe-card__icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 15px;
+        background: var(--accent-violet-soft);
+        display: grid;
+        place-items: center;
+        font-size: 1.35rem;
+        flex-shrink: 0;
+      }
+
+      .vibe-card h3 {
+        margin: 0 0 4px;
+        font-family: var(--font-heading);
+        font-size: 0.97rem;
+        font-weight: 600;
+      }
+
+      .vibe-card p {
+        margin: 0;
+        font-size: 0.85rem;
+        line-height: 1.55;
+        color: var(--ink-secondary);
+      }
+
+      /* Keyframes (Subtle, Supports Message) */
+      @keyframes fadeSlideDown {
+        from {
+          opacity: 0.88;
+          transform: translateY(-6px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes fadeSlideUp {
+        from {
+          opacity: 0.88;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes softFloat {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-7px);
+        }
+      }
+
+      @keyframes gentlePulse {
+        0%,
+        100% {
+          transform: scale(1) rotate(0deg);
+        }
+        50% {
+          transform: scale(1.07) rotate(3deg);
+        }
+      }
+
+      @keyframes twinkle {
+        0%,
+        100% {
+          opacity: 0.65;
+          transform: scale(0.92);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1.12);
+        }
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      @keyframes modalPop {
+        from {
+          opacity: 0;
+          transform: translateY(14px) scale(0.97);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      /* Responsive Single-Screen Adaptation (Zero Horizontal Overflow @ 375px & 1280px) */
+      @media (max-width: 920px) {
+        .hero-stage {
+          grid-template-columns: minmax(0, 1fr);
+          gap: clamp(10px, 1.8vh, 18px);
+          text-align: center;
+        }
+
+        .hero-copy {
+          align-items: center;
+          order: 2;
+          width: 100%;
+        }
+
+        .core-subtext {
+          max-width: 100%;
+        }
+
+        .hero-visual {
+          order: 1;
+          width: 100%;
+        }
+
+        .mascot-card {
+          width: clamp(148px, 36vw, 220px);
+          max-height: 23vh;
+          padding: 9px;
+          border-radius: 24px;
+        }
+
+        .floating-badge {
+          display: none;
+        }
+
+        .fact-row,
+        .cta-row {
+          justify-content: center;
+        }
+
+        .explore-dock {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 640px) {
+        .page-shell {
+          padding: 12px 14px 14px;
+          gap: 10px;
+        }
+
+        .top-meta {
+          display: none;
+        }
+
+        .top-bar {
+          justify-content: center;
+        }
+
+        .gift-pill {
+          padding: 5px 12px;
+          font-size: 0.78rem;
+        }
+
+        .course-title {
+          font-size: clamp(2.1rem, 9.5vw, 2.75rem);
+        }
+
+        .core-headline {
+          font-size: clamp(1.22rem, 5.4vw, 1.5rem);
+        }
+
+        .core-subtext {
+          font-size: 0.82rem;
+          line-height: 1.48;
+        }
+
+        .fact-row {
+          gap: 6px;
+        }
+
+        .fact-chip {
+          padding: 5px 10px;
+          font-size: 0.72rem;
+        }
+
+        .cta-row {
+          gap: 8px;
+        }
+
+        .btn {
+          padding: 9px 15px;
+          font-size: 0.84rem;
+        }
+
+        .dock-btn {
+          padding: 8px 10px;
+          border-radius: 16px;
+          gap: 8px;
+        }
+
+        .dock-btn__text strong {
+          font-size: 0.78rem;
+        }
+
+        .dock-btn__text small {
+          display: none;
+        }
+
+        .modal-header {
+          padding: 16px 16px 10px;
+        }
+
+        .modal-tabs {
+          padding: 0 16px 12px;
+        }
+
+        .modal-body {
+          padding: 14px 16px 16px;
+        }
+
+        .card-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .timeline-item {
+          grid-template-columns: 1fr;
+          gap: 8px;
+        }
+
+        .timeline-badge {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          width: fit-content;
+          padding: 5px 12px;
+        }
+
+        .modal-footer {
+          flex-direction: column;
+          align-items: stretch;
+          text-align: center;
+          padding: 12px 16px;
+        }
+      }
+
+      @media (max-height: 700px) and (max-width: 640px) {
+        .mascot-card {
+          width: 124px;
+          max-height: 17vh;
+          padding: 7px;
+          border-radius: 18px;
+        }
+
+        .hero-copy {
+          gap: 6px;
+        }
+
+        .core-subtext {
+          display: -webkit-box;
+          -webkit-line-clamp: 2;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+        }
+      }
+
+      /* Safety valve only for ultra-short landscape screens inside iframes */
+      @media (max-height: 540px) {
+        html,
+        body {
+          overflow-y: auto;
+          height: auto;
+          min-height: 100%;
+        }
+
+        .page-shell {
+          height: auto;
+          min-height: 100dvh;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
   </head>
   <body>
     <!-- Ambient Winter Background Layer -->
@@ -44,13 +1376,11 @@
         xmlns="http://www.w3.org/2000/svg"
         preserveAspectRatio="xMidYMax slice"
       >
-        <!-- Back Soft Snow Hills -->
         <path
           d="M0 150C240 108 420 132 680 156C940 180 1180 110 1440 140V210H0V150Z"
           fill="#EEF4FF"
           fill-opacity="0.85"
         />
-        <!-- Front Snow Hills -->
         <path
           d="M0 172C280 135 520 188 780 165C1040 142 1240 155 1440 175V210H0V172Z"
           fill="#FFFFFF"
@@ -66,7 +1396,7 @@
           <path d="M52 84L76 116C62 122 42 122 28 116L52 84Z" fill="#EBF3FF" />
         </g>
 
-        <!-- Left Red & Gold Gift Boxes -->
+        <!-- Left Christmas Gift Boxes -->
         <g transform="translate(112, 128) rotate(-8)">
           <rect x="0" y="16" width="54" height="44" rx="8" fill="#D5575E" />
           <rect x="-4" y="10" width="62" height="14" rx="5" fill="#E66A71" />
@@ -91,7 +1421,7 @@
           <path d="M52 84L76 116C62 122 42 122 28 116L52 84Z" fill="#EBF3FF" />
         </g>
 
-        <!-- Right Red & Gold Gift Box -->
+        <!-- Right Christmas Gift Box -->
         <g transform="translate(1248, 130) rotate(6)">
           <rect x="0" y="16" width="52" height="42" rx="8" fill="#C94B53" />
           <rect x="-4" y="10" width="60" height="14" rx="5" fill="#DE5F67" />
@@ -102,13 +1432,13 @@
       </svg>
     </div>
 
-    <!-- Single-Screen No-Scroll App Shell -->
+    <!-- Single-Screen No-Scroll Shell -->
     <div class="page-shell">
-      <!-- Top Brand Bar (Exact Hamster Hub Reference Header) -->
+      <!-- Top Brand Bar -->
       <header class="top-bar">
-        <div class="brand-lockup" aria-label="Hamster Hub">
+        <div class="brand-lockup">
           <span class="brand-line" aria-hidden="true"></span>
-          <span class="brand-badge">
+          <a href="https://www.hamsterhub.co/" class="brand-badge" aria-label="กลับหน้าแรก Hamster Hub">
             <svg
               class="hamster-mark"
               viewBox="0 0 36 32"
@@ -136,13 +1466,19 @@
               />
             </svg>
             <span class="brand-name">Hamster Hub</span>
-          </span>
+          </a>
           <span class="brand-line" aria-hidden="true"></span>
         </div>
 
         <div class="top-meta">
-          <span class="meta-pill meta-pill--free">FREE</span>
-          <span class="meta-pill">18 ธ.ค. 2569 · Discord</span>
+          <span class="meta-pill meta-pill--status" id="courseStatusPill">
+            <span class="status-dot" id="courseStatusDot" aria-hidden="true"></span>
+            <span data-course="statusText">เปิดรับสมัครแล้ว</span>
+          </span>
+          <span class="meta-pill meta-pill--free" data-course="priceBadge">FREE</span>
+          <span class="meta-pill">
+            <span data-course="shortDateThai"></span> · <span data-course="platform"></span>
+          </span>
         </div>
       </header>
 
@@ -151,14 +1487,13 @@
         <!-- Left: Message-First Hero -->
         <section class="hero-copy" aria-labelledby="courseTitle">
           <div class="gift-pill">
-            <span class="gift-pill__icon" aria-hidden="true">🎁</span>
-            <span id="coreMessageGift">ของขวัญวันปีใหม่ ให้เด็กไทยทุกคน</span>
+            <span aria-hidden="true">🎁</span>
+            <span data-course="coreMessageGift"></span>
           </div>
 
           <div class="title-wrap">
             <h1 id="courseTitle" class="course-title">
-              <span class="course-title__text">AI Kickoff</span>
-              <!-- Signature 3-ray yellow burst from reference poster -->
+              <span data-course="name"></span>
               <svg class="title-burst" viewBox="0 0 48 44" fill="none" aria-hidden="true">
                 <path d="M10 22L18 5" stroke="#FFB830" stroke-width="5.5" stroke-linecap="round" />
                 <path d="M21 29L38 16" stroke="#FFB830" stroke-width="5.5" stroke-linecap="round" />
@@ -168,39 +1503,38 @@
             <div class="title-swoosh" aria-hidden="true"></div>
           </div>
 
-          <p id="coreMessageMain" class="core-headline">ใช้ AI เป็นใน 2 ชั่วโมง</p>
-          <p id="coreSubtext" class="core-subtext">
-            ฝึกจินตนาการและการเล่าเรื่อง สร้างนิทาน 1 เรื่องครบทั้งรูปภาพและเสียงพากย์ด้วย AI
-            ในกิจกรรมออนไลน์สุดสนุกบน Discord
-          </p>
+          <p class="core-headline" data-course="coreMessageMain"></p>
+          <p class="core-subtext" data-course="coreSubtext"></p>
 
-          <!-- Clean Scannable Fact Chips -->
+          <!-- Key Course Facts (All hydrated from COURSE) -->
           <div class="fact-row" aria-label="ข้อมูลสำคัญของกิจกรรม">
             <div class="fact-chip">
               <span class="fact-chip__dot fact-chip__dot--blue"></span>
-              <span><strong>18 ธ.ค. 2569</strong> · 19:00–21:00 น.</span>
+              <span>
+                <strong data-course="shortDateThai"></strong> · <span data-course="time"></span>
+              </span>
             </div>
             <div class="fact-chip">
               <span class="fact-chip__dot fact-chip__dot--violet"></span>
-              <span><strong>Discord</strong> · งานเดี่ยว</span>
+              <span>
+                <strong data-course="platform"></strong> · <span data-course="workMode"></span>
+              </span>
             </div>
             <div class="fact-chip">
               <span class="fact-chip__dot fact-chip__dot--berry"></span>
-              <span><strong>ฟรี!</strong> · ลุ้นบัตรสอยดาวปีใหม่</span>
+              <span>
+                <strong data-course="priceText"></strong> · ลุ้นบัตรสอยดาวปีใหม่
+              </span>
             </div>
           </div>
 
-          <!-- Primary CTA + View More Trigger -->
+          <!-- Primary Registration Link (Exact Hamster Hub Handoff URL) + View More -->
           <div class="cta-row">
-            <button type="button" class="btn btn-primary" id="openJoinBtn">
-              <span class="btn-icon" aria-hidden="true">🎄</span>
+            <a href="https://www.hamsterhub.co/kickoff" class="btn btn-primary">
+              <span aria-hidden="true">🎄</span>
               <span>สมัครเข้าร่วมฟรี</span>
-            </button>
-            <button
-              type="button"
-              class="btn btn-secondary"
-              data-open-modal="overview"
-            >
+            </a>
+            <button type="button" class="btn btn-secondary" data-open-modal="overview">
               <span>ดูรายละเอียดเพิ่มเติม</span>
               <svg class="btn-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                 <path
@@ -218,7 +1552,6 @@
         <!-- Right: Frosted Christmas Mascot Showcase -->
         <section class="hero-visual" aria-label="มาสคอต AI Kickoff">
           <div class="mascot-card">
-            <!-- Subtle twinkling sparkles -->
             <svg class="sparkle sparkle-1" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path
                 d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z"
@@ -234,14 +1567,14 @@
 
             <div class="mascot-frame">
               <img
-                id="heroMascotImg"
                 class="mascot-img"
-                src="./assets/hamster-hero.svg"
+                src="img/hamster-hero.svg"
                 alt="มาสคอตแฮมสเตอร์ Hamster Hub สวมหมวกซานต้ากำลังสร้างนิทานด้วย AI"
+                width="420"
+                height="400"
               />
             </div>
 
-            <!-- Two clean floating summary badges -->
             <div class="floating-badge floating-badge--top">
               <span aria-hidden="true">📖</span>
               <span>นิทาน 1 เรื่อง + ภาพ + เสียง AI</span>
@@ -254,13 +1587,13 @@
         </section>
       </main>
 
-      <!-- Bottom Quick-Explore Dock (Click to view details without scrolling) -->
+      <!-- Bottom Quick-Explore Dock (Click to View Details Without Scrolling) -->
       <nav class="explore-dock" aria-label="ดูรายละเอียดกิจกรรมเพิ่มเติม">
         <button type="button" class="dock-btn" data-open-modal="overview">
           <span class="dock-btn__icon dock-btn__icon--blue" aria-hidden="true">✨</span>
           <span class="dock-btn__text">
             <strong>เนื้อหากิจกรรม</strong>
-            <small>1 สาย · งานเดี่ยว</small>
+            <small>1 สาย · <span data-course="workMode"></span></small>
           </span>
         </button>
 
@@ -268,7 +1601,7 @@
           <span class="dock-btn__icon dock-btn__icon--violet" aria-hidden="true">🗓️</span>
           <span class="dock-btn__text">
             <strong>ตารางเวลา</strong>
-            <small>18.30 – 21.30 น.</small>
+            <small data-course="fullTime"></small>
           </span>
         </button>
 
@@ -284,7 +1617,7 @@
           <span class="dock-btn__icon dock-btn__icon--gold" aria-hidden="true">🎮</span>
           <span class="dock-btn__text">
             <strong>บรรยากาศการเรียน</strong>
-            <small>สนุก จับมือทำบน Discord</small>
+            <small>สนุก จับมือทำบน <span data-course="platform"></span></small>
           </span>
         </button>
       </nav>
@@ -299,7 +1632,7 @@
       aria-labelledby="detailModalTitle"
       hidden
     >
-      <div class="modal-card modal-card--detail">
+      <div class="modal-card">
         <div class="modal-header">
           <div>
             <span class="modal-eyebrow">AI KICKOFF · HAMSTER HUB</span>
@@ -315,7 +1648,6 @@
           </button>
         </div>
 
-        <!-- Tabs inside Modal -->
         <div class="modal-tabs" role="tablist" aria-label="หมวดหมู่รายละเอียด">
           <button
             type="button"
@@ -355,97 +1687,530 @@
           </button>
         </div>
 
-        <!-- Dynamic Tab Body (rendered from data.js) -->
         <div id="detailModalBody" class="modal-body" tabindex="0"></div>
 
-        <!-- Persistent Modal Footer CTA -->
         <div class="modal-footer">
           <div class="modal-footer__meta">
-            <strong>18 ธันวาคม 2569</strong> · 19:00–21:00 น. · ฟรีผ่าน Discord
+            <strong data-course="dateThai"></strong> · <span data-course="time"></span> ·
+            <span data-course="priceText"></span> ผ่าน <span data-course="platform"></span>
           </div>
-          <button type="button" class="btn btn-primary btn-sm" id="modalJoinBtn">
+          <a href="https://www.hamsterhub.co/kickoff" class="btn btn-primary btn-sm">
             🎄 สมัครเข้าร่วมฟรี
-          </button>
+          </a>
         </div>
       </div>
     </div>
 
-    <!-- Join / Registration Modal -->
-    <div
-      id="joinModal"
-      class="modal-backdrop"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="joinModalTitle"
-      hidden
-    >
-      <div class="modal-card modal-card--join">
-        <div class="modal-header">
-          <div>
-            <span class="modal-eyebrow">FREE CHRISTMAS GIFT</span>
-            <h2 id="joinModalTitle" class="modal-title">เข้าร่วม AI Kickoff ฟรี! 🎄</h2>
-          </div>
-          <button
-            type="button"
-            class="modal-close"
-            data-close-modal
-            aria-label="ปิดหน้าต่าง"
-          >
-            ✕
-          </button>
-        </div>
+    <script>
+      // ข้อมูลที่ต้องตรงกับ record คอร์สใน Hamster Hub: แก้ที่นี่ที่เดียว
+      const COURSE = {
+        name: 'AI Kickoff',
+        price: 0, // บาท (0 = ฟรี)
+        priceText: 'ฟรี!',
+        priceBadge: 'FREE',
+        start: '2026-12-18', // วันเริ่ม (ISO — 18 ธันวาคม 2569)
+        end: '2026-12-18', // วันจบ (ISO)
+        dateThai: '18 ธันวาคม 2569',
+        shortDateThai: '18 ธ.ค. 2569',
+        time: '19:00–21:00 น.',
+        fullTime: '18.30 – 21.30 น.',
+        platform: 'Discord',
+        workMode: 'งานเดี่ยว',
+        registerDeadline: null, // ISO หรือ null ถ้ายังไม่กำหนด
+        seats: null, // จำนวนที่นั่ง หรือ null
+        coreMessageMain: 'ใช้ AI เป็นใน 2 ชั่วโมง',
+        coreMessageGift: 'ของขวัญวันปีใหม่ ให้เด็กไทยทุกคน',
+        coreSubtext:
+          'ฝึกจินตนาการและการเล่าเรื่อง สร้างนิทาน 1 เรื่องครบทั้งรูปภาพและเสียงพากย์ด้วย AI ในกิจกรรมออนไลน์สุดสนุกบน Discord',
+      };
 
-        <div class="join-body">
-          <div class="join-highlight">
-            <div class="join-highlight__row">
-              <span>📅 วันและเวลา</span>
-              <strong>18 ธันวาคม 2569 · 19:00–21:00 น.</strong>
-            </div>
-            <div class="join-highlight__row">
-              <span>💬 สถานที่เรียน</span>
-              <strong>ออนไลน์ผ่าน Discord (Hamster Hub)</strong>
-            </div>
-            <div class="join-highlight__row">
-              <span>🎟️ ค่าใช้จ่าย</span>
-              <strong class="text-berry">ฟรี! ของขวัญวันปีใหม่ให้เด็กไทยทุกคน</strong>
-            </div>
-            <div class="join-highlight__row">
-              <span>🧑‍💻 รูปแบบงาน</span>
-              <strong>งานเดี่ยว · สร้างนิทาน 1 เรื่องด้วย AI</strong>
-            </div>
-          </div>
+      (function () {
+        'use strict';
 
-          <div class="join-checklist">
-            <p class="join-checklist__title">สิ่งที่ต้องเตรียมก่อนเข้าเรียน (Check-in 18.30 น.)</p>
-            <ul>
-              <li>คอมพิวเตอร์ โน้ตบุ๊ก หรือแท็บเล็ตที่เชื่อมต่ออินเทอร์เน็ต</li>
-              <li>บัญชี Discord สำหรับเข้าห้องเรียนและร่วมกิจกรรมกับพี่ๆ</li>
-              <li>ไม่จำเป็นต้องมีพื้นฐาน AI มาก่อน พี่ๆ สอนแบบจับมือทำทุกขั้นตอน</li>
-            </ul>
-          </div>
+        // คำนวณสถานะกิจกรรมตามวันที่ของผู้เข้าชมเทียบกับ COURSE
+        function computeCourseStatus() {
+          const now = new Date();
+          const todayIso = [
+            now.getFullYear(),
+            String(now.getMonth() + 1).padStart(2, '0'),
+            String(now.getDate()).padStart(2, '0'),
+          ].join('-');
 
-          <div class="join-actions">
-            <a
-              id="joinDiscordLink"
-              href="https://discord.gg/hamsterhub"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-primary btn-full"
-            >
-              <span>💬 เข้าห้อง Discord Hamster Hub</span>
-            </a>
-            <button type="button" class="btn btn-secondary btn-full" id="copyUrlBtn">
-              <span>🔗 คัดลอกลิงก์ชวนเพื่อน (hamsterhub.co/kickoff)</span>
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
+          if (COURSE.end && todayIso > COURSE.end) {
+            return { text: 'จบกิจกรรมรอบนี้แล้ว', ended: true };
+          }
+          if (COURSE.start && todayIso >= COURSE.start && todayIso <= COURSE.end) {
+            return { text: 'เริ่มกิจกรรมวันนี้!', ended: false };
+          }
+          if (COURSE.registerDeadline && todayIso > COURSE.registerDeadline) {
+            return { text: 'ปิดรับสมัครแล้ว', ended: true };
+          }
+          if (COURSE.seats !== null && COURSE.seats !== undefined) {
+            return { text: 'เปิดรับสมัคร · ' + COURSE.seats + ' ที่นั่ง', ended: false };
+          }
+          return { text: 'เปิดรับสมัครแล้ว', ended: false };
+        }
 
-    <!-- Subtle Copy Toast -->
-    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+        const status = computeCourseStatus();
+        COURSE.statusText = status.text;
 
-    <script src="./data.js"></script>
-    <script src="./app.js"></script>
+        const statusDot = document.getElementById('courseStatusDot');
+        if (statusDot && status.ended) {
+          statusDot.classList.add('status-dot--ended');
+        }
+
+        // เติมข้อความทุกจุดจาก COURSE: <span data-course="..."></span>
+        document.querySelectorAll('[data-course]').forEach((el) => {
+          const key = el.dataset.course;
+          if (Object.prototype.hasOwnProperty.call(COURSE, key) && COURSE[key] !== null) {
+            el.textContent = String(COURSE[key]);
+          }
+        });
+
+        // เนื้อหาละเอียดสำหรับ Modal กดดูเพิ่มเติม
+        const DETAILS = {
+          contents: [
+            {
+              icon: '✨',
+              tone: 'blue',
+              title: 'ฝึกจินตนาการและการเล่าเรื่อง',
+              desc: 'ปูพื้นฐานการคิดโครงเรื่องและการสื่อสารไอเดียให้น่าติดตามแบบมือโปร',
+            },
+            {
+              icon: '📖',
+              tone: 'violet',
+              title: 'สร้างนิทาน 1 เรื่อง ทั้งรูปภาพและเสียงพากย์ด้วย AI',
+              desc: 'ลงมือสร้างสรรค์ครบจบในงานเดียว ตั้งแต่ภาพประกอบ คำบรรยาย ไปจนถึงเสียงพากย์',
+            },
+            {
+              icon: '🏆',
+              tone: 'berry',
+              title: 'แข่งขันหางานที่เล่าเรื่องได้ดีที่สุด',
+              desc: 'ประชันไอเดียการเล่าเรื่องสุดสร้างสรรค์ พร้อมรับคำแนะนำจากพี่ๆ แบบเป็นกันเอง',
+            },
+            {
+              icon: '🌟',
+              tone: 'gold',
+              title: 'Lucky Prize บัตรสอยดาว',
+              desc: 'ลุ้นรับบัตรสอยดาวสุดพิเศษ สำหรับนำไปใช้ร่วมสนุกในกิจกรรมวันปีใหม่ของ Hamster Hub',
+            },
+          ],
+          schedule: [
+            {
+              time: '18.30 – 19.00',
+              tag: 'Check-in',
+              title: 'เตรียมตัว ลงทะเบียนกิจกรรม',
+              desc: 'เข้าห้อง Discord เช็กชื่อ เตรียมอุปกรณ์ให้พร้อมก่อนเริ่มความสนุก',
+              tone: 'blue',
+            },
+            {
+              time: '19.00 – 19.20',
+              tag: 'Ice Breaking',
+              title: 'กิจกรรมสันทนาการ',
+              desc: 'ละลายพฤติกรรม ทำความรู้จักเพื่อนใหม่และพี่ๆ ทีมงานผ่านเกมสนุกๆ',
+              tone: 'blue',
+            },
+            {
+              time: '19.40 – 20.00',
+              tag: 'Workshop 1',
+              title: 'สร้างสรรค์ภาพและคำบรรยายด้วย AI',
+              desc: 'เรียนรู้การเขียน Prompt และใช้เครื่องมือ AI สร้างภาพประกอบนิทานให้น่าดึงดูด',
+              tone: 'violet',
+            },
+            {
+              time: '20.00 – 20.20',
+              tag: 'Workshop 2',
+              title: 'สร้างเสียงบรรยาย (Voiceover) ด้วย AI',
+              desc: 'เติมชีวิตให้นิทานด้วยเสียงพากย์จาก AI ให้เล่าเรื่องได้สนุกเหมือนสื่อโซเชียล',
+              tone: 'violet',
+            },
+            {
+              time: '20.20 – 20.50',
+              tag: 'Create',
+              title: 'สร้างสรรค์เรื่องราวในแบบของตัวเอง',
+              desc: 'ลงมือทำนิทานเดี่ยวของตัวเอง 1 เรื่องเต็ม โดยมีพี่ๆ คอยช่วยจับมือทำตลอดช่วง',
+              tone: 'berry',
+            },
+            {
+              time: '20.50 – 21.10',
+              tag: 'Wrap-up',
+              title: 'สรุปภาพรวมและปิดกิจกรรมหลัก',
+              desc: 'รวบรวมผลงาน สรุปทักษะ AI ที่ได้เรียนรู้ และแนวทางนำไปต่อยอดสร้างพอร์ต',
+              tone: 'blue',
+            },
+            {
+              time: '21.10 – 21.30',
+              tag: 'Award & Q&A',
+              title: 'ประกาศรางวัล และช่วงถาม-ตอบกับพี่ๆ',
+              desc: 'ประกาศผู้ชนะการเล่าเรื่อง จับรางวัลบัตรสอยดาว Lucky Prize และคุยเล่นถาม-ตอบ',
+              tone: 'berry',
+            },
+          ],
+          benefits: [
+            {
+              badge: '01',
+              tone: 'blue',
+              title: 'พื้นฐานการใช้ AI',
+              desc: 'เริ่มต้นใช้เครื่องมือ AI ได้จริงใน 2 ชั่วโมง แม้ไม่เคยมีพื้นฐานมาก่อน',
+            },
+            {
+              badge: '02',
+              tone: 'violet',
+              title: 'วิธีใช้ AI สร้างสื่อ เหมือนในโซเชียล',
+              desc: 'รู้ขั้นตอนสร้างทั้งภาพ บทบรรยาย และเสียงพากย์สไตล์คอนเทนต์ยุคใหม่',
+            },
+            {
+              badge: '03',
+              tone: 'berry',
+              title: 'ผลงานเอาไปใส่พอร์ตได้',
+              desc: 'จบกิจกรรมพร้อมผลงานนิทาน AI ชิ้นจริงของตัวเองสำหรับต่อยอดใส่ Portfolio',
+            },
+            {
+              badge: '04',
+              tone: 'gold',
+              title: 'ลุ้นบัตรสอยดาวกิจกรรมปีใหม่',
+              desc: 'สิทธิ์ลุ้นรับ Lucky Prize บัตรสอยดาวไปใช้สนุกต่อในกิจกรรมวันปีใหม่',
+            },
+          ],
+          atmosphere: [
+            {
+              icon: '🎮',
+              title: 'เรียนสนุกด้วยเกม พี่ๆ ใจดี สอนแบบจับมือทำ',
+              desc: 'ไม่เครียด ไม่ใช่การนั่งฟังบรรยายน่าเบื่อ มีเกมสลับเวิร์กชอปและพี่เลี้ยงคอยช่วยทีละขั้น',
+            },
+            {
+              icon: '🤝',
+              title: 'สภาพแวดล้อมดี เรียนรู้ไปพร้อมกับเพื่อน',
+              desc: 'สังคมการเรียนรู้อบอุ่นบน Discord ได้แลกเปลี่ยนไอเดียและสร้างผลงานไปพร้อมกับเพื่อนวัยเดียวกัน',
+            },
+            {
+              icon: '🧑‍💻',
+              title: 'งานเดี่ยว ทำตามจังหวะของตัวเองได้เต็มที่',
+              desc: 'ทุกคนได้ลงมือทำจริงด้วยตัวเอง 100% ปล่อยจินตนาการได้เต็มที่และได้ผลงานเป็นของตัวเอง',
+            },
+          ],
+        };
+
+        const detailModal = document.getElementById('detailModal');
+        const detailModalTitle = document.getElementById('detailModalTitle');
+        const detailModalBody = document.getElementById('detailModalBody');
+        const modalTabs = Array.from(document.querySelectorAll('.modal-tab'));
+
+        const TAB_TITLES = {
+          overview: 'เนื้อหากิจกรรม ' + COURSE.name,
+          schedule: 'ตารางเวลากิจกรรม (' + COURSE.dateThai + ')',
+          benefits: 'เรียนจบแล้วได้อะไร?',
+          vibe: 'วิธีเรียนและบรรยากาศบน ' + COURSE.platform,
+        };
+
+        let lastTriggerEl = null;
+
+        function escapeHtml(str) {
+          return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+        }
+
+        function renderOverviewTab() {
+          const cards = DETAILS.contents
+            .map(
+              (item) =>
+                '<article class="info-card">' +
+                '<div class="info-card__head">' +
+                '<span class="info-card__badge tone-' +
+                escapeHtml(item.tone) +
+                '" aria-hidden="true">' +
+                escapeHtml(item.icon) +
+                '</span>' +
+                '<h3>' +
+                escapeHtml(item.title) +
+                '</h3>' +
+                '</div>' +
+                '<p>' +
+                escapeHtml(item.desc) +
+                '</p>' +
+                '</article>'
+            )
+            .join('');
+
+          return (
+            '<div class="tab-intro">' +
+            '<p>กิจกรรม <strong>1 สายหลัก</strong> ลงมือทำจริงแบบ <strong>' +
+            escapeHtml(COURSE.workMode) +
+            '</strong> ใช้ AI สร้างผลงานนิทานของตัวเองจนเสร็จในคืนเดียว</p>' +
+            '<span class="tag-pill">🧑‍💻 ' +
+            escapeHtml(COURSE.workMode) +
+            ' · ' +
+            escapeHtml(COURSE.priceText) +
+            '</span>' +
+            '</div>' +
+            '<div class="card-grid">' +
+            cards +
+            '</div>'
+          );
+        }
+
+        function renderScheduleTab() {
+          const items = DETAILS.schedule
+            .map(
+              (slot) =>
+                '<article class="timeline-item timeline-item--' +
+                escapeHtml(slot.tone) +
+                '">' +
+                '<div class="timeline-badge timeline-badge--' +
+                escapeHtml(slot.tone) +
+                '">' +
+                '<strong>' +
+                escapeHtml(slot.time) +
+                '</strong>' +
+                '<span>' +
+                escapeHtml(slot.tag) +
+                '</span>' +
+                '</div>' +
+                '<div class="timeline-content">' +
+                '<h3>' +
+                escapeHtml(slot.title) +
+                '</h3>' +
+                '<p>' +
+                escapeHtml(slot.desc) +
+                '</p>' +
+                '</div>' +
+                '</article>'
+            )
+            .join('');
+
+          return (
+            '<div class="tab-intro">' +
+            '<p>วันศุกร์ที่ <strong>' +
+            escapeHtml(COURSE.dateThai) +
+            '</strong> · เวลาหลัก <strong>' +
+            escapeHtml(COURSE.time) +
+            '</strong> (Check-in ตั้งแต่ 18.30 น.)</p>' +
+            '<span class="tag-pill">💬 ออนไลน์ผ่าน ' +
+            escapeHtml(COURSE.platform) +
+            '</span>' +
+            '</div>' +
+            '<div class="hh-timeline">' +
+            items +
+            '</div>'
+          );
+        }
+
+        function renderBenefitsTab() {
+          const cards = DETAILS.benefits
+            .map(
+              (item) =>
+                '<article class="info-card">' +
+                '<div class="info-card__head">' +
+                '<span class="info-card__badge tone-' +
+                escapeHtml(item.tone) +
+                '">' +
+                escapeHtml(item.badge) +
+                '</span>' +
+                '<h3>' +
+                escapeHtml(item.title) +
+                '</h3>' +
+                '</div>' +
+                '<p>' +
+                escapeHtml(item.desc) +
+                '</p>' +
+                '</article>'
+            )
+            .join('');
+
+          return (
+            '<div class="tab-intro">' +
+            '<p>จบ 2 ชั่วโมงนี้ น้องๆ จะได้ทั้งทักษะ AI พื้นฐานและผลงานจริงติดตัวกลับไปต่อยอดได้ทันที</p>' +
+            '<span class="tag-pill">🌟 ของขวัญปีใหม่จาก Hamster Hub</span>' +
+            '</div>' +
+            '<div class="card-grid">' +
+            cards +
+            '</div>'
+          );
+        }
+
+        function renderVibeTab() {
+          const cards = DETAILS.atmosphere
+            .map(
+              (item) =>
+                '<article class="vibe-card">' +
+                '<div class="vibe-card__icon" aria-hidden="true">' +
+                escapeHtml(item.icon) +
+                '</div>' +
+                '<div>' +
+                '<h3>' +
+                escapeHtml(item.title) +
+                '</h3>' +
+                '<p>' +
+                escapeHtml(item.desc) +
+                '</p>' +
+                '</div>' +
+                '</article>'
+            )
+            .join('');
+
+          return (
+            '<div class="tab-intro">' +
+            '<p>เรียนออนไลน์ผ่าน <strong>' +
+            escapeHtml(COURSE.platform) +
+            '</strong> แบบเป็นกันเอง สนุก ไม่กดดัน และมีพี่ๆ คอยดูแลตลอดกิจกรรม</p>' +
+            '<span class="tag-pill">🎄 สอนแบบจับมือทำ</span>' +
+            '</div>' +
+            '<div class="vibe-stack">' +
+            cards +
+            '</div>'
+          );
+        }
+
+        function selectTab(tabKey) {
+          const validKey = Object.prototype.hasOwnProperty.call(TAB_TITLES, tabKey)
+            ? tabKey
+            : 'overview';
+
+          modalTabs.forEach((btn) => {
+            const active = btn.dataset.tab === validKey;
+            btn.classList.toggle('is-active', active);
+            btn.setAttribute('aria-selected', String(active));
+          });
+
+          detailModalTitle.textContent = TAB_TITLES[validKey];
+
+          if (validKey === 'overview') {
+            detailModalBody.innerHTML = renderOverviewTab();
+          } else if (validKey === 'schedule') {
+            detailModalBody.innerHTML = renderScheduleTab();
+          } else if (validKey === 'benefits') {
+            detailModalBody.innerHTML = renderBenefitsTab();
+          } else {
+            detailModalBody.innerHTML = renderVibeTab();
+          }
+
+          detailModalBody.scrollTop = 0;
+        }
+
+        function openDetailModal(tabKey, triggerEl) {
+          lastTriggerEl = triggerEl || document.activeElement;
+          selectTab(tabKey);
+          detailModal.hidden = false;
+          detailModalBody.focus({ preventScroll: true });
+        }
+
+        function closeDetailModal() {
+          detailModal.hidden = true;
+          if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
+            lastTriggerEl.focus();
+          }
+        }
+
+        document.querySelectorAll('[data-open-modal]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            openDetailModal(btn.dataset.openModal, btn);
+          });
+        });
+
+        modalTabs.forEach((tabBtn) => {
+          tabBtn.addEventListener('click', () => {
+            selectTab(tabBtn.dataset.tab);
+          });
+        });
+
+        document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+          btn.addEventListener('click', closeDetailModal);
+        });
+
+        detailModal.addEventListener('click', (event) => {
+          if (event.target === detailModal) closeDetailModal();
+        });
+
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape' && !detailModal.hidden) {
+            closeDetailModal();
+          }
+        });
+
+        // Strict allowlisted hash deep-link (overview / schedule / benefits / vibe)
+        const initialHash = window.location.hash.replace(/^#/, '');
+        if (Object.prototype.hasOwnProperty.call(TAB_TITLES, initialHash)) {
+          openDetailModal(initialHash);
+        }
+
+        // Subtle Winter Snowfall with Tab-Lifecycle Pause when document.hidden
+        function initSnowfall() {
+          const canvas = document.getElementById('snowCanvas');
+          if (!canvas) return;
+          if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            return;
+          }
+
+          const ctx = canvas.getContext('2d');
+          if (!ctx) return;
+
+          let width = 0;
+          let height = 0;
+          let flakes = [];
+          let rafId = 0;
+
+          function resize() {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = Math.floor(width * dpr);
+            canvas.height = Math.floor(height * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            const count = Math.min(34, Math.max(16, Math.floor(width / 46)));
+            flakes = Array.from({ length: count }, () => ({
+              x: Math.random() * width,
+              y: Math.random() * height,
+              r: 1.6 + Math.random() * 2.8,
+              speedY: 0.22 + Math.random() * 0.42,
+              drift: (Math.random() - 0.5) * 0.28,
+              alpha: 0.35 + Math.random() * 0.5,
+            }));
+          }
+
+          function tick() {
+            if (document.hidden) {
+              rafId = 0;
+              return;
+            }
+            ctx.clearRect(0, 0, width, height);
+            for (let i = 0; i < flakes.length; i++) {
+              const f = flakes[i];
+              f.y += f.speedY;
+              f.x += f.drift + Math.sin(f.y * 0.012) * 0.16;
+
+              if (f.y > height + 8) {
+                f.y = -8;
+                f.x = Math.random() * width;
+              }
+              if (f.x > width + 8) f.x = -8;
+              if (f.x < -8) f.x = width + 8;
+
+              ctx.beginPath();
+              ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+              ctx.fillStyle = 'rgba(255, 255, 255, ' + f.alpha + ')';
+              ctx.fill();
+            }
+            rafId = window.requestAnimationFrame(tick);
+          }
+
+          document.addEventListener('visibilitychange', () => {
+            if (!document.hidden && !rafId) {
+              rafId = window.requestAnimationFrame(tick);
+            }
+          });
+
+          resize();
+          window.addEventListener('resize', resize);
+          rafId = window.requestAnimationFrame(tick);
+        }
+
+        initSnowfall();
+      })();
+    </script>
   </body>
 </html>

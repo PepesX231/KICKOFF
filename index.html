@@ -122,7 +122,7 @@
       }
 
       /* ======================================================================
-         Razor-Sharp 2K HD World Stage + Living Atmospheric Lighting
+         Razor-Sharp 6-Layer 3D Parallax Winter Storybook Stage
          ====================================================================== */
 
       .stage-3d {
@@ -135,16 +135,19 @@
         pointer-events: none;
       }
 
-      .world-layer {
+      .diorama-plane {
         position: absolute;
-        inset: -2.2%;
-        background-image: url('img/hero-scene.jpg');
-        background-size: cover;
-        background-position: center bottom;
-        background-repeat: no-repeat;
-        image-rendering: -webkit-optimize-contrast;
+        inset: -4% -6%;
         will-change: transform;
-        animation: bgDollyIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+        pointer-events: none;
+      }
+
+      /* Plane 0: Vector-Crisp Winter Sky + Sunbeams + Delicate Starlight */
+      .plane-sky {
+        z-index: 0;
+        background:
+          radial-gradient(ellipse 68% 58% at 50% 28%, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0) 68%),
+          linear-gradient(172deg, #b8d8ff 0%, #d4e8ff 36%, #e7e3ff 72%, #f7f5ff 100%);
       }
 
       .world-sunbeams {
@@ -152,21 +155,184 @@
         inset: 0;
         background:
           radial-gradient(
-            ellipse 42% 48% at 90% 8%,
-            rgba(255, 252, 234, 0.32) 0%,
-            rgba(255, 248, 224, 0.1) 46%,
-            rgba(255, 248, 224, 0) 72%
+            ellipse 42% 48% at 88% 8%,
+            rgba(255, 252, 232, 0.44) 0%,
+            rgba(255, 248, 224, 0.14) 48%,
+            rgba(255, 248, 224, 0) 74%
           ),
           linear-gradient(
-            134deg,
-            rgba(255, 255, 255, 0) 48%,
-            rgba(255, 255, 255, 0.16) 56%,
-            rgba(255, 255, 255, 0) 64%,
-            rgba(255, 252, 235, 0.11) 72%,
-            rgba(255, 255, 255, 0) 80%
+            132deg,
+            rgba(255, 255, 255, 0) 44%,
+            rgba(255, 255, 255, 0.24) 53%,
+            rgba(255, 255, 255, 0) 62%,
+            rgba(255, 252, 235, 0.16) 70%,
+            rgba(255, 255, 255, 0) 79%
           );
         mix-blend-mode: screen;
         animation: sunPulse 7.2s ease-in-out infinite alternate;
+      }
+
+      .sky-stars-svg {
+        position: absolute;
+        inset: 4% 6% auto 6%;
+        width: 88%;
+        height: 46%;
+        opacity: 0.78;
+      }
+
+      /* Plane 1: Far Misty Snowy Mountains (Aerial Perspective Depth) */
+      .plane-far {
+        z-index: 1;
+      }
+
+      .far-mountains-svg {
+        position: absolute;
+        left: 0;
+        bottom: 14%;
+        width: 100%;
+        height: 36%;
+        display: block;
+      }
+
+      .far-mist {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 13%;
+        height: 18%;
+        background: linear-gradient(
+          180deg,
+          rgba(232, 242, 255, 0) 0%,
+          rgba(232, 242, 255, 0.56) 62%,
+          rgba(238, 246, 255, 0.85) 100%
+        );
+      }
+
+      /* Plane 2: Midground Rolling Snow Slopes + Crisp HD Snowy Pine Forest */
+      .plane-mid {
+        z-index: 2;
+      }
+
+      .mid-hills-svg {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 31%;
+        display: block;
+      }
+
+      .mid-tree {
+        position: absolute;
+        height: auto;
+        user-select: none;
+        -webkit-user-drag: none;
+        filter: drop-shadow(0 12px 20px rgba(46, 76, 138, 0.14));
+      }
+
+      .mid-tree--left {
+        left: clamp(2%, 3.2vw, 4.4%);
+        bottom: 15.5%;
+        width: clamp(210px, 21.5vw, 350px);
+      }
+
+      .mid-tree--right {
+        right: clamp(2%, 3.2vw, 4.4%);
+        bottom: 15.5%;
+        width: clamp(210px, 21.5vw, 350px);
+      }
+
+      .mid-tree--baby-left {
+        left: clamp(20.5%, 22vw, 24.5%);
+        bottom: 12.5%;
+        width: clamp(78px, 7.2vw, 124px);
+        opacity: 0.94;
+      }
+
+      .mid-tree--baby-right {
+        right: clamp(20.5%, 22vw, 24.5%);
+        bottom: 12.5%;
+        width: clamp(78px, 7.2vw, 124px);
+        transform: scaleX(-1);
+        opacity: 0.94;
+      }
+
+      /* Plane 3: Back Snowfall Canvas (Drifts Behind Mascots & In Front of Pine Trees!) */
+      .snow-canvas-back {
+        position: absolute;
+        inset: 0;
+        z-index: 3;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+
+      /* Plane 4: Foreground Sculpted Snowbank + Razor-Sharp HD Chibi Mascots */
+      .plane-fg {
+        z-index: 4;
+      }
+
+      .fg-snowbank-svg {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 21%;
+        display: block;
+        filter: drop-shadow(0 -8px 18px rgba(84, 122, 186, 0.12));
+      }
+
+      .mascot-unit {
+        position: absolute;
+        bottom: clamp(4.2%, 4.8vh, 6.2%);
+        pointer-events: none;
+      }
+
+      .mascot-unit--left {
+        left: clamp(5.2%, 5.8vw, 6.8%);
+        width: clamp(224px, 23.4vw, 398px);
+      }
+
+      .mascot-unit--right {
+        right: clamp(5.2%, 5.8vw, 6.8%);
+        width: clamp(216px, 22.4vw, 384px);
+      }
+
+      .mascot-shadow {
+        position: absolute;
+        left: 10%;
+        right: 10%;
+        bottom: 1%;
+        height: 12%;
+        border-radius: 50%;
+        background: radial-gradient(
+          ellipse at center,
+          rgba(76, 114, 178, 0.28) 0%,
+          rgba(76, 114, 178, 0.1) 54%,
+          rgba(76, 114, 178, 0) 78%
+        );
+        filter: blur(4px);
+      }
+
+      .mascot-sprite {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        height: auto;
+        display: block;
+        user-select: none;
+        -webkit-user-drag: none;
+        filter: drop-shadow(0 10px 18px rgba(34, 58, 110, 0.15));
+      }
+
+      .mascot-sprite--left {
+        animation: mascotBreathA 4.8s ease-in-out infinite;
+        transform-origin: bottom center;
+      }
+
+      .mascot-sprite--right {
+        animation: mascotBreathB 5.2s ease-in-out infinite;
+        transform-origin: bottom center;
       }
 
       .scene-glow {
@@ -177,67 +343,85 @@
       }
 
       .scene-glow--book {
-        left: 11%;
-        bottom: 14%;
-        width: 18%;
-        height: 26%;
+        left: 24%;
+        top: 28%;
+        width: 52%;
+        height: 46%;
+        z-index: 1;
         background: radial-gradient(
           circle,
-          rgba(255, 234, 156, 0.42) 0%,
-          rgba(255, 214, 118, 0.12) 52%,
-          rgba(255, 214, 118, 0) 75%
+          rgba(255, 232, 134, 0.62) 0%,
+          rgba(255, 214, 118, 0.18) 54%,
+          rgba(255, 214, 118, 0) 76%
         );
         filter: blur(18px);
         animation: glowBreath 4.2s ease-in-out infinite alternate;
       }
 
       .scene-glow--laptop {
-        right: 12%;
-        bottom: 12%;
-        width: 17%;
-        height: 26%;
+        left: 10%;
+        top: 22%;
+        width: 54%;
+        height: 50%;
+        z-index: 1;
         background: radial-gradient(
           circle,
-          rgba(176, 218, 255, 0.4) 0%,
-          rgba(196, 174, 255, 0.15) 52%,
-          rgba(196, 174, 255, 0) 76%
+          rgba(176, 212, 255, 0.56) 0%,
+          rgba(196, 168, 255, 0.22) 52%,
+          rgba(196, 168, 255, 0) 76%
         );
         filter: blur(18px);
         animation: glowBreath 4.9s ease-in-out 0.8s infinite alternate;
       }
 
       .scene-glow--tree {
-        right: 2%;
-        bottom: 24%;
-        width: 11%;
-        height: 28%;
+        right: 4%;
+        bottom: 22%;
+        width: 18%;
+        height: 36%;
         background: radial-gradient(
           circle,
-          rgba(255, 230, 146, 0.34) 0%,
+          rgba(255, 232, 140, 0.44) 0%,
           rgba(255, 224, 130, 0) 72%
         );
-        filter: blur(16px);
+        filter: blur(18px);
         animation: glowBreath 3.6s ease-in-out 0.4s infinite alternate;
+      }
+
+      /* Plane 5: Close Foreground Top-Corner Frosted Pine Framing (Fastest Parallax!) */
+      .plane-close {
+        z-index: 5;
+      }
+
+      .fg-branch {
+        position: absolute;
+        top: 2.2%;
+        width: clamp(140px, 14vw, 220px);
+        height: auto;
+        user-select: none;
+        -webkit-user-drag: none;
+        filter: drop-shadow(0 10px 18px rgba(34, 58, 110, 0.16));
+      }
+
+      .fg-branch--left {
+        left: 3.4%;
+      }
+
+      .fg-branch--right {
+        right: 3.4%;
+        transform: scaleX(-1);
       }
 
       .world-scrim {
         position: absolute;
         inset: 0;
+        z-index: 5;
         background: radial-gradient(
-          ellipse 34% 30% at 50% 45%,
-          rgba(246, 250, 255, 0.3) 0%,
-          rgba(238, 245, 255, 0.08) 58%,
+          ellipse 34% 32% at 50% 44%,
+          rgba(248, 251, 255, 0.36) 0%,
+          rgba(240, 246, 255, 0.1) 58%,
           rgba(232, 238, 255, 0) 100%
         );
-      }
-
-      .snow-canvas-back {
-        position: fixed;
-        inset: 0;
-        z-index: 1;
-        width: 100%;
-        height: 100%;
-        pointer-events: none;
       }
 
       .snow-canvas-front {
@@ -1136,7 +1320,7 @@
       .festive-pine-img {
         position: absolute;
         top: -6px;
-        width: 138px;
+        width: 112px;
         height: auto;
         pointer-events: none;
         user-select: none;
@@ -1332,9 +1516,9 @@
       }
 
       .schedule-bauble-img {
-        width: 44px;
+        width: 48px;
         height: auto;
-        margin: -18px 2px -8px;
+        margin: -2px 2px -2px;
         flex-shrink: 0;
         transform-origin: top center;
         filter: drop-shadow(0 6px 10px rgba(32, 52, 98, 0.18));
@@ -1536,6 +1720,26 @@
         100% {
           opacity: 1;
           transform: translate3d(-1.2%, 0.8%, 0) scale(1.025);
+        }
+      }
+
+      @keyframes mascotBreathA {
+        0%,
+        100% {
+          transform: translate3d(0, 0, 0) scale(1);
+        }
+        50% {
+          transform: translate3d(0, -4px, 0) scale(1.012);
+        }
+      }
+
+      @keyframes mascotBreathB {
+        0%,
+        100% {
+          transform: translate3d(0, 0, 0) scale(1);
+        }
+        50% {
+          transform: translate3d(0, -3.5px, 0) scale(1.011);
         }
       }
 
@@ -1746,7 +1950,10 @@
       }
 
       @media (max-width: 820px) {
-        .world-layer,
+        .plane-far,
+        .plane-mid,
+        .plane-fg,
+        .plane-close,
         .world-scrim {
           display: none;
         }
@@ -1761,6 +1968,7 @@
         }
 
         .mobile-diorama {
+          position: relative;
           display: block;
           width: 100%;
           max-width: 440px;
@@ -1769,15 +1977,53 @@
           overflow: hidden;
           aspect-ratio: 16 / 9;
           max-height: 19vh;
+          background: linear-gradient(175deg, #c2ddff 0%, #dfecff 54%, #f4f7ff 100%);
           box-shadow: 0 10px 24px rgba(32, 58, 114, 0.14);
         }
 
-        .mobile-diorama img {
+        .mobile-diorama__snow {
+          position: absolute;
+          left: 0;
+          bottom: 0;
           width: 100%;
-          height: 100%;
-          object-fit: cover;
-          object-position: center bottom;
+          height: 36%;
           display: block;
+          z-index: 2;
+        }
+
+        .mobile-diorama__tree {
+          position: absolute;
+          bottom: 16%;
+          height: 76%;
+          width: auto;
+          z-index: 1;
+          pointer-events: none;
+        }
+
+        .mobile-diorama__tree--left {
+          left: -2%;
+        }
+
+        .mobile-diorama__tree--right {
+          right: -2%;
+        }
+
+        .mobile-diorama__mascot {
+          position: absolute;
+          bottom: 3%;
+          height: 82%;
+          width: auto;
+          z-index: 3;
+          filter: drop-shadow(0 4px 8px rgba(32, 56, 108, 0.16));
+          pointer-events: none;
+        }
+
+        .mobile-diorama__mascot--left {
+          left: 5%;
+        }
+
+        .mobile-diorama__mascot--right {
+          right: 5%;
         }
 
         .spec-bar {
@@ -1939,18 +2185,156 @@
     </style>
   </head>
   <body>
-    <!-- Razor-Sharp 2K HD Original Hamster Hub Illustration + Dual-Plane Snowfall -->
+    <!-- Razor-Sharp 6-Layer 3D Parallax Winter Storybook Stage -->
     <div class="stage-3d" aria-hidden="true">
-      <div class="world-layer" data-depth="-0.28">
+      <!-- Plane 0: Crisp Pastel Winter Sky + Sunbeams + Twinkling Sky Stars -->
+      <div class="diorama-plane plane-sky" data-depth="-0.04">
         <div class="world-sunbeams"></div>
-        <div class="scene-glow scene-glow--book"></div>
-        <div class="scene-glow scene-glow--laptop"></div>
+        <svg class="sky-stars-svg" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMin slice">
+          <g fill="#FFFFFF" opacity="0.88">
+            <path d="M210 92 l4 11 11 4 -11 4 -4 11 -4 -11 -11 -4 11 -4 z" opacity="0.72" />
+            <path d="M518 68 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 z" opacity="0.65" />
+            <path d="M940 76 l3.5 9.5 9.5 3.5 -9.5 3.5 -3.5 9.5 -3.5 -9.5 -9.5 -3.5 9.5 -3.5 z" opacity="0.76" />
+            <path d="M1238 118 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 z" opacity="0.7" />
+            <circle cx="348" cy="142" r="3" opacity="0.65" />
+            <circle cx="676" cy="48" r="2.5" opacity="0.58" />
+            <circle cx="812" cy="128" r="2.5" opacity="0.6" />
+            <circle cx="1110" cy="64" r="3.2" opacity="0.72" />
+            <circle cx="142" cy="212" r="2.8" opacity="0.55" />
+            <circle cx="1312" cy="210" r="3" opacity="0.62" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Plane 1: Far Misty Snowy Mountains (2-Tier Aerial Perspective Depth) -->
+      <div class="diorama-plane plane-far" data-depth="-0.14">
+        <svg class="far-mountains-svg" viewBox="0 0 1600 320" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="farRidgeBack" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#B9D0F5" />
+              <stop offset="65%" stop-color="#D2E3FC" />
+              <stop offset="100%" stop-color="#E7F0FF" />
+            </linearGradient>
+            <linearGradient id="farRidgeFront" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#CADDF9" />
+              <stop offset="62%" stop-color="#DFECFF" />
+              <stop offset="100%" stop-color="#EFF6FF" />
+            </linearGradient>
+          </defs>
+          <!-- Distant Lavender-Blue Alpine Ridge -->
+          <path
+            d="M0 320 L0 198 C120 120 220 112 340 168 C460 114 570 72 695 148 C815 92 930 88 1060 156 C1190 78 1310 92 1445 158 C1510 132 1560 144 1600 170 L1600 320 Z"
+            fill="url(#farRidgeBack)"
+            opacity="0.72"
+          />
+          <!-- Closer Pale Sky Snowy Ridge -->
+          <path
+            d="M0 320 L0 232 C160 162 290 158 430 210 C560 164 685 178 815 224 C955 160 1100 152 1245 208 C1375 152 1495 162 1600 206 L1600 320 Z"
+            fill="url(#farRidgeFront)"
+            opacity="0.92"
+          />
+          <path
+            d="M0 232 C160 162 290 158 430 210 C560 164 685 178 815 224 C955 160 1100 152 1245 208 C1375 152 1495 162 1600 206"
+            fill="none"
+            stroke="#FFFFFF"
+            stroke-width="3.5"
+            opacity="0.75"
+          />
+        </svg>
+        <div class="far-mist"></div>
+      </div>
+
+      <!-- Plane 2: Midground Rolling Snow Slopes + Crisp HD Snowy Pine Forest -->
+      <div class="diorama-plane plane-mid" data-depth="-0.30">
+        <svg class="mid-hills-svg" viewBox="0 0 1600 280" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="midHillGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#F6FAFF" />
+              <stop offset="48%" stop-color="#E6F1FF" />
+              <stop offset="100%" stop-color="#DCEAFF" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M0 280 L0 126 Q280 54 580 132 Q800 182 1040 128 Q1330 56 1600 120 L1600 280 Z"
+            fill="url(#midHillGrad)"
+          />
+          <path
+            d="M0 126 Q280 54 580 132 Q800 182 1040 128 Q1330 56 1600 120"
+            fill="none"
+            stroke="#FFFFFF"
+            stroke-width="6"
+            opacity="0.85"
+          />
+        </svg>
+        <img class="mid-tree mid-tree--left" src="img/layer-trees-left.png" alt="" width="520" height="476" />
+        <img class="mid-tree mid-tree--right" src="img/layer-trees-right.png" alt="" width="520" height="480" />
+        <img class="mid-tree mid-tree--baby-left" src="img/layer-tree-baby.png" alt="" width="248" height="340" />
+        <img class="mid-tree mid-tree--baby-right" src="img/layer-tree-baby.png" alt="" width="248" height="340" />
         <div class="scene-glow scene-glow--tree"></div>
       </div>
-      <div class="world-scrim"></div>
+
+      <!-- Plane 3: Mid-Depth Back Snowfall (Drifts Behind Mascots & In Front of Pine Trees!) -->
       <canvas id="snowBackCanvas" class="snow-canvas-back"></canvas>
-      <canvas id="snowFrontCanvas" class="snow-canvas-front"></canvas>
+
+      <!-- Plane 4: Foreground Sculpted Snowbank + Razor-Sharp HD Chibi Mascots -->
+      <div class="diorama-plane plane-fg" data-depth="-0.58">
+        <svg class="fg-snowbank-svg" viewBox="0 0 1600 210" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="fgSnowGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FFFFFF" />
+              <stop offset="56%" stop-color="#F6FAFF" />
+              <stop offset="100%" stop-color="#E8F2FF" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M0 210 L0 64 Q260 12 560 88 Q800 136 1050 86 Q1340 16 1600 62 L1600 210 Z"
+            fill="url(#fgSnowGrad)"
+          />
+          <path
+            d="M0 64 Q260 12 560 88 Q800 136 1050 86 Q1340 16 1600 62"
+            fill="none"
+            stroke="#CFE2FF"
+            stroke-width="3.5"
+            opacity="0.72"
+          />
+        </svg>
+
+        <div class="mascot-unit mascot-unit--left">
+          <div class="scene-glow scene-glow--book"></div>
+          <div class="mascot-shadow"></div>
+          <img
+            class="mascot-sprite mascot-sprite--left"
+            src="img/layer-hamster-left.png"
+            alt=""
+            width="860"
+            height="840"
+          />
+        </div>
+
+        <div class="mascot-unit mascot-unit--right">
+          <div class="scene-glow scene-glow--laptop"></div>
+          <div class="mascot-shadow"></div>
+          <img
+            class="mascot-sprite mascot-sprite--right"
+            src="img/layer-cat-right.png"
+            alt=""
+            width="860"
+            height="820"
+          />
+        </div>
+      </div>
+
+      <!-- Plane 5: Close Foreground Top-Corner Frosted Pine Boughs (Fastest Parallax) -->
+      <div class="diorama-plane plane-close" data-depth="-0.88">
+        <img class="fg-branch fg-branch--left" src="img/art-pine-corner.png" alt="" width="460" height="460" />
+        <img class="fg-branch fg-branch--right" src="img/art-pine-corner.png" alt="" width="460" height="460" />
+      </div>
+
+      <div class="world-scrim"></div>
     </div>
+
+    <!-- Front Crystal Snowfall Canvas (Drifts Across Closest Foreground) -->
+    <canvas id="snowFrontCanvas" class="snow-canvas-front" aria-hidden="true"></canvas>
 
     <!-- Luxury Porcelain & Gold-Foil Hanging Holiday Medallions -->
     <nav class="hanging-nav" aria-label="หัวข้อรายละเอียดกิจกรรม">
@@ -2118,13 +2502,14 @@
 
       <!-- Bottom Mobile Diorama + Frosted Holiday Event Pass Ticket Stub -->
       <footer class="bottom-strip">
-        <div class="mobile-diorama">
-          <img
-            src="img/hero-scene.jpg"
-            alt="มาสคอต Hamster Hub ธีมคริสต์มาส"
-            width="2560"
-            height="1440"
-          />
+        <div class="mobile-diorama" aria-hidden="true">
+          <img class="mobile-diorama__tree mobile-diorama__tree--left" src="img/layer-trees-left.png" alt="" />
+          <img class="mobile-diorama__tree mobile-diorama__tree--right" src="img/layer-trees-right.png" alt="" />
+          <svg class="mobile-diorama__snow" viewBox="0 0 440 80" preserveAspectRatio="none">
+            <path d="M0 80 L0 30 Q110 4 220 34 Q330 56 440 24 L440 80 Z" fill="#FFFFFF" />
+          </svg>
+          <img class="mobile-diorama__mascot mobile-diorama__mascot--left" src="img/layer-hamster-left.png" alt="" />
+          <img class="mobile-diorama__mascot mobile-diorama__mascot--right" src="img/layer-cat-right.png" alt="" />
         </div>
 
         <div class="spec-dock-wrap">
@@ -2402,8 +2787,6 @@
             '<div class="bento-tile bento-tile--festive">' +
             '<img class="festive-pine-img festive-pine-img--left" src="img/art-pine-corner.png" alt="" aria-hidden="true" />' +
             '<img class="festive-pine-img festive-pine-img--right" src="img/art-pine-corner.png" alt="" aria-hidden="true" />' +
-            '<img class="festive-bauble-img festive-bauble-img--left" src="img/art-bauble.png" alt="" aria-hidden="true" />' +
-            '<img class="festive-bauble-img festive-bauble-img--right" src="img/art-bauble.png" alt="" aria-hidden="true" />' +
             '<div class="festive-content">' +
             '<span class="festive-kicker">1 สายหลัก ' +
             escapeHtml(COURSE.workMode) +
@@ -2643,29 +3026,29 @@
           function tick(now) {
             if (!document.hidden && detailSheet.hidden && window.innerWidth > 820) {
               const t = (now - startTs) * 0.001;
-              const autoX = Math.sin(t * 0.48) * 0.22;
-              const autoY = Math.cos(t * 0.36) * 0.14;
+              const autoX = Math.sin(t * 0.56) * 0.28;
+              const autoY = Math.cos(t * 0.42) * 0.16;
 
-              const goalX = targetX * 0.58 + autoX;
-              const goalY = targetY * 0.58 + autoY;
+              const goalX = targetX * 0.78 + autoX;
+              const goalY = targetY * 0.72 + autoY;
 
-              currentX += (goalX - currentX) * 0.045;
-              currentY += (goalY - currentY) * 0.045;
+              currentX += (goalX - currentX) * 0.06;
+              currentY += (goalY - currentY) * 0.06;
 
               for (let i = 0; i < layers.length; i++) {
                 const el = layers[i];
                 const depth = parseFloat(el.dataset.depth) || 0;
-                const tx = -currentX * depth * 18;
-                const ty = -currentY * depth * 10;
+                const tx = -currentX * depth * 40;
+                const ty = -currentY * depth * 22;
 
                 if (el.classList.contains('hero-center')) {
-                  const rotY = currentX * 1.25;
-                  const rotX = -currentY * 0.85;
+                  const rotY = currentX * 1.65;
+                  const rotX = -currentY * 1.1;
                   el.style.transform =
                     'translate3d(' +
-                    tx.toFixed(2) +
+                    (tx * 0.55).toFixed(2) +
                     'px,' +
-                    ty.toFixed(2) +
+                    (ty * 0.55).toFixed(2) +
                     'px,0) rotateY(' +
                     rotY.toFixed(2) +
                     'deg) rotateX(' +

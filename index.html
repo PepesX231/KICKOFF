@@ -306,6 +306,7 @@
       /* Delicate Gold Silk Thread with Tiny Metallic Pearl Bead */
       .ornament-string {
         position: relative;
+        z-index: 1;
         width: 1.8px;
         background: linear-gradient(180deg, rgba(212, 160, 56, 0.2) 0%, #dfa844 58%, #b37a18 100%);
       }
@@ -313,7 +314,7 @@
       .ornament-string::after {
         content: '';
         position: absolute;
-        bottom: 10px;
+        bottom: 14px;
         left: 50%;
         width: 6px;
         height: 6px;
@@ -336,25 +337,30 @@
         height: clamp(54px, 7.6vh, 92px);
       }
 
-      /* Champagne-Gold Crown Clasp */
+      /* Champagne-Gold Crown Clasp (Welded to Medallion Shell so it NEVER sinks or detaches) */
       .ornament-clasp {
+        position: absolute;
+        top: -7px;
+        left: 50%;
+        transform: translateX(-50%);
         width: 18px;
-        height: 11px;
-        margin-top: -1px;
-        margin-bottom: -4px;
+        height: 10px;
         border-radius: 8px 8px 3px 3px;
         background: linear-gradient(135deg, #fff2bf 0%, #dfa53a 52%, #b57b18 100%);
         box-shadow:
-          0 2px 6px rgba(140, 92, 12, 0.28),
+          0 2px 5px rgba(140, 92, 12, 0.28),
           inset 0 1px 1px rgba(255, 255, 255, 0.8);
+        pointer-events: none;
         z-index: 3;
       }
 
       /* Outer Champagne-Gold Metallic Foil Frame */
       .ornament-shell {
         position: relative;
+        z-index: 2;
         padding: 2px;
         border-radius: 22px;
+        transform-origin: top center;
         background: linear-gradient(
           145deg,
           #fff4cc 0%,
@@ -373,7 +379,7 @@
 
       .ornament-hanger:hover .ornament-shell,
       .ornament-hanger:focus-visible .ornament-shell {
-        transform: translateY(-5px) scale(1.06);
+        transform: scale(1.065);
         box-shadow:
           0 22px 42px rgba(24, 46, 98, 0.24),
           0 0 24px rgba(236, 186, 78, 0.42);
@@ -1950,8 +1956,8 @@
     <nav class="hanging-nav" aria-label="หัวข้อรายละเอียดกิจกรรม">
       <button type="button" class="ornament-hanger ornament-hanger--1" data-open-sheet="overview">
         <span class="ornament-string" aria-hidden="true"></span>
-        <span class="ornament-clasp" aria-hidden="true"></span>
         <span class="ornament-shell">
+          <span class="ornament-clasp" aria-hidden="true"></span>
           <span class="ornament-tag">
             <img class="ornament-art" src="img/tag-story.png" alt="" width="52" height="52" aria-hidden="true" />
             <span class="ornament-tag__title">เนื้อหา</span>
@@ -1962,8 +1968,8 @@
 
       <button type="button" class="ornament-hanger ornament-hanger--2" data-open-sheet="schedule">
         <span class="ornament-string" aria-hidden="true"></span>
-        <span class="ornament-clasp" aria-hidden="true"></span>
         <span class="ornament-shell">
+          <span class="ornament-clasp" aria-hidden="true"></span>
           <span class="ornament-tag">
             <img class="ornament-art" src="img/tag-clock.png" alt="" width="52" height="52" aria-hidden="true" />
             <span class="ornament-tag__title">ตารางเวลา</span>
@@ -1974,8 +1980,8 @@
 
       <button type="button" class="ornament-hanger ornament-hanger--3" data-open-sheet="benefits">
         <span class="ornament-string" aria-hidden="true"></span>
-        <span class="ornament-clasp" aria-hidden="true"></span>
         <span class="ornament-shell">
+          <span class="ornament-clasp" aria-hidden="true"></span>
           <span class="ornament-tag">
             <img class="ornament-art" src="img/tag-ticket.png" alt="" width="52" height="52" aria-hidden="true" />
             <span class="ornament-tag__title">สิ่งที่ได้</span>
@@ -1986,8 +1992,8 @@
 
       <button type="button" class="ornament-hanger ornament-hanger--4" data-open-sheet="vibe">
         <span class="ornament-string" aria-hidden="true"></span>
-        <span class="ornament-clasp" aria-hidden="true"></span>
         <span class="ornament-shell">
+          <span class="ornament-clasp" aria-hidden="true"></span>
           <span class="ornament-tag">
             <img class="ornament-art" src="img/tag-bells.png" alt="" width="52" height="52" aria-hidden="true" />
             <span class="ornament-tag__title">บรรยากาศ</span>

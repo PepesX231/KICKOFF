@@ -44,7 +44,7 @@
 
     <style>
       /* ======================================================================
-         AI Kickoff — Official Hamster Hub Holiday Landing Page (v22)
+         AI Kickoff — Official Hamster Hub Holiday Landing Page (v23)
          - Official Hamster Hub fluffy mascot & icon art style (WebP alpha)
          - Seamless unified hanging ornaments with real 2D spring-pendulum physics
          - Visual 3-step illustrated overview + autoplay videos (muted Benefits / audio Vibe)
@@ -1221,7 +1221,6 @@
       .btn-cta:focus-visible,
       .btn-secondary:focus-visible,
       .brand-link:focus-visible,
-      .spec-btn:focus-visible,
       .seg-btn:focus-visible,
       .sheet-close:focus-visible,
       .m-tag-btn:focus-visible,
@@ -1284,44 +1283,24 @@
         mask-composite: intersect;
       }
 
-      .spec-btn {
+      .spec-item {
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
         gap: 2px;
         padding: 7px 8px;
-        border-radius: 15px;
-        background: transparent;
-        border: 1.5px solid transparent;
-        cursor: pointer;
-        touch-action: manipulation;
         color: var(--ink-primary);
-        transition:
-          background-color var(--dur-ui) ease,
-          border-color var(--dur-ui) ease,
-          transform var(--dur-press) var(--ease-out);
+        cursor: default;
       }
 
-      @media (hover: hover) and (pointer: fine) {
-        .spec-btn:hover {
-          background: #eef4ff;
-          border-color: #c7dafb;
-          transform: translateY(-2px);
-        }
-      }
-
-      .spec-btn:active {
-        transform: scale(0.97);
-      }
-
-      .spec-btn__k {
+      .spec-item__k {
         font-size: 0.71rem;
         font-weight: 600;
         color: var(--ink-muted);
       }
 
-      .spec-btn__v {
+      .spec-item__v {
         font-family: var(--font-heading);
         font-size: clamp(0.83rem, 0.96vw, 0.93rem);
         font-weight: 700;
@@ -1329,7 +1308,7 @@
         white-space: nowrap;
       }
 
-      .spec-btn__v--free {
+      .spec-item__v--free {
         color: var(--accent-berry);
       }
 
@@ -2613,7 +2592,6 @@
         .nav-tag__card,
         .btn-cta-wrap,
         .btn-secondary,
-        .spec-btn,
         .m-tag-btn {
           transition:
             background-color 180ms ease,
@@ -3015,25 +2993,25 @@
           </svg>
 
           <div class="spec-bar" role="region" aria-label="ข้อมูลสำคัญ">
-            <button type="button" class="spec-btn" data-open-sheet="schedule">
-              <span class="spec-btn__k">วันที่</span>
-              <span class="spec-btn__v" data-course="dateThai"></span>
-            </button>
+            <div class="spec-item">
+              <span class="spec-item__k">วันที่</span>
+              <span class="spec-item__v" data-course="dateThai"></span>
+            </div>
 
-            <button type="button" class="spec-btn" data-open-sheet="schedule">
-              <span class="spec-btn__k">เวลา</span>
-              <span class="spec-btn__v" data-course="time"></span>
-            </button>
+            <div class="spec-item">
+              <span class="spec-item__k">เวลา</span>
+              <span class="spec-item__v" data-course="time"></span>
+            </div>
 
-            <button type="button" class="spec-btn" data-open-sheet="vibe">
-              <span class="spec-btn__k">สถานที่</span>
-              <span class="spec-btn__v" data-course="platform"></span>
-            </button>
+            <div class="spec-item">
+              <span class="spec-item__k">สถานที่</span>
+              <span class="spec-item__v" data-course="platform"></span>
+            </div>
 
-            <button type="button" class="spec-btn" data-open-sheet="benefits">
-              <span class="spec-btn__k" data-course="statusText">ค่าเข้าร่วม</span>
-              <span class="spec-btn__v spec-btn__v--free" data-course="priceDisplay"></span>
-            </button>
+            <div class="spec-item">
+              <span class="spec-item__k" data-course="statusText">ค่าเข้าร่วม</span>
+              <span class="spec-item__v spec-item__v--free" data-course="priceDisplay"></span>
+            </div>
           </div>
         </div>
       </footer>

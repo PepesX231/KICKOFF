@@ -44,11 +44,11 @@
 
     <style>
       /* ======================================================================
-         AI Kickoff — Official Hamster Hub Holiday Landing Page (v17)
+         AI Kickoff — Official Hamster Hub Holiday Landing Page (v19)
          - Official Hamster Hub December Timeline mascot art style (native alpha)
          - Multi-layer parallax winter landscape with seamless misty snow slopes
-         - Crafted motion choreography (emil-design-eng / ui-animation standards)
-         - Vector aurora silk-ribbon wave + damped-pendulum ornament physics (12s)
+         - Simple, silky GPU-composited motion (emil-design-eng / ui-animation)
+         - Gentle 12s sequential light-wave across hanging ornament cards
          - Strict 1-Page No-Scroll (100dvh) + Hamster Hub iframe handoff ready
          ====================================================================== */
 
@@ -82,13 +82,16 @@
         --font-body: 'Noto Sans Thai', 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif;
         --radius-pill: 999px;
 
-        /* Canonical Motion Tokens (Emil Kowalski / UI Animation Standards) */
-        --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-        --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+        /* Simple, Silky Motion Tokens (Emil Kowalski / UI Animation Standards) */
+        --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+        --ease-smooth: cubic-bezier(0.25, 1, 0.5, 1);
+        --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
         --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
-        --dur-press: 140ms;
-        --dur-ui: 200ms;
-        --dur-sheet-in: 260ms;
+        --dur-press: 130ms;
+        --dur-ui: 240ms;
+        --dur-wave-in: 460ms;
+        --dur-wave-out: 540ms;
+        --dur-sheet-in: 280ms;
         --dur-sheet-out: 180ms;
       }
 
@@ -379,19 +382,8 @@
         pointer-events: none;
       }
 
-      /* Crisp Vector SVG Silk-Light Conduit Overlay (Triggers Every 12s Toward the 4 Cards) */
-      .guide-stage {
-        position: fixed;
-        inset: 0;
-        z-index: 8;
-        width: 100%;
-        height: 100%;
-        overflow: visible;
-        pointer-events: none;
-      }
-
       /* ======================================================================
-         Enchanted Storybook Christmas Ornament Hanging Cards + 12s Silk Guide
+         Enchanted Storybook Christmas Ornament Hanging Cards + 12s Smooth Wave
          ====================================================================== */
 
       .hanging-nav {
@@ -421,7 +413,7 @@
 
       .nav-tag--1 {
         left: clamp(20px, 3vw, 72px);
-        animation: ornamentDropIn 380ms var(--ease-out) 130ms both;
+        animation: ornamentDropIn 520ms var(--ease-out) 160ms both;
         --tag-accent: #e04656;
         --tag-accent-2: #bd2334;
         --tag-accent-ink: #b11f2e;
@@ -431,12 +423,12 @@
         --tag-dome-1: #ffd8e0;
         --tag-dome-2: #fff1f4;
         --tag-card-bg: linear-gradient(180deg, #ffffff 0%, #fffafb 62%, #fff1f4 100%);
-        --tag-glow: rgba(224, 70, 86, 0.42);
+        --tag-glow: rgba(224, 70, 86, 0.38);
       }
 
       .nav-tag--2 {
         left: clamp(180px, 14.8vw, 248px);
-        animation: ornamentDropIn 380ms var(--ease-out) 80ms both;
+        animation: ornamentDropIn 520ms var(--ease-out) 100ms both;
         --tag-accent: #3d6ee3;
         --tag-accent-2: #2149a8;
         --tag-accent-ink: #1e439c;
@@ -446,12 +438,12 @@
         --tag-dome-1: #cfe2ff;
         --tag-dome-2: #eef5ff;
         --tag-card-bg: linear-gradient(180deg, #ffffff 0%, #fafcff 62%, #edf4ff 100%);
-        --tag-glow: rgba(61, 110, 227, 0.42);
+        --tag-glow: rgba(61, 110, 227, 0.38);
       }
 
       .nav-tag--3 {
         right: clamp(180px, 14.8vw, 248px);
-        animation: ornamentDropIn 380ms var(--ease-out) 80ms both;
+        animation: ornamentDropIn 520ms var(--ease-out) 100ms both;
         --tag-accent: #eda324;
         --tag-accent-2: #c97709;
         --tag-accent-ink: #8f5400;
@@ -461,12 +453,12 @@
         --tag-dome-1: #ffe4a6;
         --tag-dome-2: #fff8e4;
         --tag-card-bg: linear-gradient(180deg, #ffffff 0%, #fffdf7 62%, #fff4d8 100%);
-        --tag-glow: rgba(237, 163, 36, 0.46);
+        --tag-glow: rgba(237, 163, 36, 0.42);
       }
 
       .nav-tag--4 {
         right: clamp(20px, 3vw, 72px);
-        animation: ornamentDropIn 380ms var(--ease-out) 130ms both;
+        animation: ornamentDropIn 520ms var(--ease-out) 160ms both;
         --tag-accent: #7f6ce0;
         --tag-accent-2: #5844ad;
         --tag-accent-ink: #4f3da2;
@@ -476,16 +468,16 @@
         --tag-dome-1: #ded4ff;
         --tag-dome-2: #f4f0ff;
         --tag-card-bg: linear-gradient(180deg, #ffffff 0%, #fcfbff 62%, #f1edff 100%);
-        --tag-glow: rgba(127, 108, 224, 0.42);
+        --tag-glow: rgba(127, 108, 224, 0.38);
       }
 
       .nav-tag:hover,
       .nav-tag:focus-visible,
-      .nav-tag.is-beckon {
+      .nav-tag.is-wave {
         z-index: 10;
       }
 
-      /* Silky Glowing Festive Satin Cord with Shimmer Bead */
+      /* Silky Satin Cord + Soft Descending Light Droplet on Wave */
       .nav-tag__cord {
         position: relative;
         width: 2.5px;
@@ -496,8 +488,30 @@
           var(--tag-border) 42%,
           var(--tag-accent) 100%
         );
-        opacity: 0.9;
-        transition: opacity var(--dur-ui) ease;
+        opacity: 0.88;
+        transition: opacity 360ms ease;
+      }
+
+      .nav-tag__cord::before {
+        content: '';
+        position: absolute;
+        left: 50%;
+        top: 0;
+        width: 5px;
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0) 0%,
+          rgba(255, 255, 255, 0) 26%,
+          rgba(255, 255, 255, 0.96) 66%,
+          var(--tag-accent) 88%,
+          rgba(255, 255, 255, 0) 100%
+        );
+        filter: drop-shadow(0 0 6px var(--tag-glow));
+        opacity: 0;
+        transform: translate3d(-50%, -62%, 0);
+        pointer-events: none;
       }
 
       .nav-tag__cord::after {
@@ -511,10 +525,19 @@
         border-radius: 50%;
         background: radial-gradient(circle at 35% 35%, #ffffff 0%, var(--tag-dome-1) 60%, var(--tag-accent) 100%);
         box-shadow: 0 0 6px var(--tag-glow);
+        transition: transform 360ms var(--ease-smooth);
       }
 
-      .nav-tag.is-beckon .nav-tag__cord {
+      .nav-tag.is-wave .nav-tag__cord {
         opacity: 1;
+      }
+
+      .nav-tag.is-wave .nav-tag__cord::before {
+        animation: cordLightDrop 540ms var(--ease-out) both;
+      }
+
+      .nav-tag.is-wave .nav-tag__cord::after {
+        transform: translate(-50%, -50%) scale(1.25);
       }
 
       .nav-tag--1 .nav-tag__cord,
@@ -527,7 +550,7 @@
         height: clamp(54px, 7vh, 88px);
       }
 
-      /* Enchanted Storybook Christmas Ornament Charm Card (Poised at Rest) */
+      /* Enchanted Storybook Christmas Ornament Charm Card (Poised, Silky Transitions) */
       .nav-tag__card {
         position: relative;
         min-width: 152px;
@@ -546,9 +569,9 @@
         gap: 3px;
         transform-origin: top center;
         transition:
-          transform var(--dur-ui) var(--ease-out),
-          box-shadow var(--dur-ui) var(--ease-out),
-          border-color var(--dur-ui) ease;
+          transform var(--dur-wave-out) var(--ease-smooth),
+          box-shadow var(--dur-wave-out) var(--ease-smooth),
+          border-color 420ms ease;
       }
 
       /* Pastel Satin Ribbon Bow & Golden Eyelet Clasp Welded to Card Top */
@@ -563,7 +586,7 @@
         z-index: 4;
         pointer-events: none;
         filter: drop-shadow(0 3px 5px rgba(24, 44, 92, 0.16));
-        transition: transform var(--dur-ui) var(--ease-out);
+        transition: transform 420ms var(--ease-smooth);
       }
 
       /* Inner Clipping Layer for Pastel Dome, Scalloped Snow Rim & GPU Specular Sheen */
@@ -591,7 +614,7 @@
         position: absolute;
         z-index: 2;
         pointer-events: none;
-        transition: transform var(--dur-ui) var(--ease-out), opacity var(--dur-ui) ease;
+        transition: transform 420ms var(--ease-smooth), opacity 360ms ease;
       }
 
       .nav-tag__spark--l {
@@ -610,26 +633,26 @@
         opacity: 0.78;
       }
 
-      /* GPU-Composited Diagonal Glass Specular Sheen (Transform Only — Zero Layout/Paint) */
+      /* GPU-Composited Silky Diagonal Glass Specular Sheen */
       .nav-tag__fx::after {
         content: '';
         position: absolute;
         inset: 0;
-        width: 72%;
+        width: 76%;
         background: linear-gradient(
           112deg,
           rgba(255, 255, 255, 0) 0%,
-          rgba(255, 255, 255, 0.85) 48%,
-          rgba(255, 248, 224, 0.36) 62%,
+          rgba(255, 255, 255, 0.78) 48%,
+          rgba(255, 248, 224, 0.32) 62%,
           rgba(255, 255, 255, 0) 100%
         );
-        transform: translate3d(-160%, 0, 0);
+        transform: translate3d(-165%, 0, 0);
         opacity: 0;
         pointer-events: none;
       }
 
-      .nav-tag.is-sheen .nav-tag__fx::after {
-        animation: cardSpecularSweep 580ms var(--ease-out) both;
+      .nav-tag.is-wave .nav-tag__fx::after {
+        animation: cardSpecularSweep 760ms var(--ease-out) 120ms both;
       }
 
       @media (hover: hover) and (pointer: fine) {
@@ -638,76 +661,105 @@
         }
 
         .nav-tag:hover .nav-tag__card {
-          transform: translateY(-5px) scale(1.025);
+          transition:
+            transform var(--dur-ui) var(--ease-out) 0ms,
+            box-shadow var(--dur-ui) var(--ease-out) 0ms,
+            border-color 200ms ease 0ms;
+          transform: translate3d(0, -5px, 0) scale(1.018);
           border-color: var(--tag-accent);
           box-shadow:
             0 9px 0 var(--tag-lip),
-            0 20px 36px rgba(24, 46, 98, 0.18),
+            0 20px 36px rgba(24, 46, 98, 0.17),
             0 0 22px var(--tag-glow),
             inset 0 2px 0 rgba(255, 255, 255, 1);
         }
 
         .nav-tag:hover .nav-tag__bow {
+          transition-duration: var(--dur-ui);
+          transition-delay: 0ms;
           transform: translateX(-50%) scale(1.06);
         }
 
         .nav-tag:hover .nav-tag__spark {
-          transform: scale(1.18) rotate(12deg);
+          transition-duration: var(--dur-ui);
+          transition-delay: 0ms;
+          transform: scale(1.16) rotate(12deg);
           opacity: 1;
         }
 
         .nav-tag:hover .nav-tag__fx::after {
-          animation: cardSpecularSweep 560ms var(--ease-out) both;
+          animation: cardSpecularSweep 660ms var(--ease-out) both;
         }
 
         .nav-tag:hover .nav-tag__cta {
-          background: linear-gradient(135deg, var(--tag-accent) 0%, var(--tag-accent-2) 100%);
+          transition-duration: var(--dur-ui);
+          transition-delay: 0ms;
           border-color: transparent;
           color: #ffffff;
-          box-shadow: 0 4px 10px var(--tag-glow);
+          box-shadow: 0 4px 12px var(--tag-glow);
+        }
+
+        .nav-tag:hover .nav-tag__cta::before {
+          transition-duration: var(--dur-ui);
+          transition-delay: 0ms;
+          opacity: 1;
         }
 
         .nav-tag:hover .nav-tag__cta svg {
-          transform: translateX(3px);
+          transition-duration: var(--dur-ui);
+          transition-delay: 0ms;
+          transform: translate3d(3px, 0, 0);
         }
       }
 
       .nav-tag:focus-visible .nav-tag__card {
-        transform: translateY(-4px) scale(1.02);
+        transform: translate3d(0, -4px, 0) scale(1.016);
         border-color: var(--tag-accent);
         box-shadow:
           0 8px 0 var(--tag-lip),
-          0 18px 34px rgba(24, 46, 98, 0.18),
+          0 18px 34px rgba(24, 46, 98, 0.17),
           0 0 22px var(--tag-glow),
           inset 0 2px 0 rgba(255, 255, 255, 1);
       }
 
       .nav-tag:active .nav-tag__card {
         transition-duration: var(--dur-press);
-        transform: translateY(3px) scale(0.97);
+        transition-delay: 0ms;
+        transform: translate3d(0, 2.5px, 0) scale(0.975);
         box-shadow:
           0 2px 0 var(--tag-lip),
           0 6px 12px rgba(22, 38, 84, 0.14);
       }
 
-      /* Calm, Refined Silk-Light Arrival Highlight State */
-      .nav-tag.is-beckon .nav-tag__card {
+      /* Simple, Silky Periodic Wave State (Cord Light -> Buoyant Lift + Sheen + Smooth Pill) */
+      .nav-tag.is-wave .nav-tag__card {
+        transition:
+          transform var(--dur-wave-in) var(--ease-out) 75ms,
+          box-shadow var(--dur-wave-in) var(--ease-out) 75ms,
+          border-color 360ms ease 75ms;
+        transform: translate3d(0, -5px, 0) scale(1.016);
         border-color: var(--tag-accent);
         box-shadow:
-          0 8px 0 var(--tag-lip),
-          0 18px 36px rgba(24, 46, 98, 0.18),
-          0 0 0 3px rgba(255, 255, 255, 0.85),
-          0 0 28px var(--tag-glow),
+          0 9px 0 var(--tag-lip),
+          0 20px 36px rgba(24, 46, 98, 0.17),
+          0 0 26px var(--tag-glow),
           inset 0 2px 0 rgba(255, 255, 255, 1);
       }
 
-      .nav-tag.is-beckon .nav-tag__spark {
-        transform: scale(1.24) rotate(16deg);
+      .nav-tag.is-wave .nav-tag__bow {
+        transition-delay: 75ms;
+        transform: translateX(-50%) scale(1.06);
+      }
+
+      .nav-tag.is-wave .nav-tag__spark {
+        transition-delay: 90ms;
+        transform: scale(1.18) rotate(12deg);
         opacity: 1;
       }
 
-      .nav-tag.is-beckon .nav-tag__badge {
-        transform: scale(1.06);
+      .nav-tag.is-wave .nav-tag__badge {
+        transition-delay: 75ms;
+        transform: scale(1.05);
       }
 
       /* Jewel Enamel Icon Medallion with Crisp Snowy White Halo Ring */
@@ -727,7 +779,7 @@
           0 0 0 3.5px rgba(255, 255, 255, 0.96),
           0 8px 18px var(--tag-glow),
           inset 0 2px 0 rgba(255, 255, 255, 0.42);
-        transition: transform var(--dur-ui) var(--ease-out);
+        transition: transform 420ms var(--ease-smooth);
       }
 
       .nav-tag__badge svg {
@@ -756,10 +808,12 @@
         white-space: nowrap;
       }
 
-      /* Explicit Action Micro-Pill */
+      /* Explicit Action Micro-Pill (True GPU Opacity Gradient Crossfade — Zero Snap) */
       .nav-tag__cta {
         position: relative;
         z-index: 2;
+        isolation: isolate;
+        overflow: hidden;
         margin-top: 5px;
         display: inline-flex;
         align-items: center;
@@ -774,29 +828,58 @@
         font-weight: 700;
         line-height: 1.3;
         transition:
-          background-color var(--dur-ui) ease,
-          border-color var(--dur-ui) ease,
-          color var(--dur-ui) ease,
-          box-shadow var(--dur-ui) ease;
+          border-color 380ms ease,
+          color 340ms ease,
+          box-shadow 420ms var(--ease-smooth);
+      }
+
+      .nav-tag__cta::before {
+        content: '';
+        position: absolute;
+        inset: -1px;
+        border-radius: inherit;
+        background: linear-gradient(135deg, var(--tag-accent) 0%, var(--tag-accent-2) 100%);
+        opacity: 0;
+        z-index: -1;
+        pointer-events: none;
+        transition: opacity 420ms var(--ease-smooth);
       }
 
       .nav-tag__cta svg {
         width: 11px;
         height: 11px;
-        transition: transform var(--dur-ui) var(--ease-out);
+        transition: transform 380ms var(--ease-smooth);
       }
 
-      .nav-tag:focus-visible .nav-tag__cta,
-      .nav-tag.is-beckon .nav-tag__cta {
-        background: linear-gradient(135deg, var(--tag-accent) 0%, var(--tag-accent-2) 100%);
+      .nav-tag.is-wave .nav-tag__cta {
+        transition-delay: 85ms;
         border-color: transparent;
         color: #ffffff;
-        box-shadow: 0 4px 10px var(--tag-glow);
+        box-shadow: 0 4px 12px var(--tag-glow);
       }
 
-      .nav-tag:focus-visible .nav-tag__cta svg,
-      .nav-tag.is-beckon .nav-tag__cta svg {
-        transform: translateX(3px);
+      .nav-tag.is-wave .nav-tag__cta::before {
+        transition-delay: 85ms;
+        opacity: 1;
+      }
+
+      .nav-tag.is-wave .nav-tag__cta svg {
+        transition-delay: 85ms;
+        transform: translate3d(3px, 0, 0);
+      }
+
+      .nav-tag:focus-visible .nav-tag__cta {
+        border-color: transparent;
+        color: #ffffff;
+        box-shadow: 0 4px 12px var(--tag-glow);
+      }
+
+      .nav-tag:focus-visible .nav-tag__cta::before {
+        opacity: 1;
+      }
+
+      .nav-tag:focus-visible .nav-tag__cta svg {
+        transform: translate3d(3px, 0, 0);
       }
 
       /* ======================================================================
@@ -822,7 +905,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        animation: fadeIn 340ms var(--ease-out) both;
+        animation: fadeIn 480ms var(--ease-out) both;
       }
 
       .brand-link {
@@ -842,13 +925,14 @@
         color: var(--ink-primary);
         touch-action: manipulation;
         transition:
-          padding 260ms var(--ease-out),
+          padding 300ms var(--ease-out),
           background-color var(--dur-ui) ease,
           box-shadow var(--dur-ui) ease,
-          transform var(--dur-press) var(--ease-out);
+          transform var(--dur-ui) var(--ease-out);
       }
 
       .brand-link:active {
+        transition-duration: var(--dur-press);
         transform: scale(0.97);
       }
 
@@ -860,7 +944,7 @@
             0 12px 30px rgba(24, 46, 94, 0.18),
             0 0 0 2px rgba(38, 81, 181, 0.24),
             inset 0 0 0 1.5px rgba(255, 255, 255, 1);
-          transform: translateY(-1px);
+          transform: translate3d(0, -1px, 0);
         }
 
         .brand-link:hover .brand-logo {
@@ -871,6 +955,7 @@
           max-width: 170px;
           opacity: 1;
           margin-left: 10px;
+          transform: translate3d(0, 0, 0);
         }
       }
 
@@ -889,7 +974,7 @@
         border-radius: 50%;
         object-fit: contain;
         flex-shrink: 0;
-        transition: transform 240ms var(--ease-out);
+        transition: transform 280ms var(--ease-out);
       }
 
       .brand-link:focus-visible .brand-logo {
@@ -903,21 +988,24 @@
         margin-left: 0;
         overflow: hidden;
         white-space: nowrap;
+        transform: translate3d(-4px, 0, 0);
         font-family: var(--font-display);
         font-size: clamp(1.06rem, 1.35vw, 1.24rem);
         font-weight: 700;
         letter-spacing: -0.015em;
         color: var(--ink-primary);
         transition:
-          max-width 260ms var(--ease-out),
-          opacity 200ms ease 40ms,
-          margin-left 260ms var(--ease-out);
+          max-width 300ms var(--ease-out),
+          opacity 240ms ease 40ms,
+          margin-left 300ms var(--ease-out),
+          transform 280ms var(--ease-out);
       }
 
       .brand-link:focus-visible .brand-wordmark {
         max-width: 170px;
         opacity: 1;
         margin-left: 10px;
+        transform: translate3d(0, 0, 0);
       }
 
       /* ======================================================================
@@ -940,7 +1028,7 @@
         justify-content: center;
         gap: 12px;
         margin-bottom: clamp(8px, 1.3vh, 14px);
-        animation: fadeIn 340ms var(--ease-out) both;
+        animation: fadeIn 480ms var(--ease-out) both;
       }
 
       .gift-flourish {
@@ -971,7 +1059,7 @@
         display: flex;
         justify-content: center;
         width: 100%;
-        animation: titlePopIn 420ms var(--ease-out) both;
+        animation: titlePopIn 540ms var(--ease-out) both;
       }
 
       .title-artwork {
@@ -1002,7 +1090,7 @@
         );
         filter: drop-shadow(0 6px 0 rgba(178, 204, 246, 0.8))
           drop-shadow(0 16px 26px rgba(28, 52, 108, 0.14));
-        animation: heroSlideUp 380ms var(--ease-out) 60ms both;
+        animation: heroSlideUp 500ms var(--ease-out) 65ms both;
       }
 
       .ribbon-banner::before {
@@ -1033,7 +1121,7 @@
         align-items: center;
         justify-content: center;
         gap: 16px;
-        animation: heroSlideUp 360ms var(--ease-out) 110ms both;
+        animation: heroSlideUp 480ms var(--ease-out) 120ms both;
       }
 
       /* Primary 3D Raised Berry CTA Button with Seamless Snow Cap */
@@ -1041,29 +1129,34 @@
         position: relative;
         display: inline-flex;
         touch-action: manipulation;
-        transition: transform var(--dur-press) var(--ease-out);
+        transition: transform var(--dur-ui) var(--ease-out);
       }
 
       @media (hover: hover) and (pointer: fine) {
         .btn-cta-wrap:hover {
-          transform: translateY(-2.5px);
+          transform: translate3d(0, -2.5px, 0);
         }
 
         .btn-cta-wrap:hover .btn-cta {
           filter: brightness(1.04);
           box-shadow:
             0 8px 0 #89131f,
-            0 20px 36px rgba(176, 32, 46, 0.44),
+            0 20px 36px rgba(176, 32, 46, 0.42),
             inset 0 2px 0 rgba(255, 255, 255, 0.48);
         }
 
+        .btn-cta-wrap:hover .btn-cta::after {
+          animation: cardSpecularSweep 660ms var(--ease-out) both;
+        }
+
         .btn-cta-wrap:hover .btn-cta__arrow {
-          transform: translateX(3px);
+          transform: translate3d(3px, 0, 0);
         }
       }
 
       .btn-cta-wrap:active {
-        transform: translateY(3px) scale(0.97);
+        transition-duration: var(--dur-press);
+        transform: translate3d(0, 2.5px, 0) scale(0.975);
       }
 
       .btn-cta-snow-svg {
@@ -1126,11 +1219,11 @@
         background: linear-gradient(
           105deg,
           rgba(255, 255, 255, 0) 0%,
-          rgba(255, 255, 255, 0.24) 50%,
+          rgba(255, 255, 255, 0.28) 50%,
           rgba(255, 255, 255, 0) 100%
         );
-        transform: translate3d(-160%, 0, 0);
-        animation: ctaSheen 7.5s var(--ease-in-out) infinite;
+        transform: translate3d(-165%, 0, 0);
+        opacity: 0;
         pointer-events: none;
       }
 
@@ -1262,7 +1355,7 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        animation: heroSlideUp 340ms var(--ease-out) 150ms both;
+        animation: heroSlideUp 460ms var(--ease-out) 165ms both;
       }
 
       .spec-dock-wrap {
@@ -2126,16 +2219,33 @@
          Crafted Motion Keyframes (GPU Transform & Opacity Only)
          ====================================================================== */
 
+      @keyframes cordLightDrop {
+        0% {
+          opacity: 0;
+          transform: translate3d(-50%, -62%, 0);
+        }
+        24% {
+          opacity: 1;
+        }
+        78% {
+          opacity: 0.92;
+        }
+        100% {
+          opacity: 0;
+          transform: translate3d(-50%, 44%, 0);
+        }
+      }
+
       @keyframes cardSpecularSweep {
         0% {
           opacity: 0;
           transform: translate3d(-155%, 0, 0);
         }
-        18% {
-          opacity: 1;
+        20% {
+          opacity: 0.92;
         }
-        82% {
-          opacity: 1;
+        80% {
+          opacity: 0.92;
         }
         100% {
           opacity: 0;
@@ -2149,7 +2259,7 @@
           transform: translate3d(0, 0, 0) scale(1);
         }
         50% {
-          transform: translate3d(0, -2.5px, 0) scale(1.008);
+          transform: translate3d(0, -2.2px, 0) scale(1.006);
         }
       }
 
@@ -2159,25 +2269,25 @@
           transform: translate3d(0, 0, 0) scale(1);
         }
         50% {
-          transform: translate3d(0, -2.2px, 0) scale(1.007);
+          transform: translate3d(0, -2px, 0) scale(1.005);
         }
       }
 
       @keyframes glowBreath {
         0% {
           opacity: 0.48;
-          transform: scale(0.94);
+          transform: scale(0.95);
         }
         100% {
-          opacity: 0.86;
-          transform: scale(1.04);
+          opacity: 0.82;
+          transform: scale(1.03);
         }
       }
 
       @keyframes heroSlideUp {
         from {
           opacity: 0;
-          transform: translate3d(0, 9px, 0);
+          transform: translate3d(0, 8px, 0);
         }
         to {
           opacity: 1;
@@ -2188,7 +2298,7 @@
       @keyframes ornamentDropIn {
         from {
           opacity: 0;
-          transform: translate3d(0, -10px, 0);
+          transform: translate3d(0, -8px, 0);
         }
         to {
           opacity: 1;
@@ -2199,7 +2309,7 @@
       @keyframes titlePopIn {
         from {
           opacity: 0;
-          transform: translate3d(0, 12px, 0) scale(0.965);
+          transform: translate3d(0, 10px, 0) scale(0.975);
         }
         to {
           opacity: 1;
@@ -2207,34 +2317,23 @@
         }
       }
 
-      @keyframes ctaSheen {
-        0%,
-        76%,
-        100% {
-          transform: translate3d(-165%, 0, 0);
-        }
-        92% {
-          transform: translate3d(265%, 0, 0);
-        }
-      }
-
       @keyframes pendulumA {
         0%,
         100% {
-          transform: rotate(-2.4deg);
+          transform: rotate(-1.6deg);
         }
         50% {
-          transform: rotate(2.6deg);
+          transform: rotate(1.6deg);
         }
       }
 
       @keyframes gentleBob {
         0%,
         100% {
-          transform: translate3d(0, 0, 0) rotate(-1deg);
+          transform: translate3d(0, 0, 0);
         }
         50% {
-          transform: translate3d(0, -3px, 0) rotate(1deg);
+          transform: translate3d(0, -2.2px, 0);
         }
       }
 
@@ -2281,8 +2380,7 @@
       }
 
       @media (max-width: 960px) {
-        .hanging-nav,
-        .guide-stage {
+        .hanging-nav {
           display: none;
         }
 
@@ -2314,21 +2412,23 @@
             0 3px 0 var(--m-lip, #aec5ec),
             0 6px 14px rgba(24, 46, 98, 0.1);
           transition:
-            transform var(--dur-press) var(--ease-out),
-            border-color var(--dur-ui) ease,
-            box-shadow var(--dur-press) var(--ease-out);
+            transform 380ms var(--ease-smooth),
+            border-color 340ms ease,
+            box-shadow 380ms var(--ease-smooth);
         }
 
         .m-tag-btn:active {
-          transform: translateY(2px) scale(0.97);
+          transition-duration: var(--dur-press);
+          transform: translate3d(0, 2px, 0) scale(0.97);
           box-shadow: 0 1px 0 var(--m-lip, #aec5ec);
         }
 
-        .m-tag-btn.is-beckon {
+        .m-tag-btn.is-wave {
+          transform: translate3d(0, -3px, 0) scale(1.025);
           border-color: var(--m-accent, var(--accent-blue));
           box-shadow:
-            0 4px 0 var(--m-lip, #aec5ec),
-            0 0 16px rgba(61, 110, 227, 0.24);
+            0 5px 0 var(--m-lip, #aec5ec),
+            0 8px 18px rgba(42, 74, 152, 0.18);
         }
 
         .m-tag-btn__badge {
@@ -2627,6 +2727,16 @@
           transition: opacity 150ms ease;
         }
 
+        .nav-tag.is-wave .nav-tag__cord::before,
+        .nav-tag.is-wave .nav-tag__fx::after {
+          animation: none;
+        }
+
+        .nav-tag.is-wave .nav-tag__card,
+        .m-tag-btn.is-wave {
+          transform: none;
+        }
+
         .nav-tag__card,
         .btn-cta-wrap,
         .btn-secondary,
@@ -2722,9 +2832,6 @@
 
     <!-- Front Crystal Snowfall Canvas -->
     <canvas id="snowFrontCanvas" class="snow-canvas-front" aria-hidden="true"></canvas>
-
-    <!-- Crisp Vector SVG Silk-Light Guiding Conduit (Flows Down Cords Every 12s) -->
-    <svg id="guideSvgStage" class="guide-stage" aria-hidden="true"></svg>
 
     <!-- 4 Enchanted Storybook Christmas Ornament Hanging Topic Cards -->
     <nav class="hanging-nav" aria-label="หัวข้อรายละเอียดกิจกรรม">
@@ -3685,7 +3792,7 @@
         }
 
         // ====================================================================
-        // Calm Pointer-Responsive Damped Parallax (Still at Rest)
+        // Silky Frame-Rate Independent Pointer Parallax (Still at Rest)
         // ====================================================================
         function initCameraRig() {
           if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -3699,10 +3806,12 @@
           let targetY = 0;
           let currentX = 0;
           let currentY = 0;
+          let lastTime = 0;
           let rafId = 0;
 
           function ensureLoop() {
             if (!rafId && !document.hidden) {
+              lastTime = performance.now();
               rafId = requestAnimationFrame(tick);
             }
           }
@@ -3728,24 +3837,29 @@
             { passive: true }
           );
 
-          function tick() {
+          function tick(now) {
             if (document.hidden || !detailSheet.hidden || window.innerWidth <= 820) {
               rafId = 0;
               return;
             }
 
-            currentX += (targetX * 0.62 - currentX) * 0.08;
-            currentY += (targetY * 0.54 - currentY) * 0.08;
+            // Exponential smoothing: identical silky feel at 60Hz, 120Hz, 144Hz & 240Hz
+            const dtSec = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+            lastTime = now;
+            const alpha = 1 - Math.exp(-5.2 * dtSec);
+
+            currentX += (targetX * 0.56 - currentX) * alpha;
+            currentY += (targetY * 0.48 - currentY) * alpha;
 
             for (let i = 0; i < layers.length; i++) {
               const el = layers[i];
               const depth = parseFloat(el.dataset.depth) || 0;
-              const tx = -currentX * depth * 28;
-              const ty = -currentY * depth * 14;
+              const tx = -currentX * depth * 24;
+              const ty = -currentY * depth * 12;
 
               if (el.classList.contains('hero-center')) {
                 el.style.transform =
-                  'translate3d(' + (tx * 0.45).toFixed(2) + 'px,' + (ty * 0.45).toFixed(2) + 'px,0)';
+                  'translate3d(' + (tx * 0.42).toFixed(2) + 'px,' + (ty * 0.42).toFixed(2) + 'px,0)';
               } else {
                 el.style.transform =
                   'translate3d(' + tx.toFixed(2) + 'px,' + ty.toFixed(2) + 'px,0)';
@@ -3753,8 +3867,8 @@
             }
 
             const settled =
-              Math.abs(targetX * 0.62 - currentX) < 0.001 &&
-              Math.abs(targetY * 0.54 - currentY) < 0.001;
+              Math.abs(targetX * 0.56 - currentX) < 0.001 &&
+              Math.abs(targetY * 0.48 - currentY) < 0.001;
             if (!settled) {
               rafId = requestAnimationFrame(tick);
             } else {
@@ -3771,7 +3885,7 @@
         }
 
         // ====================================================================
-        // Dual-Plane Multi-Depth Snowfall
+        // Calm Frame-Rate Independent Dual-Plane Snowfall (60Hz–240Hz Smooth)
         // ====================================================================
         function initDualSnowfall() {
           if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -3789,6 +3903,7 @@
           let width = 0;
           let height = 0;
           let rafId = 0;
+          let lastTime = 0;
           let backFlakes = [];
           let frontFlakes = [];
 
@@ -3798,29 +3913,29 @@
           const cctx = crystalSprite.getContext('2d');
           if (cctx) {
             cctx.translate(24, 24);
-            cctx.strokeStyle = 'rgba(255, 255, 255, 0.98)';
+            cctx.strokeStyle = 'rgba(255, 255, 255, 0.96)';
             cctx.lineCap = 'round';
-            cctx.shadowColor = 'rgba(130, 184, 255, 0.55)';
+            cctx.shadowColor = 'rgba(130, 184, 255, 0.48)';
             cctx.shadowBlur = 4;
             for (let arm = 0; arm < 6; arm++) {
               cctx.save();
               cctx.rotate((Math.PI / 3) * arm);
-              cctx.lineWidth = 1.8;
+              cctx.lineWidth = 1.7;
               cctx.beginPath();
               cctx.moveTo(0, 0);
-              cctx.lineTo(0, -17);
+              cctx.lineTo(0, -16);
               cctx.stroke();
 
-              cctx.lineWidth = 1.3;
+              cctx.lineWidth = 1.2;
               cctx.beginPath();
               cctx.moveTo(0, -7);
-              cctx.lineTo(-4.2, -10.5);
+              cctx.lineTo(-4, -10.2);
               cctx.moveTo(0, -7);
-              cctx.lineTo(4.2, -10.5);
-              cctx.moveTo(0, -12.5);
-              cctx.lineTo(-3.2, -15.2);
-              cctx.moveTo(0, -12.5);
-              cctx.lineTo(3.2, -15.2);
+              cctx.lineTo(4, -10.2);
+              cctx.moveTo(0, -12);
+              cctx.lineTo(-3, -14.6);
+              cctx.moveTo(0, -12);
+              cctx.lineTo(3, -14.6);
               cctx.stroke();
               cctx.restore();
             }
@@ -3833,30 +3948,30 @@
           if (pctx) {
             const grad = pctx.createRadialGradient(12, 12, 1, 12, 12, 11);
             grad.addColorStop(0, 'rgba(255, 255, 255, 1)');
-            grad.addColorStop(0.55, 'rgba(246, 251, 255, 0.82)');
+            grad.addColorStop(0.55, 'rgba(246, 251, 255, 0.8)');
             grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
             pctx.fillStyle = grad;
             pctx.fillRect(0, 0, 24, 24);
           }
 
           function makeFlake(isFront, randomY) {
-            const isCrystal = isFront && Math.random() < 0.36;
+            const isCrystal = isFront && Math.random() < 0.28;
             return {
               x: Math.random() * width,
               y: randomY ? Math.random() * height : -26 - Math.random() * 60,
               size: isFront
                 ? isCrystal
-                  ? 13 + Math.random() * 14
-                  : 5.5 + Math.random() * 7.5
-                : 3.2 + Math.random() * 4.8,
-              vy: isFront ? 0.65 + Math.random() * 0.95 : 0.28 + Math.random() * 0.45,
-              vx: isFront ? -0.18 + Math.random() * 0.45 : -0.1 + Math.random() * 0.22,
-              swayAmp: isFront ? 0.35 + Math.random() * 0.65 : 0.14 + Math.random() * 0.28,
+                  ? 12 + Math.random() * 12
+                  : 5 + Math.random() * 6.5
+                : 3 + Math.random() * 4.2,
+              vy: isFront ? 0.45 + Math.random() * 0.62 : 0.2 + Math.random() * 0.32,
+              vx: isFront ? -0.14 + Math.random() * 0.32 : -0.08 + Math.random() * 0.16,
+              swayAmp: isFront ? 0.26 + Math.random() * 0.45 : 0.12 + Math.random() * 0.22,
               swayPhase: Math.random() * Math.PI * 2,
-              swayFreq: 0.008 + Math.random() * 0.012,
+              swayFreq: 0.007 + Math.random() * 0.01,
               rot: Math.random() * Math.PI * 2,
-              rotSpeed: (Math.random() - 0.5) * 0.018,
-              alpha: isFront ? 0.68 + Math.random() * 0.3 : 0.42 + Math.random() * 0.36,
+              rotSpeed: (Math.random() - 0.5) * 0.012,
+              alpha: isFront ? 0.56 + Math.random() * 0.28 : 0.36 + Math.random() * 0.3,
               isCrystal: isCrystal,
             };
           }
@@ -3875,20 +3990,20 @@
             bCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
             fCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-            const backCount = width < 640 ? 28 : 54;
-            const frontCount = width < 640 ? 22 : 42;
+            const backCount = width < 640 ? 22 : 42;
+            const frontCount = width < 640 ? 18 : 32;
             backFlakes = Array.from({ length: backCount }, () => makeFlake(false, true));
             frontFlakes = Array.from({ length: frontCount }, () => makeFlake(true, true));
           }
 
-          function drawPlane(ctx, list) {
+          function drawPlane(ctx, list, dt) {
             ctx.clearRect(0, 0, width, height);
             for (let i = 0; i < list.length; i++) {
               const f = list[i];
-              f.swayPhase += f.swayFreq;
-              f.x += f.vx + Math.sin(f.swayPhase) * f.swayAmp;
-              f.y += f.vy;
-              f.rot += f.rotSpeed;
+              f.swayPhase += f.swayFreq * dt;
+              f.x += (f.vx + Math.sin(f.swayPhase) * f.swayAmp) * dt;
+              f.y += f.vy * dt;
+              f.rot += f.rotSpeed * dt;
 
               if (f.y > height + 32) {
                 Object.assign(f, makeFlake(ctx === fCtx, false));
@@ -3909,10 +4024,12 @@
             }
           }
 
-          function render() {
+          function render(now) {
             if (!document.hidden) {
-              drawPlane(bCtx, backFlakes);
-              drawPlane(fCtx, frontFlakes);
+              const dt = lastTime ? Math.min(2.4, Math.max(0.25, (now - lastTime) / 16.667)) : 1;
+              lastTime = now;
+              drawPlane(bCtx, backFlakes, dt);
+              drawPlane(fCtx, frontFlakes, dt);
             }
             rafId = requestAnimationFrame(render);
           }
@@ -3926,739 +4043,93 @@
               cancelAnimationFrame(rafId);
               rafId = 0;
             } else if (!document.hidden && !rafId) {
+              lastTime = 0;
               rafId = requestAnimationFrame(render);
             }
           });
         }
 
         // ====================================================================
-        // Aurora Silk Ribbons + Analytical Damped-Pendulum Chime (Every 12s)
-        // Engineered to emil-design-eng, emil-choreograph & ui-animation specs
+        // Simple, Smooth Sequential Light-Wave Across the 4 Topic Cards (12s)
+        // 100% GPU CSS transitions + instant interruptible hover handoff
         // ====================================================================
-        function initAuroraGuideWave() {
-          const svg = document.getElementById('guideSvgStage');
-          const brandEl = document.querySelector('.brand-link');
+        function initOrnamentWave() {
           const desktopTags = [
-            {
-              id: 'schedule',
-              el: document.querySelector('.nav-tag--2'),
-              color: '#3266E3',
-              soft: '#8EB5FF',
-              gold: '#FFE29E',
-              delay: 50,
-              isOuter: false,
-            },
-            {
-              id: 'benefits',
-              el: document.querySelector('.nav-tag--3'),
-              color: '#E69412',
-              soft: '#FBD276',
-              gold: '#FFF0BE',
-              delay: 50,
-              isOuter: false,
-            },
-            {
-              id: 'overview',
-              el: document.querySelector('.nav-tag--1'),
-              color: '#E03D50',
-              soft: '#FA9BA7',
-              gold: '#FFE4AF',
-              delay: 230,
-              isOuter: true,
-            },
-            {
-              id: 'vibe',
-              el: document.querySelector('.nav-tag--4'),
-              color: '#755EE0',
-              soft: '#C1B3FA',
-              gold: '#FFE6B8',
-              delay: 230,
-              isOuter: true,
-            },
-          ].filter((item) => item.el);
+            document.querySelector('.nav-tag--1'),
+            document.querySelector('.nav-tag--2'),
+            document.querySelector('.nav-tag--3'),
+            document.querySelector('.nav-tag--4'),
+          ].filter(Boolean);
           const mobileTags = Array.from(document.querySelectorAll('.m-tag-btn'));
+          if (!desktopTags.length) return;
 
-          if (!svg || !brandEl || !desktopTags.length) return;
-
-          const SVG_NS = 'http://www.w3.org/2000/svg';
-          const reducedMotionQuery = window.matchMedia
-            ? window.matchMedia('(prefers-reduced-motion: reduce)')
-            : null;
-
-          let isUserInteracting = false;
-          let rafId = 0;
-          let activeTracks = [];
-          let activeAnims = [];
+          let isInteracting = false;
           let activeTimers = [];
 
-          // Exact cubic-bezier solver matching CSS tokens (--ease-in-out / --ease-out)
-          function makeCubicBezier(x1, y1, x2, y2) {
-            const cx = 3 * x1;
-            const bx = 3 * (x2 - x1) - cx;
-            const ax = 1 - cx - bx;
-            const cy = 3 * y1;
-            const by = 3 * (y2 - y1) - cy;
-            const ay = 1 - cy - by;
-            const sampleX = (t) => ((ax * t + bx) * t + cx) * t;
-            const sampleY = (t) => ((ay * t + by) * t + cy) * t;
-            const sampleDX = (t) => (3 * ax * t + 2 * bx) * t + cx;
-            return (x) => {
-              let t = x;
-              for (let i = 0; i < 6; i++) {
-                const err = sampleX(t) - x;
-                const d = sampleDX(t);
-                if (Math.abs(err) < 1e-4 || Math.abs(d) < 1e-6) break;
-                t = Math.min(1, Math.max(0, t - err / d));
-              }
-              return sampleY(t);
-            };
-          }
-
-          const easeInOut = makeCubicBezier(0.77, 0, 0.175, 1);
-          const easeOut = makeCubicBezier(0.23, 1, 0.32, 1);
-
-          function svgEl(tag, attrs) {
-            const node = document.createElementNS(SVG_NS, tag);
-            if (attrs) {
-              Object.keys(attrs).forEach((k) => node.setAttribute(k, String(attrs[k])));
-            }
-            return node;
-          }
-
-          // Analytical damped harmonic pendulum keyframes (GPU WAAPI, physically exact)
-          function buildPendulumFrames(dir) {
-            const steps = 24;
-            const frames = [];
-            for (let i = 0; i <= steps; i++) {
-              const t = i / steps;
-              if (i === 0 || i === steps) {
-                frames.push({ transform: 'translate3d(0, 0, 0) rotate(0deg) scale(1)' });
-                continue;
-              }
-              const decay = Math.exp(-4.5 * t);
-              const angle = -dir * 3.1 * decay * Math.sin(t * Math.PI * 3);
-              const liftEnv = Math.sin(Math.PI * Math.min(1, t * 1.9)) * Math.exp(-2.6 * t);
-              const ty = -4.6 * liftEnv;
-              const sc = 1 + 0.022 * liftEnv;
-              frames.push({
-                transform:
-                  'translate3d(0, ' +
-                  ty.toFixed(2) +
-                  'px, 0) rotate(' +
-                  angle.toFixed(2) +
-                  'deg) scale(' +
-                  sc.toFixed(4) +
-                  ')',
-              });
-            }
-            return frames;
-          }
-
-          function cancelActiveWave() {
-            if (rafId) {
-              cancelAnimationFrame(rafId);
-              rafId = 0;
-            }
+          function clearWave() {
             activeTimers.forEach((id) => window.clearTimeout(id));
             activeTimers = [];
-            activeAnims.forEach((a) => {
-              try {
-                a.cancel();
-              } catch (e) {
-                /* no-op */
-              }
-            });
-            activeAnims = [];
-            activeTracks = [];
-            svg.innerHTML = '';
-            desktopTags.forEach((item) => {
-              item.el.classList.remove('is-beckon', 'is-sheen');
-            });
-            mobileTags.forEach((btn) => {
-              btn.classList.remove('is-beckon');
-            });
+            desktopTags.forEach((el) => el.classList.remove('is-wave'));
+            mobileTags.forEach((el) => el.classList.remove('is-wave'));
           }
 
-          desktopTags.forEach((item) => {
-            item.el.addEventListener('pointerenter', () => {
-              isUserInteracting = true;
-              cancelActiveWave();
+          desktopTags.forEach((el) => {
+            el.addEventListener('pointerenter', () => {
+              isInteracting = true;
+              clearWave();
             });
-            item.el.addEventListener('pointerleave', () => {
-              isUserInteracting = false;
+            el.addEventListener('pointerleave', () => {
+              isInteracting = false;
             });
-            item.el.addEventListener('focus', () => {
-              isUserInteracting = true;
-              cancelActiveWave();
+            el.addEventListener('focus', () => {
+              isInteracting = true;
+              clearWave();
             });
-            item.el.addEventListener('blur', () => {
-              isUserInteracting = false;
+            el.addEventListener('blur', () => {
+              isInteracting = false;
             });
-            item.el.addEventListener('click', () => {
-              cancelActiveWave();
-            });
+            el.addEventListener('click', clearWave);
           });
 
-          // Graceful sweeping Bezier garland curves through open pastel winter sky
-          // Both wings enter each golden eyelet cleanly from ABOVE (zero card-corner clipping)
-          function buildSilkArc(brandCx, brandCy, brandR, bowX, bowY, isOuter, innerBowY) {
-            const dir = bowX < brandCx ? -1 : 1;
-            const dx = Math.abs(bowX - brandCx);
+          function triggerWave() {
+            if (document.hidden || !detailSheet.hidden || isInteracting) return;
 
-            if (!isOuter) {
-              // Inner wing: serene swoop across wide open center sky rising smoothly over & into eyelet
-              const x0 = brandCx + dir * (brandR + 8);
-              const y0 = brandCy + 4;
-              const cp1x = x0 + dir * dx * 0.4;
-              const cp1y = Math.min(brandCy + 36, bowY + 22);
-              const cp2x = bowX - dir * Math.min(54, dx * 0.16);
-              const cp2y = Math.max(8, bowY - 28);
-              return (
-                'M ' +
-                x0.toFixed(1) +
-                ' ' +
-                y0.toFixed(1) +
-                ' C ' +
-                cp1x.toFixed(1) +
-                ' ' +
-                cp1y.toFixed(1) +
-                ', ' +
-                cp2x.toFixed(1) +
-                ' ' +
-                cp2y.toFixed(1) +
-                ', ' +
-                bowX.toFixed(1) +
-                ' ' +
-                bowY.toFixed(1)
-              );
-            }
+            clearWave();
+            const isMobile = window.innerWidth <= 960;
+            const targets = isMobile ? mobileTags : desktopTags;
+            // Non-uniform shrinking gaps (emil-choreograph): reads as one smooth wave, not a metronome
+            const delays = isMobile ? [0, 110, 200, 275] : [0, 165, 310, 435];
+            const holdMs = isMobile ? 760 : 1080;
 
-            // Outer wing: graceful high arch gliding cleanly ABOVE inner cord & entering outer eyelet from above
-            const x0 = brandCx + dir * (brandR + 6);
-            const y0 = brandCy - 10;
-            const archY = Math.max(8, Math.min(brandCy - 26, innerBowY - 30));
-            const cp1x = x0 + dir * dx * 0.3;
-            const cp1y = archY;
-            const cp2x = bowX - dir * Math.min(62, dx * 0.16);
-            const cp2y = Math.max(6, bowY - 16);
-            return (
-              'M ' +
-              x0.toFixed(1) +
-              ' ' +
-              y0.toFixed(1) +
-              ' C ' +
-              cp1x.toFixed(1) +
-              ' ' +
-              cp1y.toFixed(1) +
-              ', ' +
-              cp2x.toFixed(1) +
-              ' ' +
-              cp2y.toFixed(1) +
-              ', ' +
-              bowX.toFixed(1) +
-              ' ' +
-              bowY.toFixed(1)
-            );
-          }
+            targets.forEach((el, idx) => {
+              const tOn = window.setTimeout(() => {
+                if (document.hidden || !detailSheet.hidden || isInteracting) return;
+                el.classList.add('is-wave');
 
-          function triggerCardArrival(el, card, bow, dir, reduced) {
-            el.classList.add('is-beckon');
-            if (!reduced) {
-              el.classList.remove('is-sheen');
-              void el.offsetWidth;
-              el.classList.add('is-sheen');
-
-              if (card && typeof card.animate === 'function') {
-                const cardAnim = card.animate(buildPendulumFrames(dir), {
-                  duration: 820,
-                  easing: 'linear',
-                });
-                activeAnims.push(cardAnim);
-              }
-
-              if (bow && typeof bow.animate === 'function') {
-                const bowAnim = bow.animate(
-                  [
-                    { transform: 'translateX(-50%) scale(1)' },
-                    { transform: 'translateX(-50%) scale(1.13) translateY(-1px)', offset: 0.28 },
-                    { transform: 'translateX(-50%) scale(0.97)', offset: 0.62 },
-                    { transform: 'translateX(-50%) scale(1)' },
-                  ],
-                  {
-                    duration: 500,
-                    easing: 'cubic-bezier(0.23, 1, 0.32, 1)',
-                  }
-                );
-                activeAnims.push(bowAnim);
-              }
-            }
-
-            const tClear = window.setTimeout(() => {
-              el.classList.remove('is-beckon', 'is-sheen');
-            }, 960);
-            activeTimers.push(tClear);
-          }
-
-          function launchWave() {
-            if (document.hidden || !detailSheet.hidden || isUserInteracting) return;
-
-            cancelActiveWave();
-            const isReduced = !!(reducedMotionQuery && reducedMotionQuery.matches);
-
-            // Mobile: clean non-uniform left-to-right tactile cascade (shrinking gaps: 0, 80, 145, 195ms)
-            if (window.innerWidth <= 960) {
-              const delays = [0, 80, 145, 195];
-              mobileTags.forEach((btn, idx) => {
-                const tId = window.setTimeout(() => {
-                  if (!detailSheet.hidden || document.hidden) return;
-                  btn.classList.add('is-beckon');
-                  if (!isReduced && typeof btn.animate === 'function') {
-                    const anim = btn.animate(
-                      [
-                        { transform: 'translate3d(0, 0, 0) scale(1)' },
-                        { transform: 'translate3d(0, -4px, 0) scale(1.035)', offset: 0.36 },
-                        { transform: 'translate3d(0, 0, 0) scale(1)' },
-                      ],
-                      { duration: 420, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' }
-                    );
-                    activeAnims.push(anim);
-                  }
-                  const tOff = window.setTimeout(() => btn.classList.remove('is-beckon'), 720);
-                  activeTimers.push(tOff);
-                }, delays[idx] || idx * 75);
-                activeTimers.push(tId);
-              });
-              return;
-            }
-
-            // Reduced motion on desktop: serene highlight pulse without spatial movement
-            if (isReduced) {
-              desktopTags.forEach((item) => {
-                triggerCardArrival(item.el, null, null, 1, true);
-              });
-              return;
-            }
-
-            const w = window.innerWidth;
-            const h = window.innerHeight;
-            svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
-
-            const defs = svgEl('defs');
-            svg.appendChild(defs);
-
-            const bRect = brandEl.getBoundingClientRect();
-            const brandCx = bRect.left + bRect.width / 2;
-            const brandCy = bRect.top + bRect.height / 2;
-            const brandR = bRect.width / 2;
-            const now = performance.now();
-
-            // Subtle golden-pearl departure halo around centered emblem rim (never overlaps face)
-            const emblemHalo = svgEl('circle', {
-              cx: brandCx.toFixed(1),
-              cy: brandCy.toFixed(1),
-              r: (brandR + 2).toFixed(1),
-              fill: 'none',
-              stroke: '#F2B844',
-              'stroke-width': '2',
-              opacity: '0',
+                const tOff = window.setTimeout(() => {
+                  el.classList.remove('is-wave');
+                }, holdMs);
+                activeTimers.push(tOff);
+              }, delays[idx] || idx * 140);
+              activeTimers.push(tOn);
             });
-            svg.appendChild(emblemHalo);
-
-            // Measure inner bow height first so outer ribbon arches cleanly above inner cord
-            let innerBowY = brandCy + 10;
-            const innerCard = desktopTags[0]?.el?.querySelector('.nav-tag__card');
-            if (innerCard) {
-              innerBowY = innerCard.getBoundingClientRect().top - 12;
-            }
-
-            desktopTags.forEach((item) => {
-              const card = item.el.querySelector('.nav-tag__card');
-              const bow = item.el.querySelector('.nav-tag__bow');
-              if (!card) return;
-              const r = card.getBoundingClientRect();
-              const bowX = r.left + r.width / 2;
-              const bowY = r.top - 12;
-              const dir = bowX < brandCx ? -1 : 1;
-
-              const d = buildSilkArc(brandCx, brandCy, brandR, bowX, bowY, item.isOuter, innerBowY);
-
-              // Dynamic gradient aligned live along the curve segment (tail -> jewel -> white-gold tip)
-              const gradId = 'silkGrad-' + item.id;
-              const grad = svgEl('linearGradient', {
-                id: gradId,
-                gradientUnits: 'userSpaceOnUse',
-                x1: brandCx,
-                y1: brandCy,
-                x2: bowX,
-                y2: bowY,
-              });
-              grad.appendChild(svgEl('stop', { offset: '0%', 'stop-color': item.soft, 'stop-opacity': '0' }));
-              grad.appendChild(svgEl('stop', { offset: '38%', 'stop-color': item.soft, 'stop-opacity': '0.52' }));
-              grad.appendChild(svgEl('stop', { offset: '78%', 'stop-color': item.color, 'stop-opacity': '0.96' }));
-              grad.appendChild(svgEl('stop', { offset: '96%', 'stop-color': item.gold, 'stop-opacity': '1' }));
-              grad.appendChild(svgEl('stop', { offset: '100%', 'stop-color': '#FFFFFF', 'stop-opacity': '1' }));
-              defs.appendChild(grad);
-
-              // 1. Delicate architectural trace thread (gently draws & clears)
-              const guidePath = svgEl('path', {
-                d: d,
-                fill: 'none',
-                stroke: item.color,
-                'stroke-width': '1.4',
-                'stroke-linecap': 'round',
-                opacity: '0',
-              });
-
-              // 2. Soft airy pastel ribbon aura (pure vector — zero expensive SVG blur filter!)
-              const auraPath = svgEl('path', {
-                d: d,
-                fill: 'none',
-                stroke: 'url(#' + gradId + ')',
-                'stroke-width': '10',
-                'stroke-linecap': 'round',
-                opacity: '0',
-              });
-
-              // 3. Crisp vivid silk ribbon core
-              const ribbonPath = svgEl('path', {
-                d: d,
-                fill: 'none',
-                stroke: 'url(#' + gradId + ')',
-                'stroke-width': '4.2',
-                'stroke-linecap': 'round',
-                opacity: '0',
-              });
-
-              // 4. Inner pure-white liquid-pearl specular filament
-              const pearlPath = svgEl('path', {
-                d: d,
-                fill: 'none',
-                stroke: '#FFFFFF',
-                'stroke-width': '1.8',
-                'stroke-linecap': 'round',
-                opacity: '0',
-              });
-
-              // 5. Two delicate trailing stardust pearls riding behind the tip
-              const trailDot1 = svgEl('circle', {
-                cx: brandCx,
-                cy: brandCy,
-                r: '2.7',
-                fill: '#FFFFFF',
-                stroke: item.color,
-                'stroke-width': '1',
-                opacity: '0',
-              });
-              const trailDot2 = svgEl('circle', {
-                cx: brandCx,
-                cy: brandCy,
-                r: '1.9',
-                fill: '#FFFFFF',
-                stroke: item.soft,
-                'stroke-width': '0.9',
-                opacity: '0',
-              });
-
-              // 6. Crisp 4-point storybook diamond spark riding the exact leading tip
-              const tipGroup = svgEl('g', { opacity: '0' });
-              tipGroup.appendChild(
-                svgEl('circle', {
-                  cx: '0',
-                  cy: '0',
-                  r: '12',
-                  fill: item.color,
-                  opacity: '0.2',
-                })
-              );
-              tipGroup.appendChild(
-                svgEl('circle', {
-                  cx: '0',
-                  cy: '0',
-                  r: '6.5',
-                  fill: '#FFFFFF',
-                  opacity: '0.55',
-                })
-              );
-              tipGroup.appendChild(
-                svgEl('path', {
-                  d: 'M0 -9.5 L2.3 -2.3 L9.5 0 L2.3 2.3 L0 9.5 L-2.3 2.3 L-9.5 0 L-2.3 -2.3 Z',
-                  fill: '#FFFFFF',
-                  stroke: item.color,
-                  'stroke-width': '1.35',
-                  'stroke-linejoin': 'round',
-                })
-              );
-
-              // 7. Delicate clasp bloom ring + diamond glint right at golden eyelet on arrival
-              const claspRing = svgEl('circle', {
-                cx: bowX.toFixed(1),
-                cy: bowY.toFixed(1),
-                r: '4',
-                fill: 'none',
-                stroke: item.color,
-                'stroke-width': '1.9',
-                opacity: '0',
-              });
-              const claspStar = svgEl('path', {
-                d: 'M0 -8 L2 -2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2 -2 Z',
-                fill: '#FFFBF0',
-                stroke: '#E29E1C',
-                'stroke-width': '1.2',
-                'stroke-linejoin': 'round',
-                transform: 'translate(' + bowX.toFixed(1) + ' ' + bowY.toFixed(1) + ') scale(0.4)',
-                opacity: '0',
-              });
-
-              svg.appendChild(guidePath);
-              svg.appendChild(auraPath);
-              svg.appendChild(ribbonPath);
-              svg.appendChild(pearlPath);
-              svg.appendChild(trailDot2);
-              svg.appendChild(trailDot1);
-              svg.appendChild(tipGroup);
-              svg.appendChild(claspRing);
-              svg.appendChild(claspStar);
-
-              const totalLen = ribbonPath.getTotalLength();
-              const beamLen = Math.min(185, totalLen * 0.42);
-              const pearlLen = beamLen * 0.56;
-              const gapLen = totalLen + beamLen + 60;
-
-              [auraPath, ribbonPath].forEach((p) => {
-                p.setAttribute('stroke-dasharray', beamLen.toFixed(1) + ' ' + gapLen.toFixed(1));
-                p.setAttribute('stroke-dashoffset', beamLen.toFixed(1));
-              });
-              pearlPath.setAttribute('stroke-dasharray', pearlLen.toFixed(1) + ' ' + gapLen.toFixed(1));
-              pearlPath.setAttribute('stroke-dashoffset', pearlLen.toFixed(1));
-
-              guidePath.setAttribute('stroke-dasharray', totalLen.toFixed(1) + ' ' + (totalLen + 40).toFixed(1));
-              guidePath.setAttribute('stroke-dashoffset', totalLen.toFixed(1));
-
-              activeTracks.push({
-                item: item,
-                card: card,
-                bow: bow,
-                dir: dir,
-                bowX: bowX,
-                bowY: bowY,
-                grad: grad,
-                guidePath: guidePath,
-                auraPath: auraPath,
-                ribbonPath: ribbonPath,
-                pearlPath: pearlPath,
-                trailDot1: trailDot1,
-                trailDot2: trailDot2,
-                tipGroup: tipGroup,
-                claspRing: claspRing,
-                claspStar: claspStar,
-                totalLen: totalLen,
-                beamLen: beamLen,
-                pearlLen: pearlLen,
-                startTime: now + item.delay,
-                travelDur: item.isOuter ? 800 : 720,
-                drainDur: 220,
-                ringDur: 420,
-                arrived: false,
-                arrivalTime: 0,
-              });
-            });
-
-            function step() {
-              if (document.hidden || !detailSheet.hidden || isUserInteracting) {
-                cancelActiveWave();
-                return;
-              }
-
-              const tNow = performance.now();
-              let anyRunning = false;
-
-              // Animate subtle golden departure halo around centered emblem rim
-              const haloElapsed = tNow - now;
-              if (haloElapsed >= 0 && haloElapsed <= 480) {
-                anyRunning = true;
-                const hp = easeOut(haloElapsed / 480);
-                emblemHalo.setAttribute('r', (brandR + 2 + hp * 16).toFixed(1));
-                emblemHalo.setAttribute('opacity', ((1 - hp) * 0.62).toFixed(3));
-              } else {
-                emblemHalo.setAttribute('opacity', '0');
-              }
-
-              for (let i = 0; i < activeTracks.length; i++) {
-                const tr = activeTracks[i];
-                const elapsed = tNow - tr.startTime;
-                if (elapsed < 0) {
-                  anyRunning = true;
-                  continue;
-                }
-
-                const totalLife = tr.travelDur + tr.drainDur + tr.ringDur;
-                if (elapsed < totalLife) {
-                  anyRunning = true;
-                }
-
-                // Flowing silk ribbon + leading storybook diamond star
-                if (elapsed <= tr.travelDur + tr.drainDur) {
-                  let headDist;
-                  if (elapsed <= tr.travelDur) {
-                    const rawP = elapsed / tr.travelDur;
-                    const easedP = easeInOut(rawP);
-                    headDist = easedP * tr.totalLen;
-
-                    // Draw whisper guide trace softly right up to the leading star
-                    const guideFade = rawP < 0.14 ? rawP / 0.14 : 1;
-                    tr.guidePath.setAttribute('stroke-dashoffset', (tr.totalLen - headDist).toFixed(1));
-                    tr.guidePath.setAttribute('opacity', (0.3 * guideFade).toFixed(3));
-
-                    // Trigger synced card arrival right as silk light lands on the golden eyelet
-                    if (!tr.arrived && rawP >= 0.86) {
-                      tr.arrived = true;
-                      tr.arrivalTime = tNow;
-                      triggerCardArrival(tr.item.el, tr.card, tr.bow, tr.dir, false);
-                    }
-
-                    // Position leading 4-point storybook star + gentle velocity tilt
-                    const tipDist = Math.min(tr.totalLen, headDist);
-                    const tipPt = tr.ribbonPath.getPointAtLength(tipDist);
-                    const starFade =
-                      rawP < 0.08 ? rawP / 0.08 : rawP > 0.92 ? Math.max(0, (1 - rawP) / 0.08) : 1;
-                    const starScale = 0.72 + 0.34 * Math.sin(rawP * Math.PI);
-                    const starRot = tr.dir * (rawP * 38);
-                    tr.tipGroup.setAttribute(
-                      'transform',
-                      'translate(' +
-                        tipPt.x.toFixed(1) +
-                        ' ' +
-                        tipPt.y.toFixed(1) +
-                        ') rotate(' +
-                        starRot.toFixed(1) +
-                        ') scale(' +
-                        starScale.toFixed(3) +
-                        ')'
-                    );
-                    tr.tipGroup.setAttribute('opacity', starFade.toFixed(3));
-
-                    // Trailing stardust pearls gliding calmly behind tip
-                    const d1 = tipDist - 26;
-                    if (d1 > 4) {
-                      const p1 = tr.ribbonPath.getPointAtLength(d1);
-                      tr.trailDot1.setAttribute('cx', p1.x.toFixed(1));
-                      tr.trailDot1.setAttribute('cy', p1.y.toFixed(1));
-                      tr.trailDot1.setAttribute('opacity', (0.86 * starFade).toFixed(3));
-                    } else {
-                      tr.trailDot1.setAttribute('opacity', '0');
-                    }
-                    const d2 = tipDist - 56;
-                    if (d2 > 4) {
-                      const p2 = tr.ribbonPath.getPointAtLength(d2);
-                      tr.trailDot2.setAttribute('cx', p2.x.toFixed(1));
-                      tr.trailDot2.setAttribute('cy', p2.y.toFixed(1));
-                      tr.trailDot2.setAttribute('opacity', (0.68 * starFade).toFixed(3));
-                    } else {
-                      tr.trailDot2.setAttribute('opacity', '0');
-                    }
-                  } else {
-                    const drainP = (elapsed - tr.travelDur) / tr.drainDur;
-                    const easedDrain = easeOut(drainP);
-                    headDist = tr.totalLen + easedDrain * (tr.beamLen + 10);
-                    tr.tipGroup.setAttribute('opacity', '0');
-                    tr.trailDot1.setAttribute('opacity', '0');
-                    tr.trailDot2.setAttribute('opacity', '0');
-
-                    // Retract whisper guide trace smoothly from tail as wave drains into clasp
-                    tr.guidePath.setAttribute('stroke-dashoffset', (-easedDrain * tr.totalLen).toFixed(1));
-                    tr.guidePath.setAttribute('opacity', (0.3 * (1 - drainP)).toFixed(3));
-                  }
-
-                  const ribbonOffset = tr.beamLen - headDist;
-                  tr.auraPath.setAttribute('stroke-dashoffset', ribbonOffset.toFixed(1));
-                  tr.ribbonPath.setAttribute('stroke-dashoffset', ribbonOffset.toFixed(1));
-                  tr.pearlPath.setAttribute('stroke-dashoffset', (tr.pearlLen - headDist).toFixed(1));
-
-                  const launchFade = elapsed < tr.travelDur ? Math.min(1, elapsed / (tr.travelDur * 0.14)) : 1;
-                  const drainFade =
-                    elapsed > tr.travelDur
-                      ? Math.max(0, 1 - (elapsed - tr.travelDur) / tr.drainDur)
-                      : 1;
-                  const vis = launchFade * drainFade;
-                  tr.auraPath.setAttribute('opacity', (0.24 * vis).toFixed(3));
-                  tr.ribbonPath.setAttribute('opacity', (0.94 * vis).toFixed(3));
-                  tr.pearlPath.setAttribute('opacity', (0.9 * vis).toFixed(3));
-
-                  // Keep linearGradient seamlessly aligned from live tail to live tip
-                  const tailDist = Math.max(0, Math.min(tr.totalLen - 2, headDist - tr.beamLen));
-                  const tipDist = Math.max(tailDist + 4, Math.min(tr.totalLen, headDist));
-                  const tailPt = tr.ribbonPath.getPointAtLength(tailDist);
-                  const tipPt = tr.ribbonPath.getPointAtLength(Math.min(tr.totalLen, tipDist));
-                  tr.grad.setAttribute('x1', tailPt.x.toFixed(1));
-                  tr.grad.setAttribute('y1', tailPt.y.toFixed(1));
-                  tr.grad.setAttribute('x2', tipPt.x.toFixed(1));
-                  tr.grad.setAttribute('y2', tipPt.y.toFixed(1));
-                } else {
-                  tr.guidePath.setAttribute('opacity', '0');
-                  tr.auraPath.setAttribute('opacity', '0');
-                  tr.ribbonPath.setAttribute('opacity', '0');
-                  tr.pearlPath.setAttribute('opacity', '0');
-                  tr.tipGroup.setAttribute('opacity', '0');
-                  tr.trailDot1.setAttribute('opacity', '0');
-                  tr.trailDot2.setAttribute('opacity', '0');
-                }
-
-                // Delicate clasp ring + diamond glint right on the golden eyelet
-                if (tr.arrived) {
-                  const ringElapsed = tNow - tr.arrivalTime;
-                  if (ringElapsed >= 0 && ringElapsed <= tr.ringDur) {
-                    const rp = easeOut(ringElapsed / tr.ringDur);
-                    tr.claspRing.setAttribute('r', (4 + rp * 20).toFixed(1));
-                    tr.claspRing.setAttribute('opacity', ((1 - rp) * 0.78).toFixed(3));
-
-                    const sp = Math.sin(Math.min(1, ringElapsed / 320) * Math.PI);
-                    tr.claspStar.setAttribute(
-                      'transform',
-                      'translate(' +
-                        tr.bowX.toFixed(1) +
-                        ' ' +
-                        tr.bowY.toFixed(1) +
-                        ') rotate(' +
-                        (rp * 26).toFixed(1) +
-                        ') scale(' +
-                        (0.45 + sp * 0.78).toFixed(3) +
-                        ')'
-                    );
-                    tr.claspStar.setAttribute('opacity', (sp * 0.96).toFixed(3));
-                  } else {
-                    tr.claspRing.setAttribute('opacity', '0');
-                    tr.claspStar.setAttribute('opacity', '0');
-                  }
-                }
-              }
-
-              if (anyRunning) {
-                rafId = requestAnimationFrame(step);
-              } else {
-                svg.innerHTML = '';
-                activeTracks = [];
-                rafId = 0;
-              }
-            }
-
-            rafId = requestAnimationFrame(step);
           }
 
-          window.addEventListener('resize', cancelActiveWave, { passive: true });
+          window.addEventListener('resize', clearWave, { passive: true });
           document.addEventListener('visibilitychange', () => {
-            if (document.hidden) cancelActiveWave();
+            if (document.hidden) clearWave();
           });
 
-          // Attention Loop (emil-choreograph): settles cleanly first (~2s), repeats every 12s (10–15s cadence)
+          // First gentle ripple after page settles (~2.2s), then calm 12s cadence (10–15s)
           window.setTimeout(() => {
-            launchWave();
-            window.setInterval(launchWave, 12000);
-          }, 2000);
+            triggerWave();
+            window.setInterval(triggerWave, 12000);
+          }, 2200);
         }
 
         initCameraRig();
         initDualSnowfall();
-        initAuroraGuideWave();
+        initOrnamentWave();
       })();
     </script>
   </body>

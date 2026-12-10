@@ -1,0 +1,1375 @@
+/* ==========================================================================
+   AI Kickoff — Hamster Hub Christmas Winter Landing Page
+   Art Style: Soft Pastel Winter Snow, Rounded Frosted Cards, Midnight Navy Ink
+   Layout: Strict 1-Screen No-Scroll (100dvh) + Interactive Frosted Modals
+   ========================================================================== */
+
+:root {
+  /* Core Palette (extracted from Hamster Hub December Timeline reference) */
+  --sky-top: #c7dfff;
+  --sky-mid: #deeaff;
+  --sky-lavender: #e7e1ff;
+  --sky-bottom: #f6f4ff;
+
+  --ink-primary: #182144;
+  --ink-secondary: #435075;
+  --ink-muted: #68759b;
+
+  --accent-blue: #2f5bb0;
+  --accent-blue-soft: #eaf1ff;
+  --accent-violet: #6153b8;
+  --accent-violet-soft: #efeaff;
+  --accent-berry: #c94b53;
+  --accent-berry-hover: #b63d45;
+  --accent-berry-soft: #ffecee;
+  --accent-gold: #ffb830;
+  --accent-gold-soft: #fff5db;
+  --swoosh-ice: #b7d7ff;
+
+  /* Frosted Snow Surfaces */
+  --glass-bg: rgba(255, 255, 255, 0.84);
+  --glass-bg-strong: rgba(255, 255, 255, 0.94);
+  --glass-border: rgba(255, 255, 255, 0.96);
+  --shadow-soft: 0 12px 32px rgba(72, 98, 162, 0.13);
+  --shadow-hover: 0 16px 36px rgba(72, 98, 162, 0.2);
+  --shadow-cta: 0 10px 24px rgba(201, 75, 83, 0.32);
+
+  /* Typography */
+  --font-display: 'Fredoka', 'Prompt', 'Noto Sans Thai', sans-serif;
+  --font-heading: 'Prompt', 'Noto Sans Thai', sans-serif;
+  --font-body: 'Noto Sans Thai', 'Prompt', system-ui, -apple-system, sans-serif;
+
+  /* Radii */
+  --radius-pill: 999px;
+  --radius-xl: 32px;
+  --radius-lg: 24px;
+  --radius-md: 18px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  font-family: var(--font-body);
+  color: var(--ink-primary);
+  background: linear-gradient(
+    158deg,
+    var(--sky-top) 0%,
+    var(--sky-mid) 38%,
+    var(--sky-lavender) 76%,
+    var(--sky-bottom) 100%
+  );
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ==========================================================================
+   Ambient Winter Background (Subtle, Never Competing with Message)
+   ========================================================================== */
+
+.winter-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.light-beam {
+  position: absolute;
+  top: -25%;
+  width: 34vw;
+  height: 145vh;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.36) 0%,
+    rgba(255, 255, 255, 0.06) 65%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: rotate(24deg);
+  filter: blur(8px);
+}
+
+.beam-1 {
+  left: -8%;
+}
+
+.beam-2 {
+  left: 34%;
+  width: 22vw;
+  opacity: 0.7;
+}
+
+.beam-3 {
+  right: -6%;
+  width: 30vw;
+  opacity: 0.8;
+}
+
+.snow-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.winter-floor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  width: 100%;
+  height: clamp(110px, 18vh, 195px);
+}
+
+/* ==========================================================================
+   Single-Screen No-Scroll Layout Shell
+   ========================================================================== */
+
+.page-shell {
+  position: relative;
+  z-index: 1;
+  width: min(1160px, 100%);
+  max-width: 100vw;
+  height: 100dvh;
+  margin: 0 auto;
+  padding: clamp(14px, 2.2vh, 26px) clamp(16px, 3vw, 40px) clamp(16px, 2.6vh, 28px);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(10px, 1.8vh, 20px);
+}
+
+/* ==========================================================================
+   Top Brand Bar
+   ========================================================================== */
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+  animation: fadeSlideDown 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-line {
+  width: clamp(22px, 3.2vw, 46px);
+  height: 1.5px;
+  background: rgba(24, 33, 68, 0.28);
+  border-radius: 2px;
+}
+
+.brand-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hamster-mark {
+  width: 28px;
+  height: 25px;
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(0.96rem, 1.25vw, 1.12rem);
+  letter-spacing: 0.01em;
+  color: var(--ink-primary);
+}
+
+.top-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.meta-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg);
+  border: 1.5px solid var(--glass-border);
+  box-shadow: 0 4px 14px rgba(72, 98, 162, 0.1);
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  backdrop-filter: blur(10px);
+}
+
+.meta-pill--free {
+  background: var(--accent-berry);
+  border-color: var(--accent-berry);
+  color: #ffffff;
+  letter-spacing: 0.04em;
+  padding: 6px 12px;
+}
+
+/* ==========================================================================
+   Main Hero Stage (Centered 2-Column Composition)
+   ========================================================================== */
+
+.hero-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: clamp(20px, 3.6vw, 56px);
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(10px, 1.6vh, 18px);
+  min-width: 0;
+  max-width: 100%;
+  animation: fadeSlideUp 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.gift-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg-strong);
+  border: 2px solid var(--glass-border);
+  box-shadow: 0 6px 18px rgba(72, 98, 162, 0.12);
+  font-family: var(--font-heading);
+  font-size: clamp(0.84rem, 1.05vw, 0.96rem);
+  font-weight: 600;
+  color: var(--accent-berry);
+}
+
+.gift-pill__icon {
+  font-size: 1.05em;
+}
+
+/* Signature Hamster Hub Chunky Rounded Title + Icy Swoosh + Yellow Spark */
+.title-wrap {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 6px;
+}
+
+.course-title {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 4px;
+  font-family: var(--font-display);
+  font-size: clamp(2.65rem, 5.4vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+}
+
+.title-burst {
+  width: clamp(28px, 3.1vw, 42px);
+  height: auto;
+  margin-top: -6px;
+  margin-left: 2px;
+  flex-shrink: 0;
+  animation: gentlePulse 3.6s ease-in-out infinite;
+}
+
+.title-swoosh {
+  position: absolute;
+  left: -4px;
+  right: 26px;
+  bottom: 4px;
+  height: clamp(12px, 1.6vh, 18px);
+  border-radius: var(--radius-pill);
+  background: var(--swoosh-ice);
+  opacity: 0.9;
+  z-index: 0;
+  transform: rotate(-1.2deg);
+}
+
+.core-headline {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.45rem, 2.65vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--accent-blue);
+}
+
+.core-subtext {
+  margin: 0;
+  max-width: 510px;
+  font-size: clamp(0.9rem, 1.12vw, 1.02rem);
+  line-height: 1.62;
+  color: var(--ink-secondary);
+}
+
+/* Compact Scannable Fact Chips */
+.fact-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin-top: 2px;
+}
+
+.fact-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.78);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 4px 12px rgba(72, 98, 162, 0.08);
+  font-size: clamp(0.78rem, 0.95vw, 0.87rem);
+  color: var(--ink-primary);
+  backdrop-filter: blur(8px);
+}
+
+.fact-chip__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.fact-chip__dot--blue {
+  background: var(--accent-blue);
+}
+.fact-chip__dot--violet {
+  background: var(--accent-violet);
+}
+.fact-chip__dot--berry {
+  background: var(--accent-berry);
+}
+
+/* Primary & Secondary Action Buttons */
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: clamp(4px, 0.8vh, 10px);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: clamp(11px, 1.4vh, 14px) clamp(20px, 2.2vw, 26px);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-heading);
+  font-size: clamp(0.9rem, 1.05vw, 1rem);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.btn:focus-visible,
+.dock-btn:focus-visible,
+.modal-tab:focus-visible,
+.modal-close:focus-visible {
+  outline: 3px solid var(--accent-blue);
+  outline-offset: 3px;
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, #d8575f 0%, var(--accent-berry) 100%);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.24);
+  box-shadow: var(--shadow-cta);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(180deg, #cf4a52 0%, var(--accent-berry-hover) 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(201, 75, 83, 0.38);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background: var(--glass-bg-strong);
+  color: var(--ink-primary);
+  border-color: var(--glass-border);
+  box-shadow: 0 8px 20px rgba(72, 98, 162, 0.13);
+}
+
+.btn-secondary:hover {
+  background: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.btn-arrow {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.2s ease;
+}
+
+.btn-secondary:hover .btn-arrow {
+  transform: translateX(3px);
+}
+
+.btn-sm {
+  padding: 9px 18px;
+  font-size: 0.88rem;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+/* ==========================================================================
+   Right Column: Frosted Snow Mascot Card
+   ========================================================================== */
+
+.hero-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 0;
+  min-width: 0;
+  animation: fadeSlideUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.mascot-card {
+  position: relative;
+  width: min(100%, clamp(270px, 34vw, 410px));
+  aspect-ratio: 1 / 0.96;
+  max-height: clamp(260px, 49vh, 420px);
+  border-radius: var(--radius-xl);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.94) 0%,
+    rgba(246, 249, 255, 0.9) 100%
+  );
+  border: 3px solid #ffffff;
+  box-shadow: 0 20px 46px rgba(72, 98, 162, 0.16),
+    inset 0 2px 10px rgba(255, 255, 255, 0.9);
+  padding: clamp(12px, 1.8vh, 20px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: softFloat 5.6s ease-in-out infinite;
+}
+
+.mascot-frame {
+  width: 100%;
+  height: 100%;
+  border-radius: 22px;
+  background: radial-gradient(circle at 50% 48%, #ffffff 0%, #f5f8ff 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.mascot-img,
+.mascot-svg-fallback {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.sparkle {
+  position: absolute;
+  pointer-events: none;
+}
+
+.sparkle-1 {
+  width: 24px;
+  height: 24px;
+  top: -10px;
+  right: 18px;
+  animation: twinkle 3.2s ease-in-out infinite;
+}
+
+.sparkle-2 {
+  width: 18px;
+  height: 18px;
+  bottom: 24px;
+  left: -8px;
+  animation: twinkle 3.8s ease-in-out 1.1s infinite;
+}
+
+.floating-badge {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.96);
+  border: 2px solid #ffffff;
+  box-shadow: 0 10px 24px rgba(72, 98, 162, 0.16);
+  font-family: var(--font-heading);
+  font-size: clamp(0.74rem, 0.88vw, 0.84rem);
+  font-weight: 600;
+  color: var(--ink-primary);
+  white-space: nowrap;
+}
+
+.floating-badge--top {
+  top: -14px;
+  left: 14px;
+}
+
+.floating-badge--bottom {
+  bottom: -14px;
+  right: 14px;
+  color: var(--accent-berry);
+}
+
+/* ==========================================================================
+   Bottom Quick-Explore Dock (Click to Explore without Scrolling)
+   ========================================================================== */
+
+.explore-dock {
+  width: min(940px, 100%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(8px, 1.2vw, 14px);
+  min-width: 0;
+  animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.dock-btn {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  padding: clamp(9px, 1.3vh, 13px) clamp(11px, 1.4vw, 16px);
+  border-radius: var(--radius-lg);
+  background: var(--glass-bg);
+  border: 2px solid var(--glass-border);
+  box-shadow: 0 8px 22px rgba(72, 98, 162, 0.12);
+  backdrop-filter: blur(12px);
+  text-align: left;
+  cursor: pointer;
+  color: var(--ink-primary);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.dock-btn:hover {
+  background: rgba(255, 255, 255, 0.97);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+.dock-btn__icon {
+  width: clamp(34px, 3.2vw, 42px);
+  height: clamp(34px, 3.2vw, 42px);
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: clamp(1rem, 1.35vw, 1.2rem);
+  flex-shrink: 0;
+}
+
+.dock-btn__icon--blue {
+  background: var(--accent-blue-soft);
+}
+.dock-btn__icon--violet {
+  background: var(--accent-violet-soft);
+}
+.dock-btn__icon--berry {
+  background: var(--accent-berry-soft);
+}
+.dock-btn__icon--gold {
+  background: var(--accent-gold-soft);
+}
+
+.dock-btn__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.dock-btn__text strong {
+  font-family: var(--font-heading);
+  font-size: clamp(0.82rem, 1vw, 0.94rem);
+  font-weight: 600;
+  color: var(--ink-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dock-btn__text small {
+  font-size: clamp(0.7rem, 0.85vw, 0.78rem);
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ==========================================================================
+   Frosted-Glass Overlay Modals ("กดดูเพิ่มเติม")
+   ========================================================================== */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: clamp(12px, 2.4vw, 28px);
+  background: rgba(24, 33, 68, 0.36);
+  backdrop-filter: blur(8px);
+  animation: fadeIn 0.22s ease-out;
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal-card {
+  width: min(760px, 100%);
+  max-height: min(88dvh, 720px);
+  border-radius: var(--radius-xl);
+  background: linear-gradient(
+    180deg,
+    rgba(247, 250, 255, 0.97) 0%,
+    rgba(244, 241, 255, 0.97) 100%
+  );
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 24px 64px rgba(24, 33, 68, 0.26);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: modalPop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.modal-card--join {
+  width: min(520px, 100%);
+}
+
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px 12px;
+}
+
+.modal-eyebrow {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent-violet);
+  margin-bottom: 2px;
+}
+
+.modal-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.2rem, 1.9vw, 1.5rem);
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.modal-close {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(24, 33, 68, 0.12);
+  background: #ffffff;
+  color: var(--ink-primary);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.modal-close:hover {
+  background: var(--accent-berry-soft);
+  color: var(--accent-berry);
+  transform: scale(1.06);
+}
+
+/* Modal Tab Switcher */
+.modal-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 0 24px 14px;
+  border-bottom: 1.5px solid rgba(72, 98, 162, 0.12);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.modal-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.modal-tab {
+  padding: 8px 15px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid transparent;
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--ink-secondary);
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.modal-tab:hover {
+  background: #ffffff;
+  color: var(--ink-primary);
+}
+
+.modal-tab.is-active {
+  background: var(--ink-primary);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(24, 33, 68, 0.2);
+}
+
+.modal-body {
+  padding: 18px 24px 20px;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(97, 83, 184, 0.32) transparent;
+}
+
+.modal-body::-webkit-scrollbar {
+  width: 7px;
+}
+
+.modal-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.modal-body::-webkit-scrollbar-thumb {
+  background: rgba(97, 83, 184, 0.28);
+  border-radius: 999px;
+}
+
+.modal-body::-webkit-scrollbar-thumb:hover {
+  background: rgba(97, 83, 184, 0.45);
+}
+
+.modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 24px;
+  background: rgba(255, 255, 255, 0.85);
+  border-top: 1.5px solid rgba(72, 98, 162, 0.1);
+}
+
+.modal-footer__meta {
+  font-size: 0.85rem;
+  color: var(--ink-secondary);
+}
+
+/* ==========================================================================
+   Modal Inner Cards & Hamster Hub Signature Timeline
+   ========================================================================== */
+
+.tab-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.tab-intro p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--ink-secondary);
+}
+
+.tag-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-blue-soft);
+  color: var(--accent-blue);
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.info-card {
+  padding: 16px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 2px solid #ffffff;
+  box-shadow: 0 8px 20px rgba(72, 98, 162, 0.09);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.info-card__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.info-card__badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.tone-blue {
+  background: var(--accent-blue-soft);
+  color: var(--accent-blue);
+}
+.tone-violet {
+  background: var(--accent-violet-soft);
+  color: var(--accent-violet);
+}
+.tone-berry {
+  background: var(--accent-berry-soft);
+  color: var(--accent-berry);
+}
+.tone-gold {
+  background: var(--accent-gold-soft);
+  color: #b57600;
+}
+
+.info-card h3 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink-primary);
+}
+
+.info-card p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+/* Signature Hamster Hub Vertical Connected-Dot Timeline (Matches Reference Image!) */
+.hh-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-left: 28px;
+}
+
+.hh-timeline::before {
+  content: '';
+  position: absolute;
+  left: 9px;
+  top: 22px;
+  bottom: 22px;
+  width: 3px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, var(--accent-blue) 0%, var(--accent-violet) 52%, var(--accent-berry) 100%);
+  opacity: 0.72;
+}
+
+.timeline-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 118px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  padding: 11px 16px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.93);
+  border: 2px solid #ffffff;
+  box-shadow: 0 7px 18px rgba(72, 98, 162, 0.09);
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -25px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 3.5px solid var(--accent-blue);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.8);
+}
+
+.timeline-item--violet::before {
+  border-color: var(--accent-violet);
+}
+.timeline-item--berry::before {
+  border-color: var(--accent-berry);
+}
+
+.timeline-badge {
+  padding: 8px 10px;
+  border-radius: 15px;
+  color: #ffffff;
+  text-align: center;
+  font-family: var(--font-display);
+  line-height: 1.25;
+}
+
+.timeline-badge strong {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.timeline-badge span {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  opacity: 0.92;
+  margin-top: 1px;
+}
+
+.timeline-badge--blue {
+  background: var(--accent-blue);
+}
+.timeline-badge--violet {
+  background: var(--accent-violet);
+}
+.timeline-badge--berry {
+  background: var(--accent-berry);
+}
+
+.timeline-content h3 {
+  margin: 0 0 3px;
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.timeline-content p {
+  margin: 0;
+  font-size: 0.83rem;
+  line-height: 1.48;
+  color: var(--ink-secondary);
+}
+
+/* Atmosphere Stack */
+.vibe-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.vibe-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 15px 18px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.93);
+  border: 2px solid #ffffff;
+  box-shadow: 0 8px 20px rgba(72, 98, 162, 0.09);
+}
+
+.vibe-card__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 15px;
+  background: var(--accent-violet-soft);
+  display: grid;
+  place-items: center;
+  font-size: 1.35rem;
+  flex-shrink: 0;
+}
+
+.vibe-card h3 {
+  margin: 0 0 4px;
+  font-family: var(--font-heading);
+  font-size: 0.98rem;
+  font-weight: 600;
+}
+
+.vibe-card p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+/* Join Modal Body */
+.join-body {
+  padding: 8px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.join-highlight {
+  padding: 14px 16px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 2px solid #ffffff;
+  box-shadow: 0 8px 18px rgba(72, 98, 162, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.join-highlight__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+}
+
+.join-highlight__row strong {
+  color: var(--ink-primary);
+  text-align: right;
+}
+
+.text-berry {
+  color: var(--accent-berry) !important;
+}
+
+.join-checklist {
+  padding: 14px 18px;
+  border-radius: 18px;
+  background: rgba(234, 241, 255, 0.72);
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+}
+
+.join-checklist__title {
+  margin: 0 0 8px;
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--accent-blue);
+}
+
+.join-checklist ul {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.85rem;
+  color: var(--ink-secondary);
+}
+
+.join-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Toast Notification */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 60;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--ink-primary);
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: 500;
+  box-shadow: 0 12px 28px rgba(24, 33, 68, 0.28);
+  animation: fadeSlideUp 0.25s ease-out;
+}
+
+/* ==========================================================================
+   Subtle Purposeful Keyframes (Supports Message, Never Distracts)
+   ========================================================================== */
+
+@keyframes fadeSlideDown {
+  from {
+    opacity: 0.85;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0.85;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes softFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes gentlePulse {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.07) rotate(3deg);
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ==========================================================================
+   Responsive Fit (Strict Single-Screen Adaptation Across Viewports)
+   ========================================================================== */
+
+@media (max-width: 920px) {
+  .hero-stage {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(12px, 2vh, 20px);
+    text-align: center;
+  }
+
+  .hero-copy {
+    align-items: center;
+    order: 2;
+    width: 100%;
+  }
+
+  .core-subtext {
+    max-width: 100%;
+  }
+
+  .hero-visual {
+    order: 1;
+    width: 100%;
+  }
+
+  .mascot-card {
+    width: clamp(160px, 38vw, 230px);
+    max-height: 24vh;
+    padding: 10px;
+    border-radius: 24px;
+  }
+
+  .floating-badge {
+    display: none;
+  }
+
+  .fact-row,
+  .cta-row {
+    justify-content: center;
+  }
+
+  .explore-dock {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .top-meta {
+    display: none;
+  }
+
+  .top-bar {
+    justify-content: center;
+  }
+
+  .core-subtext {
+    font-size: 0.84rem;
+    line-height: 1.48;
+  }
+
+  .fact-chip {
+    padding: 5px 10px;
+    font-size: 0.74rem;
+  }
+
+  .btn {
+    padding: 10px 16px;
+    font-size: 0.86rem;
+  }
+
+  .dock-btn {
+    padding: 8px 10px;
+    border-radius: 16px;
+    gap: 8px;
+  }
+
+  .dock-btn__text small {
+    display: none;
+  }
+
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .timeline-item {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .timeline-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    padding: 5px 12px;
+  }
+
+  .modal-footer {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .join-highlight__row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  .join-highlight__row strong {
+    text-align: left;
+  }
+}
+
+@media (max-height: 720px) and (max-width: 640px) {
+  .mascot-card {
+    width: 132px;
+    max-height: 18vh;
+    padding: 8px;
+    border-radius: 20px;
+  }
+
+  .hero-copy {
+    gap: 7px;
+  }
+
+  .course-title {
+    font-size: 2.25rem;
+  }
+
+  .core-headline {
+    font-size: 1.25rem;
+  }
+
+  .core-subtext {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

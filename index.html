@@ -44,10 +44,10 @@
 
     <style>
       /* ======================================================================
-         AI Kickoff — Apple-Minimal Editorial Christmas Landing Page
-         - Radical copy subtraction: pure substance from brief, zero filler
-         - Zero cursor/click VFX, zero OS emojis, zero 2x2 AI-slop card grids
-         - Apple-grade frosted sheet, segmented control & 1px hairline tables
+         AI Kickoff — Apple-Minimal Bento Christmas Landing Page
+         - Serene multi-depth crystal snowfall (pure white, zero cursor/click clutter)
+         - Zero harsh divider lines, zero dots, zero OS emojis, zero AI fluff copy
+         - Asymmetric Apple Bento surface hierarchy inside frosted detail sheet
          - Strict 1-Page No-Scroll (100dvh) + Hamster Hub iframe handoff ready
          ====================================================================== */
 
@@ -60,12 +60,17 @@
         --ink-primary: #141c38;
         --ink-secondary: #3f4b6e;
         --ink-muted: #6c7799;
-        --hairline: rgba(20, 28, 56, 0.1);
 
         --accent-blue: #2452ad;
+        --accent-blue-tint: #eef3ff;
         --accent-violet: #5a4cb5;
+        --accent-violet-tint: #f2efff;
         --accent-berry: #c7424c;
         --accent-berry-hover: #b0343e;
+        --accent-berry-tint: #fff1f2;
+        --accent-gold-ink: #9c6500;
+        --accent-gold-tint: #fff7e3;
+        --surface-soft: #f4f6fb;
 
         --font-display: 'Fredoka', 'Prompt', 'Noto Sans Thai', sans-serif;
         --font-heading: 'Prompt', 'Noto Sans Thai', sans-serif;
@@ -115,7 +120,7 @@
       }
 
       /* ======================================================================
-         Serene Crisp 1080p Full-Bleed Winter Backdrop (No Noisy Particles)
+         Crisp 1080p Winter Illustration + Gentle Multi-Depth Snowfall Canvas
          ====================================================================== */
 
       .world-backdrop {
@@ -135,10 +140,19 @@
         z-index: 1;
         background: radial-gradient(
           ellipse 48% 42% at 50% 42%,
-          rgba(247, 250, 255, 0.62) 0%,
-          rgba(240, 245, 255, 0.18) 64%,
+          rgba(247, 250, 255, 0.58) 0%,
+          rgba(240, 245, 255, 0.16) 64%,
           rgba(232, 238, 255, 0) 100%
         );
+        pointer-events: none;
+      }
+
+      .snow-canvas {
+        position: fixed;
+        inset: 0;
+        z-index: 2;
+        width: 100%;
+        height: 100%;
         pointer-events: none;
       }
 
@@ -148,7 +162,7 @@
 
       .page-shell {
         position: relative;
-        z-index: 2;
+        z-index: 3;
         width: min(1200px, 100%);
         max-width: 100%;
         height: 100%;
@@ -328,8 +342,8 @@
       }
 
       .btn-cta-sm {
-        padding: 9px 20px;
-        font-size: 0.86rem;
+        padding: 9px 22px;
+        font-size: 0.87rem;
       }
 
       .btn-secondary {
@@ -338,22 +352,21 @@
         justify-content: center;
         padding: 12px 24px;
         border-radius: var(--radius-pill);
-        background: rgba(255, 255, 255, 0.78);
-        border: 1px solid rgba(20, 28, 56, 0.12);
+        background: rgba(255, 255, 255, 0.84);
+        border: 0;
         color: var(--ink-primary);
         font-family: var(--font-heading);
         font-size: clamp(0.9rem, 1.02vw, 0.96rem);
         font-weight: 600;
         cursor: pointer;
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
-        transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        transition: background-color 0.18s ease, transform 0.18s ease;
         white-space: nowrap;
       }
 
       .btn-secondary:hover {
-        background: rgba(255, 255, 255, 0.96);
-        border-color: rgba(20, 28, 56, 0.22);
+        background: #ffffff;
         transform: translateY(-1px);
       }
 
@@ -370,7 +383,7 @@
       }
 
       /* ======================================================================
-         Bottom Apple Spec Bar (Single Unified Frosted Bar, Hairline Cells)
+         Bottom Seamless Apple Spec Pill (ZERO Vertical Lines)
          ====================================================================== */
 
       .bottom-strip {
@@ -383,22 +396,22 @@
         width: min(640px, 100%);
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
-        border-radius: 18px;
-        background: rgba(255, 255, 255, 0.82);
-        border: 1px solid rgba(255, 255, 255, 0.9);
+        gap: 4px;
+        padding: 5px;
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.84);
         backdrop-filter: blur(22px) saturate(180%);
         -webkit-backdrop-filter: blur(22px) saturate(180%);
-        overflow: hidden;
       }
 
       .spec-btn {
-        position: relative;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
         gap: 2px;
-        padding: 11px 10px;
+        padding: 8px 10px;
+        border-radius: 17px;
         background: transparent;
         border: 0;
         cursor: pointer;
@@ -406,18 +419,8 @@
         transition: background-color 0.16s ease;
       }
 
-      .spec-btn + .spec-btn::before {
-        content: '';
-        position: absolute;
-        left: 0;
-        top: 24%;
-        bottom: 24%;
-        width: 1px;
-        background: var(--hairline);
-      }
-
       .spec-btn:hover {
-        background: rgba(255, 255, 255, 0.65);
+        background: rgba(255, 255, 255, 0.85);
       }
 
       .spec-btn__k {
@@ -443,7 +446,7 @@
       }
 
       /* ======================================================================
-         Apple-Style Editorial Sheet Modal (Zero 2x2 Cards, Zero AI Fluff)
+         Apple Bento Detail Sheet (ZERO Lines, Soft Pastel Surface Hierarchy)
          ====================================================================== */
 
       .sheet-backdrop {
@@ -453,9 +456,9 @@
         display: grid;
         place-items: center;
         padding: clamp(12px, 2.5%, 28px);
-        background: rgba(20, 28, 56, 0.34);
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
+        background: rgba(20, 28, 56, 0.32);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
         animation: fadeIn 0.18s ease-out;
       }
 
@@ -465,34 +468,32 @@
 
       .sheet {
         width: min(760px, 100%);
-        max-height: min(86dvh, 660px);
-        border-radius: 26px;
-        background: rgba(255, 255, 255, 0.95);
-        border: 1px solid rgba(255, 255, 255, 0.96);
-        box-shadow: 0 24px 64px rgba(20, 28, 56, 0.22);
+        max-height: min(88dvh, 680px);
+        border-radius: 30px;
+        background: rgba(255, 255, 255, 0.96);
+        box-shadow: 0 28px 72px rgba(20, 28, 56, 0.22);
         display: flex;
         flex-direction: column;
         overflow: hidden;
         animation: sheetIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
       }
 
-      /* Top Segmented Control + Close */
+      /* Lineless Header with Apple Segmented Control */
       .sheet-head {
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 12px;
-        padding: 18px 24px 16px;
-        border-bottom: 1px solid var(--hairline);
+        padding: 20px 26px 8px;
       }
 
       .segmented {
         display: inline-flex;
         align-items: center;
-        gap: 2px;
-        padding: 3px;
+        gap: 3px;
+        padding: 4px;
         border-radius: var(--radius-pill);
-        background: rgba(20, 28, 56, 0.06);
+        background: var(--surface-soft);
         overflow-x: auto;
         scrollbar-width: none;
       }
@@ -502,7 +503,7 @@
       }
 
       .seg-btn {
-        padding: 7px 16px;
+        padding: 7px 17px;
         border-radius: var(--radius-pill);
         border: 0;
         background: transparent;
@@ -522,15 +523,15 @@
       .seg-btn.is-active {
         background: #ffffff;
         color: var(--ink-primary);
-        box-shadow: 0 2px 8px rgba(20, 28, 56, 0.1);
+        box-shadow: 0 2px 8px rgba(20, 28, 56, 0.08);
       }
 
       .sheet-close {
-        width: 34px;
-        height: 34px;
+        width: 36px;
+        height: 36px;
         border-radius: 50%;
         border: 0;
-        background: rgba(20, 28, 56, 0.06);
+        background: var(--surface-soft);
         color: var(--ink-secondary);
         font-size: 1.05rem;
         line-height: 1;
@@ -542,203 +543,347 @@
       }
 
       .sheet-close:hover {
-        background: rgba(20, 28, 56, 0.12);
+        background: #e7ecf7;
         color: var(--ink-primary);
       }
 
       .sheet-body {
-        padding: 26px 28px;
+        padding: 16px 26px 18px;
         overflow-y: auto;
         flex: 1;
         min-height: 0;
         outline: none;
         scrollbar-width: thin;
-        scrollbar-color: rgba(20, 28, 56, 0.2) transparent;
+        scrollbar-color: rgba(20, 28, 56, 0.18) transparent;
       }
 
       .sheet-body::-webkit-scrollbar {
         width: 6px;
       }
       .sheet-body::-webkit-scrollbar-thumb {
-        background: rgba(20, 28, 56, 0.2);
+        background: rgba(20, 28, 56, 0.18);
         border-radius: 999px;
       }
 
-      /* Asymmetric Apple Editorial Split (Left Statement + Right Hairline List) */
-      .editorial-split {
+      /* ======================================================================
+         Asymmetric Apple Bento Layouts (Zero Lines, Zero Drop-Shadow Clutter)
+         ====================================================================== */
+
+      /* Tab 1: Overview Bento */
+      .bento-overview {
         display: grid;
-        grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
-        gap: 32px;
-        align-items: start;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 12px;
       }
 
-      .editorial-lead {
+      .bento-tile {
+        border-radius: 22px;
+        padding: 20px 22px;
+        background: var(--surface-soft);
         display: flex;
         flex-direction: column;
-        gap: 8px;
-        padding-top: 4px;
+        justify-content: space-between;
+        gap: 14px;
       }
 
-      .editorial-kicker {
-        font-size: 0.78rem;
+      .bento-tile--hero {
+        grid-column: span 6;
+        background: linear-gradient(135deg, #ebf2ff 0%, #f1edff 100%);
+        padding: 24px 26px;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .bento-tile--half {
+        grid-column: span 3;
+      }
+
+      .bento-tile--full {
+        grid-column: span 6;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px 24px;
+        background: var(--accent-gold-tint);
+      }
+
+      .bento-tile--violet {
+        background: var(--accent-violet-tint);
+      }
+
+      .bento-tile--berry {
+        background: var(--accent-berry-tint);
+      }
+
+      .bento-kicker {
+        display: inline-block;
+        font-family: var(--font-heading);
+        font-size: 0.76rem;
         font-weight: 600;
+        color: var(--accent-blue);
+        margin-bottom: 6px;
+      }
+
+      .bento-kicker--violet {
+        color: var(--accent-violet);
+      }
+
+      .bento-kicker--berry {
+        color: var(--accent-berry);
+      }
+
+      .bento-kicker--gold {
+        color: var(--accent-gold-ink);
+      }
+
+      .bento-title-lg {
+        margin: 0;
+        font-family: var(--font-heading);
+        font-size: clamp(1.18rem, 2vw, 1.46rem);
+        font-weight: 700;
+        line-height: 1.3;
+        letter-spacing: -0.015em;
+        color: var(--ink-primary);
+      }
+
+      .bento-title {
+        margin: 0;
+        font-family: var(--font-heading);
+        font-size: 1.02rem;
+        font-weight: 700;
+        line-height: 1.38;
+        color: var(--ink-primary);
+      }
+
+      .bento-sub {
+        margin: 4px 0 0;
+        font-size: 0.84rem;
+        color: var(--ink-secondary);
+      }
+
+      .bento-chip {
+        padding: 7px 14px;
+        border-radius: var(--radius-pill);
+        background: rgba(255, 255, 255, 0.82);
+        font-family: var(--font-heading);
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--ink-primary);
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .bento-icon {
+        width: 24px;
+        height: 24px;
+        color: var(--accent-blue);
+        flex-shrink: 0;
+      }
+
+      .bento-icon--violet {
+        color: var(--accent-violet);
+      }
+
+      .bento-icon--berry {
+        color: var(--accent-berry);
+      }
+
+      .bento-icon--gold {
+        color: var(--accent-gold-ink);
+      }
+
+      /* Tab 2: Borderless Soft Schedule Rows */
+      .schedule-top {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 12px;
+        padding: 0 4px;
+      }
+
+      .schedule-top h3 {
+        margin: 0;
+        font-family: var(--font-heading);
+        font-size: 1.16rem;
+        font-weight: 700;
+        color: var(--ink-primary);
+      }
+
+      .schedule-top span {
+        font-size: 0.84rem;
+        font-weight: 500;
+        color: var(--ink-muted);
+      }
+
+      .schedule-list {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .sched-row {
+        display: grid;
+        grid-template-columns: 108px 104px minmax(0, 1fr);
+        align-items: center;
+        gap: 12px;
+        padding: 10px 14px;
+        border-radius: 15px;
+        background: var(--surface-soft);
+      }
+
+      .sched-row:nth-child(even) {
+        background: #f9fafe;
+      }
+
+      .sched-time {
+        font-family: var(--font-heading);
+        font-size: 0.84rem;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        color: var(--ink-secondary);
+        white-space: nowrap;
+      }
+
+      .sched-pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 4px 10px;
+        border-radius: var(--radius-pill);
+        font-family: var(--font-heading);
+        font-size: 0.74rem;
+        font-weight: 700;
+        white-space: nowrap;
+        width: fit-content;
+      }
+
+      .sched-pill--blue {
+        background: var(--accent-blue-tint);
         color: var(--accent-blue);
       }
 
-      .editorial-heading {
+      .sched-pill--violet {
+        background: var(--accent-violet-tint);
+        color: var(--accent-violet);
+      }
+
+      .sched-pill--berry {
+        background: var(--accent-berry-tint);
+        color: var(--accent-berry);
+      }
+
+      .sched-desc {
+        font-size: 0.91rem;
+        font-weight: 500;
+        color: var(--ink-primary);
+      }
+
+      /* Tab 3 & Tab 4: Asymmetric Apple Split with Soft Pill Blocks (Zero Lines) */
+      .apple-split {
+        display: grid;
+        grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.38fr);
+        gap: 24px;
+        align-items: center;
+      }
+
+      .apple-lead {
+        padding: 22px;
+        border-radius: 24px;
+        background: linear-gradient(150deg, #eef3ff 0%, #f3efff 100%);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        height: 100%;
+        justify-content: center;
+      }
+
+      .apple-lead h3 {
         margin: 0;
         font-family: var(--font-heading);
-        font-size: clamp(1.32rem, 2.2vw, 1.65rem);
+        font-size: clamp(1.24rem, 2.1vw, 1.54rem);
         font-weight: 700;
         line-height: 1.28;
         letter-spacing: -0.02em;
         color: var(--ink-primary);
       }
 
-      .editorial-meta {
-        margin: 4px 0 0;
-        font-size: 0.86rem;
-        line-height: 1.55;
-        color: var(--ink-muted);
-      }
-
-      /* Clean 1px Hairline List (Zero Floating Cards) */
-      .hairline-list {
-        list-style: none;
+      .apple-lead p {
         margin: 0;
-        padding: 0;
-        border-top: 1px solid var(--hairline);
-      }
-
-      .hairline-row {
-        display: flex;
-        align-items: baseline;
-        gap: 16px;
-        padding: 15px 0;
-        border-bottom: 1px solid var(--hairline);
-      }
-
-      .hairline-row--icon {
-        align-items: center;
-      }
-
-      .row-num {
-        font-family: var(--font-display);
         font-size: 0.86rem;
-        font-weight: 600;
-        color: var(--ink-muted);
-        font-variant-numeric: tabular-nums;
-        min-width: 24px;
-        flex-shrink: 0;
+        line-height: 1.5;
+        color: var(--ink-secondary);
       }
 
-      .row-icon {
-        width: 20px;
-        height: 20px;
-        color: var(--accent-blue);
-        flex-shrink: 0;
-      }
-
-      .row-text {
+      .soft-stack {
         display: flex;
         flex-direction: column;
-        gap: 2px;
-        min-width: 0;
+        gap: 10px;
       }
 
-      .row-title {
-        font-family: var(--font-heading);
-        font-size: 0.98rem;
-        font-weight: 600;
-        line-height: 1.4;
-        color: var(--ink-primary);
-      }
-
-      .row-note {
-        font-size: 0.82rem;
-        color: var(--ink-muted);
-      }
-
-      /* Apple Clean Tabular Timetable */
-      .schedule-head {
+      .soft-item {
         display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 12px;
-        margin-bottom: 14px;
-      }
-
-      .schedule-head h3 {
-        margin: 0;
-        font-family: var(--font-heading);
-        font-size: 1.18rem;
-        font-weight: 700;
-        color: var(--ink-primary);
-      }
-
-      .schedule-head span {
-        font-size: 0.84rem;
-        color: var(--ink-muted);
-      }
-
-      .timetable {
-        border-top: 1px solid var(--hairline);
-      }
-
-      .tt-row {
-        display: grid;
-        grid-template-columns: 112px 110px minmax(0, 1fr);
-        align-items: baseline;
+        align-items: center;
         gap: 14px;
-        padding: 11px 0;
-        border-bottom: 1px solid var(--hairline);
+        padding: 15px 18px;
+        border-radius: 18px;
+        background: var(--surface-soft);
       }
 
-      .tt-time {
-        font-family: var(--font-heading);
-        font-size: 0.86rem;
-        font-weight: 600;
-        font-variant-numeric: tabular-nums;
-        color: var(--ink-muted);
-        white-space: nowrap;
+      .soft-item--gold {
+        background: var(--accent-gold-tint);
       }
 
-      .tt-phase {
-        font-family: var(--font-heading);
-        font-size: 0.82rem;
-        font-weight: 700;
+      .soft-item__icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 12px;
+        background: #ffffff;
+        display: grid;
+        place-items: center;
         color: var(--accent-blue);
-        white-space: nowrap;
+        flex-shrink: 0;
       }
 
-      .tt-phase--violet {
+      .soft-item__icon--violet {
         color: var(--accent-violet);
       }
 
-      .tt-phase--berry {
+      .soft-item__icon--berry {
         color: var(--accent-berry);
       }
 
-      .tt-desc {
-        font-size: 0.92rem;
-        font-weight: 500;
-        color: var(--ink-primary);
-        line-height: 1.45;
+      .soft-item__icon--gold {
+        color: var(--accent-gold-ink);
       }
 
-      /* Sheet Footer */
+      .soft-item__icon svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      .soft-item__title {
+        font-family: var(--font-heading);
+        font-size: 0.96rem;
+        font-weight: 600;
+        line-height: 1.38;
+        color: var(--ink-primary);
+      }
+
+      /* Lineless Soft Footer Pill Bar */
       .sheet-foot {
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 12px;
-        padding: 14px 28px;
-        border-top: 1px solid var(--hairline);
-        background: rgba(247, 249, 255, 0.85);
+        padding: 14px 26px 20px;
       }
 
       .sheet-foot__meta {
-        font-size: 0.84rem;
+        font-size: 0.85rem;
         color: var(--ink-secondary);
       }
 
@@ -792,7 +937,6 @@
           margin: 0 auto 10px;
           border-radius: 20px;
           overflow: hidden;
-          border: 1.5px solid rgba(255, 255, 255, 0.92);
           aspect-ratio: 16 / 9;
           max-height: 25vh;
         }
@@ -807,25 +951,22 @@
 
         .spec-bar {
           grid-template-columns: repeat(2, minmax(0, 1fr));
-          border-radius: 16px;
+          border-radius: 18px;
         }
 
-        .spec-btn {
-          padding: 9px 8px;
+        .bento-tile--hero,
+        .bento-tile--full {
+          flex-direction: column;
+          align-items: flex-start;
         }
 
-        .spec-btn:nth-child(3)::before {
-          display: none;
+        .bento-tile--half {
+          grid-column: span 6;
         }
 
-        .spec-btn:nth-child(3),
-        .spec-btn:nth-child(4) {
-          border-top: 1px solid var(--hairline);
-        }
-
-        .editorial-split {
+        .apple-split {
           grid-template-columns: 1fr;
-          gap: 18px;
+          gap: 14px;
         }
       }
 
@@ -869,7 +1010,7 @@
         }
 
         .sheet-head {
-          padding: 14px 16px 12px;
+          padding: 16px 16px 6px;
         }
 
         .seg-btn {
@@ -878,19 +1019,15 @@
         }
 
         .sheet-body {
-          padding: 18px 18px;
+          padding: 12px 16px 14px;
         }
 
-        .tt-row {
-          grid-template-columns: 100px minmax(0, 1fr);
+        .sched-row {
+          grid-template-columns: 98px minmax(0, 1fr);
           gap: 4px 10px;
         }
 
-        .tt-phase {
-          grid-column: 2;
-        }
-
-        .tt-desc {
+        .sched-desc {
           grid-column: 1 / -1;
           font-size: 0.88rem;
         }
@@ -899,7 +1036,7 @@
           flex-direction: column;
           align-items: stretch;
           text-align: center;
-          padding: 12px 18px;
+          padding: 10px 16px 16px;
         }
       }
 
@@ -936,9 +1073,10 @@
     </style>
   </head>
   <body>
-    <!-- Crisp Full-Bleed Winter Illustration (Zero Noisy Canvas VFX) -->
+    <!-- Crisp Full-Bleed Winter Illustration + Serene Multi-Depth Crystal Snowfall -->
     <div class="world-backdrop" aria-hidden="true"></div>
     <div class="world-scrim" aria-hidden="true"></div>
+    <canvas id="snowCanvas" class="snow-canvas" aria-hidden="true"></canvas>
 
     <!-- Single-Screen No-Scroll App Shell -->
     <div class="page-shell">
@@ -992,7 +1130,7 @@
         </div>
       </main>
 
-      <!-- Bottom Mobile Diorama + Single Apple Spec Bar -->
+      <!-- Bottom Mobile Diorama + Seamless Lineless Spec Pill -->
       <footer class="bottom-strip">
         <div class="mobile-diorama">
           <img
@@ -1027,7 +1165,7 @@
       </footer>
     </div>
 
-    <!-- Apple-Minimal Editorial Detail Sheet -->
+    <!-- Lineless Apple Bento Detail Sheet -->
     <div
       id="detailSheet"
       class="sheet-backdrop"
@@ -1154,14 +1292,7 @@
           }
         });
 
-        // เนื้อหาตรงจากบรีฟล้วน ไม่มีข้อความฟุ่มเฟือย
         const CONTENT = {
-          overview: [
-            { title: 'ฝึกจินตนาการและการเล่าเรื่อง' },
-            { title: 'สร้างนิทาน 1 เรื่อง ทั้งรูปภาพและเสียงพากย์ด้วย AI' },
-            { title: 'แข่งขันหางานที่เล่าเรื่องได้ดีที่สุด' },
-            { title: 'Lucky Prize บัตรสอยดาว', note: 'ใช้ในกิจกรรมวันปีใหม่' },
-          ],
           schedule: [
             { time: '18.30 – 19.00', phase: 'Check-in', tone: 'blue', desc: 'เตรียมตัว ลงทะเบียนกิจกรรม' },
             { time: '19.00 – 19.20', phase: 'Ice Breaking', tone: 'blue', desc: 'กิจกรรมสันทนาการ' },
@@ -1172,34 +1303,35 @@
             { time: '21.10 – 21.30', phase: 'Award & Q&A', tone: 'berry', desc: 'ประกาศรางวัล และช่วงถาม-ตอบกับพี่ๆ' },
           ],
           benefits: [
-            { icon: 'spark', title: 'พื้นฐานการใช้ AI' },
-            { icon: 'media', title: 'วิธีใช้ AI สร้างสื่อ เหมือนในโซเชียล' },
-            { icon: 'folder', title: 'ผลงานเอาไปใส่พอร์ตได้' },
-            { icon: 'gift', title: 'ลุ้นบัตรสอยดาวไปใช้ในกิจกรรมปีใหม่' },
+            { icon: 'spark', tone: 'blue', title: 'พื้นฐานการใช้ AI' },
+            { icon: 'media', tone: 'violet', title: 'วิธีใช้ AI สร้างสื่อ เหมือนในโซเชียล' },
+            { icon: 'folder', tone: 'berry', title: 'ผลงานเอาไปใส่พอร์ตได้' },
+            { icon: 'gift', tone: 'gold', title: 'ลุ้นบัตรสอยดาวไปใช้ในกิจกรรมปีใหม่' },
           ],
           vibe: [
-            { icon: 'play', title: 'เรียนสนุกด้วยเกม พี่ๆ ใจดี สอนแบบจับมือทำ' },
-            { icon: 'users', title: 'สภาพแวดล้อมดี เรียนรู้ไปพร้อมกับเพื่อน' },
-            { icon: 'user', title: 'เรียนออนไลน์ผ่าน Discord แบบงานเดี่ยว' },
+            { icon: 'play', tone: 'violet', title: 'เรียนสนุกด้วยเกม พี่ๆ ใจดี สอนแบบจับมือทำ' },
+            { icon: 'users', tone: 'blue', title: 'สภาพแวดล้อมดี เรียนรู้ไปพร้อมกับเพื่อน' },
+            { icon: 'user', tone: 'berry', title: 'เรียนออนไลน์ผ่าน Discord แบบงานเดี่ยว' },
           ],
         };
 
-        // Crisp 1.75px monochrome Apple SF-Symbol style SVG line icons
         const ICONS = {
           spark:
-            '<svg class="row-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3z"/></svg>',
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3z"/></svg>',
           media:
-            '<svg class="row-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><polygon points="10 9 16 12 10 15 10 9"/></svg>',
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><polygon points="10 9 16 12 10 15 10 9"/></svg>',
           folder:
-            '<svg class="row-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>',
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>',
           gift:
-            '<svg class="row-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>',
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>',
+          award:
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M8.5 13l-1.5 8 5-3 5 3-1.5-8"/></svg>',
           play:
-            '<svg class="row-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="10 8 16 12 10 16 10 8"/></svg>',
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="10 8 16 12 10 16 10 8"/></svg>',
           users:
-            '<svg class="row-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
           user:
-            '<svg class="row-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
         };
 
         const detailSheet = document.getElementById('detailSheet');
@@ -1219,37 +1351,44 @@
         }
 
         function renderOverview() {
-          const rows = CONTENT.overview
-            .map(
-              (item, idx) =>
-                '<li class="hairline-row">' +
-                '<span class="row-num">0' +
-                (idx + 1) +
-                '</span>' +
-                '<div class="row-text">' +
-                '<span class="row-title">' +
-                escapeHtml(item.title) +
-                '</span>' +
-                (item.note ? '<span class="row-note">' + escapeHtml(item.note) + '</span>' : '') +
-                '</div>' +
-                '</li>'
-            )
-            .join('');
-
           return (
-            '<div class="editorial-split">' +
-            '<div class="editorial-lead">' +
-            '<span class="editorial-kicker">1 สายหลัก</span>' +
-            '<h3 class="editorial-heading">สร้างนิทาน 1 เรื่องด้วย AI</h3>' +
-            '<p class="editorial-meta">' +
-            escapeHtml(COURSE.workMode) +
-            ' เรียนฟรีผ่าน ' +
-            escapeHtml(COURSE.platform) +
-            '</p>' +
+            '<div class="bento-overview">' +
+            '<div class="bento-tile bento-tile--hero">' +
+            '<div>' +
+            '<span class="bento-kicker">1 สายหลัก</span>' +
+            '<h3 class="bento-title-lg">สร้างนิทาน 1 เรื่อง ทั้งรูปภาพและเสียงพากย์ด้วย AI</h3>' +
             '</div>' +
-            '<ul class="hairline-list">' +
-            rows +
-            '</ul>' +
+            '<span class="bento-chip">' +
+            escapeHtml(COURSE.workMode) +
+            '</span>' +
+            '</div>' +
+            '<div class="bento-tile bento-tile--half bento-tile--violet">' +
+            '<span class="bento-icon bento-icon--violet">' +
+            ICONS.spark +
+            '</span>' +
+            '<div>' +
+            '<span class="bento-kicker bento-kicker--violet">Storytelling</span>' +
+            '<h4 class="bento-title">ฝึกจินตนาการและการเล่าเรื่อง</h4>' +
+            '</div>' +
+            '</div>' +
+            '<div class="bento-tile bento-tile--half bento-tile--berry">' +
+            '<span class="bento-icon bento-icon--berry">' +
+            ICONS.award +
+            '</span>' +
+            '<div>' +
+            '<span class="bento-kicker bento-kicker--berry">Showcase</span>' +
+            '<h4 class="bento-title">แข่งขันหางานที่เล่าเรื่องได้ดีที่สุด</h4>' +
+            '</div>' +
+            '</div>' +
+            '<div class="bento-tile bento-tile--full">' +
+            '<div>' +
+            '<span class="bento-kicker bento-kicker--gold">Lucky Prize</span>' +
+            '<h4 class="bento-title">บัตรสอยดาว ใช้ในกิจกรรมวันปีใหม่</h4>' +
+            '</div>' +
+            '<span class="bento-icon bento-icon--gold">' +
+            ICONS.gift +
+            '</span>' +
+            '</div>' +
             '</div>'
           );
         }
@@ -1258,16 +1397,16 @@
           const rows = CONTENT.schedule
             .map(
               (slot) =>
-                '<div class="tt-row">' +
-                '<span class="tt-time">' +
+                '<div class="sched-row">' +
+                '<span class="sched-time">' +
                 escapeHtml(slot.time) +
                 '</span>' +
-                '<span class="tt-phase tt-phase--' +
+                '<span class="sched-pill sched-pill--' +
                 escapeHtml(slot.tone) +
                 '">' +
                 escapeHtml(slot.phase) +
                 '</span>' +
-                '<span class="tt-desc">' +
+                '<span class="sched-desc">' +
                 escapeHtml(slot.desc) +
                 '</span>' +
                 '</div>'
@@ -1275,7 +1414,7 @@
             .join('');
 
           return (
-            '<div class="schedule-head">' +
+            '<div class="schedule-top">' +
             '<h3>' +
             escapeHtml(COURSE.dateThai) +
             '</h3>' +
@@ -1283,41 +1422,47 @@
             escapeHtml(COURSE.platform) +
             '</span>' +
             '</div>' +
-            '<div class="timetable">' +
+            '<div class="schedule-list">' +
             rows +
             '</div>'
           );
         }
 
-        function renderIconSplit(kicker, heading, meta, items) {
+        function renderSplitBlocks(kicker, heading, meta, items) {
           const rows = items
             .map(
               (item) =>
-                '<li class="hairline-row hairline-row--icon">' +
+                '<div class="soft-item' +
+                (item.tone === 'gold' ? ' soft-item--gold' : '') +
+                '">' +
+                '<span class="soft-item__icon soft-item__icon--' +
+                escapeHtml(item.tone) +
+                '">' +
                 (ICONS[item.icon] || '') +
-                '<span class="row-title">' +
+                '</span>' +
+                '<span class="soft-item__title">' +
                 escapeHtml(item.title) +
                 '</span>' +
-                '</li>'
+                '</div>'
             )
             .join('');
 
           return (
-            '<div class="editorial-split">' +
-            '<div class="editorial-lead">' +
-            '<span class="editorial-kicker">' +
+            '<div class="apple-split">' +
+            '<div class="apple-lead">' +
+            '<span class="bento-kicker">' +
             escapeHtml(kicker) +
             '</span>' +
-            '<h3 class="editorial-heading">' +
+            '<h3>' +
             escapeHtml(heading) +
             '</h3>' +
-            '<p class="editorial-meta">' +
+            '<p>' +
             escapeHtml(meta) +
             '</p>' +
             '</div>' +
-            '<ul class="hairline-list">' +
+            '<div class="soft-stack">' +
             rows +
-            '</ul>' +
+            '</div>' +
             '</div>'
           );
         }
@@ -1336,15 +1481,15 @@
           } else if (key === 'schedule') {
             sheetBody.innerHTML = renderSchedule();
           } else if (key === 'benefits') {
-            sheetBody.innerHTML = renderIconSplit(
+            sheetBody.innerHTML = renderSplitBlocks(
               'จบใน 2 ชั่วโมง',
               'เรียนจบแล้วได้อะไร',
-              'ได้ทั้งพื้นฐาน AI และผลงานชิ้นจริง',
+              'พื้นฐาน AI พร้อมผลงานจริงใส่พอร์ต',
               CONTENT.benefits
             );
           } else {
-            sheetBody.innerHTML = renderIconSplit(
-              'วิธีเรียนและบรรยากาศ',
+            sheetBody.innerHTML = renderSplitBlocks(
+              'บรรยากาศการเรียน',
               'สนุก เป็นกันเอง สอนจับมือทำ',
               'เรียนออนไลน์บน ' + COURSE.platform,
               CONTENT.vibe
@@ -1396,6 +1541,154 @@
         if (VALID_TABS.includes(initialHash)) {
           openSheet(initialHash);
         }
+
+        // ====================================================================
+        // Pure Cinematic Multi-Depth Winter Snowfall (Ambient Only, Zero Cursor/Click Clutter)
+        // Soft pure-white radial snow puffs + delicate rotating 6-arm crystal snowflakes
+        // ====================================================================
+        function initSnowfall() {
+          const canvas = document.getElementById('snowCanvas');
+          if (!canvas) return;
+          if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            return;
+          }
+
+          const ctx = canvas.getContext('2d');
+          if (!ctx) return;
+
+          let width = 0;
+          let height = 0;
+          let rafId = 0;
+          let flakes = [];
+
+          // Pre-render crisp offscreen snowflake crystal & soft glow puff for silky 60fps
+          const crystalSprite = document.createElement('canvas');
+          crystalSprite.width = 48;
+          crystalSprite.height = 48;
+          const cctx = crystalSprite.getContext('2d');
+          if (cctx) {
+            cctx.translate(24, 24);
+            cctx.strokeStyle = 'rgba(255, 255, 255, 0.96)';
+            cctx.lineCap = 'round';
+            cctx.shadowColor = 'rgba(130, 178, 255, 0.55)';
+            cctx.shadowBlur = 4;
+            for (let arm = 0; arm < 6; arm++) {
+              cctx.save();
+              cctx.rotate((Math.PI / 3) * arm);
+              cctx.lineWidth = 1.8;
+              cctx.beginPath();
+              cctx.moveTo(0, 0);
+              cctx.lineTo(0, -17);
+              cctx.stroke();
+
+              cctx.lineWidth = 1.3;
+              cctx.beginPath();
+              cctx.moveTo(0, -7);
+              cctx.lineTo(-4.2, -10.5);
+              cctx.moveTo(0, -7);
+              cctx.lineTo(4.2, -10.5);
+              cctx.moveTo(0, -12.5);
+              cctx.lineTo(-3.2, -15.2);
+              cctx.moveTo(0, -12.5);
+              cctx.lineTo(3.2, -15.2);
+              cctx.stroke();
+              cctx.restore();
+            }
+          }
+
+          const puffSprite = document.createElement('canvas');
+          puffSprite.width = 24;
+          puffSprite.height = 24;
+          const pctx = puffSprite.getContext('2d');
+          if (pctx) {
+            const grad = pctx.createRadialGradient(12, 12, 1, 12, 12, 11);
+            grad.addColorStop(0, 'rgba(255, 255, 255, 1)');
+            grad.addColorStop(0.55, 'rgba(255, 255, 255, 0.72)');
+            grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+            pctx.fillStyle = grad;
+            pctx.beginPath();
+            pctx.arc(12, 12, 11, 0, Math.PI * 2);
+            pctx.fill();
+          }
+
+          function makeFlake(randomY) {
+            const isCrystal = Math.random() < 0.22;
+            const depth = 0.4 + Math.random() * 0.9;
+            return {
+              crystal: isCrystal,
+              x: Math.random() * width,
+              y: randomY ? Math.random() * height : -24,
+              size: isCrystal ? 14 + depth * 14 : 4 + depth * 7.5,
+              vy: (isCrystal ? 0.42 : 0.35) * depth + 0.14,
+              swayAmp: 0.28 + Math.random() * 0.45,
+              swaySpeed: 0.008 + Math.random() * 0.012,
+              phase: Math.random() * Math.PI * 2,
+              rot: Math.random() * Math.PI * 2,
+              vrot: (Math.random() - 0.5) * 0.012,
+              alpha: isCrystal ? 0.55 + Math.random() * 0.35 : 0.48 + Math.random() * 0.46,
+            };
+          }
+
+          function resize() {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = Math.floor(width * dpr);
+            canvas.height = Math.floor(height * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            const count = Math.min(54, Math.max(24, Math.floor(width / 28)));
+            flakes = Array.from({ length: count }, () => makeFlake(true));
+          }
+
+          function tick() {
+            if (document.hidden) {
+              rafId = 0;
+              return;
+            }
+            ctx.clearRect(0, 0, width, height);
+
+            for (let i = 0; i < flakes.length; i++) {
+              const f = flakes[i];
+              f.phase += f.swaySpeed;
+              f.x += Math.sin(f.phase) * f.swayAmp;
+              f.y += f.vy;
+              f.rot += f.vrot;
+
+              if (f.y > height + f.size) {
+                flakes[i] = makeFlake(false);
+                continue;
+              }
+              if (f.x > width + f.size) f.x = -f.size;
+              if (f.x < -f.size) f.x = width + f.size;
+
+              ctx.save();
+              ctx.globalAlpha = f.alpha;
+              if (f.crystal) {
+                ctx.translate(f.x, f.y);
+                ctx.rotate(f.rot);
+                ctx.drawImage(crystalSprite, -f.size * 0.5, -f.size * 0.5, f.size, f.size);
+              } else {
+                ctx.drawImage(puffSprite, f.x - f.size * 0.5, f.y - f.size * 0.5, f.size, f.size);
+              }
+              ctx.restore();
+            }
+
+            rafId = window.requestAnimationFrame(tick);
+          }
+
+          document.addEventListener('visibilitychange', () => {
+            if (!document.hidden && !rafId) {
+              rafId = window.requestAnimationFrame(tick);
+            }
+          });
+
+          resize();
+          window.addEventListener('resize', resize);
+          rafId = window.requestAnimationFrame(tick);
+        }
+
+        initSnowfall();
       })();
     </script>
   </body>

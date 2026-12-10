@@ -44,11 +44,11 @@
 
     <style>
       /* ======================================================================
-         AI Kickoff — Official Hamster Hub Holiday Landing Page (v20)
-         - Official Hamster Hub December Timeline mascot art style (native alpha)
-         - Multi-layer parallax winter landscape with seamless misty snow slopes
+         AI Kickoff — Official Hamster Hub Holiday Landing Page (v21)
+         - Official Hamster Hub December Timeline mascot art style (WebP alpha)
+         - Custom fluffy Hamster-Hub-style hanging nav icons (title-only cards)
+         - Visual 3-step illustrated overview + autoplay audio videos (vibe & benefits)
          - Simple, silky GPU-composited motion (emil-design-eng / ui-animation)
-         - Clean single-border hanging ornament wave + real classroom vibe video
          - Strict 1-Page No-Scroll (100dvh) + Hamster Hub iframe handoff ready
          ====================================================================== */
 
@@ -543,8 +543,8 @@
       /* Enchanted Storybook Christmas Ornament Charm Card (Single Clean Border, Zero Halo Stack) */
       .nav-tag__card {
         position: relative;
-        min-width: 152px;
-        padding: 16px 14px 12px;
+        min-width: 146px;
+        padding: 13px 14px 12px;
         border-radius: 24px;
         background: var(--tag-card-bg);
         border: 1.5px solid rgba(255, 255, 255, 0.96);
@@ -554,7 +554,7 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 3px;
+        gap: 4px;
         transform-origin: top center;
         transition:
           transform var(--dur-wave-out) var(--ease-smooth),
@@ -673,6 +673,12 @@
           animation: cardSpecularSweep 640ms var(--ease-out) both;
         }
 
+        .nav-tag:hover .nav-tag__icon {
+          transition-duration: var(--dur-ui);
+          transition-delay: 0ms;
+          transform: scale(1.07);
+        }
+
         .nav-tag:hover .nav-tag__cta {
           transition-duration: 180ms;
           transition-delay: 0ms;
@@ -732,52 +738,41 @@
         opacity: 1;
       }
 
-      .nav-tag.is-wave .nav-tag__badge {
+      .nav-tag.is-wave .nav-tag__icon {
         transition-delay: 75ms;
-        transform: scale(1.04);
+        transform: scale(1.07);
       }
 
-      /* Jewel Enamel Icon Medallion with Crisp Snowy White Ring (Clean Neutral Shadow) */
-      .nav-tag__badge {
+      /* Official Hamster Hub Fluffy Illustrated Topic Icon */
+      .nav-tag__icon {
         position: relative;
         z-index: 3;
-        width: 44px;
-        height: 44px;
-        border-radius: 15px;
-        background: linear-gradient(150deg, var(--tag-accent) 0%, var(--tag-accent-2) 100%);
-        color: #ffffff;
+        width: 58px;
+        height: 58px;
         display: grid;
         place-items: center;
-        margin-top: 4px;
-        margin-bottom: 5px;
-        box-shadow:
-          0 0 0 3px rgba(255, 255, 255, 0.96),
-          0 6px 14px rgba(24, 44, 92, 0.14);
+        margin-top: 2px;
+        margin-bottom: 1px;
         transition: transform 420ms var(--ease-smooth);
       }
 
-      .nav-tag__badge svg {
-        width: 21px;
-        height: 21px;
+      .nav-tag__art {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+        pointer-events: none;
+        user-select: none;
+        filter: drop-shadow(0 5px 9px rgba(24, 44, 92, 0.14));
       }
 
       .nav-tag__title {
         position: relative;
         z-index: 2;
         font-family: var(--font-heading);
-        font-size: 0.94rem;
+        font-size: 0.98rem;
         font-weight: 700;
         color: var(--ink-primary);
-        line-height: 1.2;
-        white-space: nowrap;
-      }
-
-      .nav-tag__sub {
-        position: relative;
-        z-index: 2;
-        font-size: 0.72rem;
-        font-weight: 600;
-        color: var(--ink-muted);
         line-height: 1.22;
         white-space: nowrap;
       }
@@ -1676,200 +1671,124 @@
         display: block;
       }
 
-      /* Top Crimson Mission Banner */
-      .bento-tile--festive {
-        padding: 24px 86px 22px;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-        background: radial-gradient(
-          ellipse 84% 130% at 50% 38%,
-          #e3404f 0%,
-          #c42636 58%,
-          #961523 100%
-        );
-        color: #ffffff;
-        box-shadow: 0 12px 28px rgba(164, 24, 38, 0.22);
+      /* Tab 1: Visual 3-Step Illustrated Overview (Zero Walls of Text, Zero Showcase) */
+      .overview-visual {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
       }
 
-      .festive-pine-img {
-        position: absolute;
-        top: -8px;
-        width: 102px;
-        height: auto;
-        pointer-events: none;
-        user-select: none;
-        z-index: 1;
-        filter: drop-shadow(0 6px 10px rgba(68, 8, 16, 0.28));
-      }
-
-      .festive-pine-img--left {
-        left: -8px;
-      }
-
-      .festive-pine-img--right {
-        right: -8px;
-        transform: scaleX(-1);
-      }
-
-      .festive-content {
-        position: relative;
-        z-index: 2;
+      .overview-head {
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 8px;
-      }
-
-      .festive-badges {
-        display: inline-flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: center;
-        gap: 7px;
-      }
-
-      .festive-kicker {
-        display: inline-flex;
-        align-items: center;
-        padding: 4px 12px;
-        border-radius: var(--radius-pill);
-        background: rgba(255, 255, 255, 0.2);
-        font-family: var(--font-heading);
-        font-size: 0.77rem;
-        font-weight: 700;
-        color: #fff8e2;
-      }
-
-      .festive-kicker--accent {
-        background: rgba(255, 232, 152, 0.26);
-        color: #ffffff;
-      }
-
-      .festive-title {
-        margin: 0;
-        font-family: var(--font-heading);
-        font-size: clamp(1.16rem, 2vw, 1.42rem);
-        font-weight: 700;
-        line-height: 1.32;
-        letter-spacing: -0.015em;
-        color: #ffffff;
-        text-shadow: 0 2px 10px rgba(86, 10, 18, 0.28);
-      }
-
-      .festive-sub {
-        margin: 0;
-        font-size: 0.9rem;
-        font-weight: 500;
-        color: rgba(255, 248, 248, 0.92);
-        line-height: 1.45;
-      }
-
-      .festive-parts {
-        display: inline-flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        margin-top: 2px;
-      }
-
-      .festive-chip {
-        display: inline-flex;
-        align-items: center;
+        text-align: center;
         gap: 6px;
-        padding: 5px 12px;
-        border-radius: var(--radius-pill);
-        background: rgba(255, 255, 255, 0.94);
-        color: #9e1b29;
-        font-family: var(--font-heading);
-        font-size: 0.78rem;
-        font-weight: 700;
-        box-shadow: 0 3px 8px rgba(86, 10, 18, 0.18);
+        padding: 4px 8px 2px;
       }
 
-      .festive-chip svg {
-        width: 14px;
-        height: 14px;
-        flex-shrink: 0;
-      }
-
-      /* Middle "Why Storytelling?" Clear Narrative Card */
-      .bento-tile--why {
-        padding: 26px 24px 20px;
-        background: linear-gradient(155deg, #f1eeff 0%, #eaf2ff 100%);
-        border: 1px solid #dde6fa;
-      }
-
-      .why-head {
-        display: flex;
-        align-items: center;
-        gap: 11px;
-      }
-
-      .why-icon {
-        width: 36px;
-        height: 36px;
-        border-radius: 12px;
-        background: var(--accent-violet);
-        color: #ffffff;
-        display: grid;
-        place-items: center;
-        flex-shrink: 0;
-        box-shadow: 0 4px 10px rgba(99, 83, 183, 0.24);
-      }
-
-      .why-icon svg {
-        width: 19px;
-        height: 19px;
-      }
-
-      .why-title {
-        margin: 0;
-        font-family: var(--font-heading);
-        font-size: 1.06rem;
-        font-weight: 700;
-        color: var(--ink-primary);
-      }
-
-      .why-desc {
-        margin: 0;
-        font-size: 0.92rem;
-        font-weight: 500;
-        line-height: 1.65;
-        color: var(--ink-secondary);
-      }
-
-      .why-showcase {
-        display: flex;
-        align-items: center;
+      .overview-badges {
+        display: inline-flex;
         flex-wrap: wrap;
-        gap: 9px;
-        margin-top: 2px;
-        padding: 10px 14px;
-        border-radius: 14px;
-        background: rgba(255, 255, 255, 0.84);
-        border: 1px solid #e1e8fa;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
       }
 
-      .why-showcase__badge {
+      .overview-pill {
         display: inline-flex;
         align-items: center;
-        gap: 5px;
-        padding: 3px 10px;
+        padding: 3px 11px;
         border-radius: var(--radius-pill);
-        background: var(--accent-berry-tint);
-        color: var(--accent-berry);
+        background: var(--accent-blue-tint);
+        color: var(--accent-blue);
         font-family: var(--font-heading);
         font-size: 0.74rem;
         font-weight: 700;
-        flex-shrink: 0;
       }
 
-      .why-showcase__text {
+      .overview-pill--berry {
+        background: var(--accent-berry-tint);
+        color: var(--accent-berry);
+      }
+
+      .overview-title {
+        margin: 0;
         font-family: var(--font-heading);
-        font-size: 0.86rem;
-        font-weight: 600;
+        font-size: clamp(1.12rem, 2.1vw, 1.38rem);
+        font-weight: 700;
+        line-height: 1.3;
+        letter-spacing: -0.015em;
+        color: var(--ink-primary);
+      }
+
+      .overview-steps {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .step-card {
+        display: flex;
+        flex-direction: column;
+        border-radius: 20px;
+        overflow: hidden;
+        background: #ffffff;
+        border: 1px solid #e2eafb;
+        box-shadow: 0 8px 20px rgba(24, 46, 98, 0.06);
+      }
+
+      .step-card__media {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        overflow: hidden;
+        background: #f2f6ff;
+      }
+
+      .step-card__img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .step-card__num {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: var(--step-accent, var(--accent-blue));
+        color: #ffffff;
+        font-family: var(--font-display);
+        font-size: 0.82rem;
+        font-weight: 700;
+        display: grid;
+        place-items: center;
+        box-shadow: 0 4px 10px rgba(20, 36, 78, 0.22);
+      }
+
+      .step-card--violet {
+        --step-accent: var(--accent-violet);
+      }
+
+      .step-card--berry {
+        --step-accent: var(--accent-berry);
+      }
+
+      .step-card__foot {
+        padding: 11px 12px 12px;
+        text-align: center;
+      }
+
+      .step-card__title {
+        margin: 0;
+        font-family: var(--font-heading);
+        font-size: 0.9rem;
+        font-weight: 700;
+        line-height: 1.32;
         color: var(--ink-primary);
       }
 
@@ -1878,7 +1797,7 @@
         flex-direction: row;
         align-items: center;
         justify-content: space-between;
-        padding: 16px 26px 15px;
+        padding: 13px 24px 12px;
         background: linear-gradient(135deg, #fff9e5 0%, #ffedc0 100%);
         -webkit-mask-image:
           radial-gradient(circle 10px at 0% 50%, transparent 0, transparent 10px, #000 10.5px),
@@ -1902,10 +1821,10 @@
       .bento-kicker {
         display: inline-block;
         font-family: var(--font-heading);
-        font-size: 0.77rem;
+        font-size: 0.75rem;
         font-weight: 700;
         color: var(--accent-blue);
-        margin-bottom: 4px;
+        margin-bottom: 2px;
       }
 
       .bento-kicker--gold {
@@ -1915,34 +1834,20 @@
       .bento-title {
         margin: 0;
         font-family: var(--font-heading);
-        font-size: 1.04rem;
+        font-size: 1rem;
         font-weight: 700;
-        line-height: 1.35;
+        line-height: 1.32;
         color: var(--ink-primary);
       }
 
-      .bento-sub {
-        margin: 3px 0 0;
-        font-size: 0.85rem;
-        font-weight: 500;
-        color: #6b470c;
-        line-height: 1.45;
-      }
-
       .chibi-prop-img {
-        width: 72px;
-        height: 72px;
+        width: 60px;
+        height: 60px;
         object-fit: contain;
         flex-shrink: 0;
         filter: drop-shadow(0 8px 14px rgba(130, 82, 10, 0.18));
         animation: gentleBob 4s ease-in-out infinite;
         user-select: none;
-      }
-
-      .chibi-prop-img--lead {
-        width: 92px;
-        height: 92px;
-        filter: drop-shadow(0 10px 16px rgba(32, 52, 98, 0.15));
       }
 
       /* Tab 2: Schedule */
@@ -2049,128 +1954,68 @@
         color: var(--ink-primary);
       }
 
-      /* Tab 3 & Tab 4: Asymmetric Split with Clear Title + Human Description */
-      .apple-split {
+      /* Tab 3 (Benefits) & Tab 4 (Vibe): Autoplay Video Showcase + Concise Heading-Only Chips */
+      .benefits-showcase {
         display: grid;
-        grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.42fr);
-        gap: 18px;
-        align-items: stretch;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 20px;
+        align-items: center;
       }
 
-      .apple-lead {
+      .benefits-stage {
         position: relative;
+        height: clamp(290px, 50vh, 420px);
+        aspect-ratio: 9 / 16;
+        border-radius: 20px;
         overflow: hidden;
-        padding: 30px 20px 18px;
-        border-radius: 24px;
-        background: linear-gradient(155deg, #eaf2ff 0%, #f1ecff 100%);
-        border: 1px solid #dde6fa;
+        background: #0b1020;
+        border: 1px solid #dfe7f7;
+        box-shadow: 0 14px 30px rgba(20, 34, 72, 0.16);
+      }
+
+      .benefits-panel {
         display: flex;
         flex-direction: column;
-        justify-content: space-between;
-        gap: 12px;
-      }
-
-      .apple-lead__prop {
-        align-self: flex-end;
-      }
-
-      .apple-lead h3 {
-        margin: 0;
-        font-family: var(--font-heading);
-        font-size: clamp(1.18rem, 2vw, 1.44rem);
-        font-weight: 700;
-        line-height: 1.28;
-        letter-spacing: -0.02em;
-        color: var(--ink-primary);
-      }
-
-      .apple-lead p {
-        margin: 8px 0 0;
-        font-size: 0.85rem;
-        line-height: 1.55;
-        color: var(--ink-secondary);
-      }
-
-      .soft-stack {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
         gap: 10px;
-      }
-
-      .soft-item {
-        display: flex;
-        align-items: flex-start;
-        gap: 13px;
-        padding: 13px 16px;
-        border-radius: 18px;
-        background: var(--surface-soft);
-        border: 1px solid #e6eefc;
-      }
-
-      .soft-item--gold {
-        background: linear-gradient(135deg, #fff9e6 0%, #ffefc2 100%);
-        border-color: #f3d997;
-      }
-
-      .soft-item__icon {
-        width: 36px;
-        height: 36px;
-        border-radius: 12px;
-        background: #ffffff;
-        display: grid;
-        place-items: center;
-        color: var(--accent-blue);
-        flex-shrink: 0;
-        margin-top: 2px;
-        box-shadow: 0 3px 8px rgba(24, 46, 98, 0.08);
-      }
-
-      .soft-item__icon--violet {
-        color: var(--accent-violet);
-      }
-
-      .soft-item__icon--berry {
-        color: var(--accent-berry);
-      }
-
-      .soft-item__icon--gold {
-        color: var(--accent-gold-ink);
-      }
-
-      .soft-item__icon svg {
-        width: 18px;
-        height: 18px;
-      }
-
-      .soft-item__content {
-        display: flex;
-        flex-direction: column;
-        gap: 3px;
         min-width: 0;
       }
 
-      .soft-item__title {
+      .benefits-panel__head {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        margin-bottom: 2px;
+      }
+
+      .benefits-panel__kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        width: fit-content;
+        padding: 3px 10px;
+        border-radius: var(--radius-pill);
+        background: var(--accent-gold-tint);
+        color: var(--accent-gold-ink);
         font-family: var(--font-heading);
-        font-size: 0.94rem;
+        font-size: 0.74rem;
         font-weight: 700;
-        line-height: 1.32;
+      }
+
+      .benefits-panel__title {
+        margin: 0;
+        font-family: var(--font-heading);
+        font-size: clamp(1.16rem, 2vw, 1.38rem);
+        font-weight: 700;
+        line-height: 1.28;
         color: var(--ink-primary);
       }
 
-      .soft-item__desc {
-        margin: 0;
-        font-size: 0.82rem;
-        font-weight: 400;
-        line-height: 1.5;
-        color: var(--ink-secondary);
+      .benefits-list {
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
       }
 
-      .soft-item--gold .soft-item__desc {
-        color: #6b470c;
-      }
-
-      /* Tab 4: Vibe — Real Classroom Discord Video Showcase + Compact Highlights */
       .vibe-showcase {
         display: flex;
         flex-direction: column;
@@ -2179,7 +2024,7 @@
 
       .vibe-stage {
         position: relative;
-        width: min(100%, calc(clamp(190px, 40vh, 344px) * 1.8028));
+        width: min(100%, calc(clamp(200px, 46vh, 380px) * 1.8028));
         margin-inline: auto;
         aspect-ratio: 1280 / 710;
         border-radius: 20px;
@@ -2194,145 +2039,87 @@
         height: 100%;
         display: block;
         object-fit: contain;
-        background: #0e1424;
+        background: #0b1020;
       }
 
-      .vibe-play-overlay {
-        position: absolute;
-        inset: 0;
-        border: 0;
-        padding: 14px;
-        background: linear-gradient(
-          180deg,
-          rgba(12, 18, 34, 0.34) 0%,
-          rgba(12, 18, 34, 0.16) 44%,
-          rgba(12, 18, 34, 0.56) 100%
-        );
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 10px;
-        cursor: pointer;
-        touch-action: manipulation;
-        color: #ffffff;
-        font-family: var(--font-heading);
-        transition: opacity 240ms var(--ease-out);
-      }
-
-      .vibe-play-overlay.is-hidden {
-        opacity: 0;
-        pointer-events: none;
-      }
-
-      .vibe-badge {
-        position: absolute;
-        top: 12px;
-        left: 12px;
-        display: inline-flex;
-        align-items: center;
-        gap: 7px;
-        padding: 5px 12px;
-        border-radius: var(--radius-pill);
-        background: rgba(16, 24, 46, 0.72);
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-        font-size: 0.76rem;
-        font-weight: 600;
-        color: #ffffff;
-      }
-
-      .vibe-badge__dot {
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
-        background: #3ee07a;
-        flex-shrink: 0;
-      }
-
-      .vibe-duration {
+      /* Floating Unmute Pill (Shown ONLY if Browser Policy Forces Muted Autoplay) */
+      .video-sound-btn {
         position: absolute;
         top: 12px;
         right: 12px;
-        padding: 4px 10px;
+        z-index: 4;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 13px;
         border-radius: var(--radius-pill);
-        background: rgba(16, 24, 46, 0.72);
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        background: rgba(16, 24, 46, 0.84);
         backdrop-filter: blur(10px);
         -webkit-backdrop-filter: blur(10px);
-        font-size: 0.75rem;
-        font-weight: 600;
-        font-variant-numeric: tabular-nums;
-        color: rgba(255, 255, 255, 0.94);
-      }
-
-      .vibe-play-btn {
-        width: 62px;
-        height: 62px;
-        border-radius: 50%;
-        background: rgba(255, 255, 255, 0.94);
-        color: var(--accent-violet);
-        display: grid;
-        place-items: center;
-        box-shadow: 0 12px 28px rgba(10, 16, 34, 0.34);
+        color: #ffffff;
+        font-family: var(--font-heading);
+        font-size: 0.76rem;
+        font-weight: 700;
+        cursor: pointer;
+        touch-action: manipulation;
+        box-shadow: 0 6px 16px rgba(10, 16, 34, 0.34);
         transition:
           transform var(--dur-ui) var(--ease-out),
-          background-color var(--dur-ui) ease;
+          opacity 200ms ease;
       }
 
-      .vibe-play-btn svg {
-        width: 24px;
-        height: 24px;
-        margin-left: 3px;
+      .video-sound-btn[hidden] {
+        display: none;
+      }
+
+      .video-sound-btn svg {
+        width: 15px;
+        height: 15px;
+        flex-shrink: 0;
       }
 
       @media (hover: hover) and (pointer: fine) {
-        .vibe-play-overlay:hover .vibe-play-btn {
-          transform: scale(1.07);
-          background: #ffffff;
+        .video-sound-btn:hover {
+          transform: scale(1.04);
         }
       }
 
-      .vibe-play-overlay:active .vibe-play-btn {
+      .video-sound-btn:active {
         transition-duration: var(--dur-press);
-        transform: scale(0.95);
+        transform: scale(0.96);
       }
 
-      .vibe-play-hint {
-        padding: 5px 14px;
-        border-radius: var(--radius-pill);
-        background: rgba(16, 24, 46, 0.68);
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-        font-size: 0.8rem;
-        font-weight: 600;
-        color: #ffffff;
+      .video-sound-btn:focus-visible {
+        outline: 2px solid #ffffff;
+        outline-offset: 2px;
       }
 
+      /* Concise Title-Only Point Chips (Shared by Benefits & Vibe Tabs) */
       .vibe-highlights {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 10px;
       }
 
-      .vibe-card {
+      .point-chip {
         display: flex;
-        flex-direction: column;
-        gap: 6px;
-        padding: 13px 14px;
-        border-radius: 18px;
+        align-items: center;
+        gap: 10px;
+        padding: 11px 14px;
+        border-radius: 16px;
         background: var(--surface-soft);
         border: 1px solid #e6eefc;
       }
 
-      .vibe-card__head {
-        display: flex;
-        align-items: center;
-        gap: 9px;
+      .point-chip--gold {
+        background: linear-gradient(135deg, #fff9e6 0%, #ffefc2 100%);
+        border-color: #f3d997;
       }
 
-      .vibe-card__icon {
-        width: 30px;
-        height: 30px;
+      .point-chip__icon {
+        width: 32px;
+        height: 32px;
         border-radius: 10px;
         background: #ffffff;
         display: grid;
@@ -2342,33 +2129,29 @@
         box-shadow: 0 2px 6px rgba(24, 46, 98, 0.08);
       }
 
-      .vibe-card__icon--violet {
+      .point-chip__icon--violet {
         color: var(--accent-violet);
       }
 
-      .vibe-card__icon--berry {
+      .point-chip__icon--berry {
         color: var(--accent-berry);
       }
 
-      .vibe-card__icon svg {
-        width: 15px;
-        height: 15px;
+      .point-chip__icon--gold {
+        color: var(--accent-gold-ink);
       }
 
-      .vibe-card__title {
+      .point-chip__icon svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      .point-chip__title {
         font-family: var(--font-heading);
-        font-size: 0.84rem;
+        font-size: 0.88rem;
         font-weight: 700;
-        line-height: 1.3;
+        line-height: 1.32;
         color: var(--ink-primary);
-      }
-
-      .vibe-card__desc {
-        margin: 0;
-        font-size: 0.77rem;
-        font-weight: 400;
-        line-height: 1.48;
-        color: var(--ink-secondary);
       }
 
       .sheet-foot {
@@ -2533,18 +2316,15 @@
           right: 14px;
         }
         .nav-tag__card {
-          min-width: 132px;
+          min-width: 128px;
           padding: 11px 10px 9px;
         }
-        .nav-tag__badge {
-          width: 34px;
-          height: 34px;
+        .nav-tag__icon {
+          width: 48px;
+          height: 48px;
         }
         .nav-tag__title {
-          font-size: 0.88rem;
-        }
-        .nav-tag__sub {
-          font-size: 0.67rem;
+          font-size: 0.9rem;
         }
       }
 
@@ -2598,19 +2378,19 @@
             0 10px 20px rgba(24, 46, 98, 0.14);
         }
 
-        .m-tag-btn__badge {
-          width: 26px;
-          height: 26px;
-          border-radius: 8px;
-          background: var(--m-accent, var(--accent-blue));
-          color: #ffffff;
+        .m-tag-btn__icon {
+          width: 38px;
+          height: 38px;
           display: grid;
           place-items: center;
         }
 
-        .m-tag-btn__badge svg {
-          width: 14px;
-          height: 14px;
+        .m-tag-btn__art {
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+          display: block;
+          filter: drop-shadow(0 3px 6px rgba(24, 44, 92, 0.14));
         }
 
         .m-tag-btn--berry {
@@ -2713,18 +2493,41 @@
           padding: 10px 8px 6px;
         }
 
-        .bento-tile--festive {
-          padding: 22px 18px 20px;
+        .overview-steps {
+          grid-template-columns: 1fr;
+          gap: 10px;
         }
 
-        .festive-pine-img {
-          width: 76px;
-          opacity: 0.62;
+        .step-card {
+          flex-direction: row;
+          align-items: center;
         }
 
-        .apple-split {
+        .step-card__media {
+          width: 120px;
+          flex-shrink: 0;
+        }
+
+        .step-card__foot {
+          text-align: left;
+          padding: 10px 14px;
+        }
+
+        .benefits-showcase {
           grid-template-columns: 1fr;
           gap: 14px;
+        }
+
+        .benefits-stage {
+          width: min(176px, 50vw);
+          height: auto;
+          margin-inline: auto;
+          border-radius: 16px;
+        }
+
+        .benefits-panel__head {
+          align-items: center;
+          text-align: center;
         }
 
         .vibe-stage {
@@ -2735,16 +2538,6 @@
         .vibe-highlights {
           grid-template-columns: 1fr;
           gap: 8px;
-        }
-
-        .vibe-play-btn {
-          width: 52px;
-          height: 52px;
-        }
-
-        .vibe-play-btn svg {
-          width: 20px;
-          height: 20px;
         }
       }
 
@@ -2958,10 +2751,10 @@
 
       <!-- Plane 2: Midground Soft Pastel Pine Forest (Trunks Tucked Below Snowbank) -->
       <div class="diorama-plane plane-mid" data-depth="-0.28">
-        <img class="mid-tree mid-tree--left" src="img/layer-trees-left.png?v=14" alt="" width="462" height="506" />
-        <img class="mid-tree mid-tree--right" src="img/layer-trees-right.png?v=14" alt="" width="446" height="499" />
-        <img class="mid-tree mid-tree--baby-left" src="img/layer-tree-baby.png?v=14" alt="" width="292" height="360" />
-        <img class="mid-tree mid-tree--baby-right" src="img/layer-tree-baby.png?v=14" alt="" width="292" height="360" />
+        <img class="mid-tree mid-tree--left" src="img/layer-trees-left.webp" alt="" width="462" height="506" />
+        <img class="mid-tree mid-tree--right" src="img/layer-trees-right.webp" alt="" width="446" height="499" />
+        <img class="mid-tree mid-tree--baby-left" src="img/layer-tree-baby.webp" alt="" width="292" height="360" />
+        <img class="mid-tree mid-tree--baby-right" src="img/layer-tree-baby.webp" alt="" width="292" height="360" />
         <div class="scene-glow scene-glow--tree"></div>
         <div class="mid-mist"></div>
       </div>
@@ -2990,7 +2783,7 @@
           <div class="mascot-shadow"></div>
           <img
             class="mascot-sprite mascot-sprite--left"
-            src="img/layer-hamster-left.png?v=14"
+            src="img/layer-hamster-left.webp"
             alt=""
             width="860"
             height="777"
@@ -3002,7 +2795,7 @@
           <div class="mascot-shadow"></div>
           <img
             class="mascot-sprite mascot-sprite--right"
-            src="img/layer-cat-right.png?v=14"
+            src="img/layer-cat-right.webp"
             alt=""
             width="860"
             height="778"
@@ -3047,14 +2840,10 @@
           <svg class="nav-tag__spark nav-tag__spark--r" viewBox="0 0 16 16" aria-hidden="true">
             <path d="M8 1 L9.6 6.4 L15 8 L9.6 9.6 L8 15 L6.4 9.6 L1 8 L6.4 6.4 Z" fill="#F27D8B" />
           </svg>
-          <span class="nav-tag__badge" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H11v17H4.5A2.5 2.5 0 0 0 2 22V5.5z" />
-              <path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H13v17h6.5a2.5 2.5 0 0 1 2.5 2V5.5z" />
-            </svg>
+          <span class="nav-tag__icon" aria-hidden="true">
+            <img class="nav-tag__art" src="img/icon-overview.webp" alt="" width="58" height="58" />
           </span>
           <span class="nav-tag__title">เนื้อหา</span>
-          <span class="nav-tag__sub">ฝึกทำผลงานด้วย AI</span>
           <span class="nav-tag__cta">
             ดูเนื้อหา
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -3093,15 +2882,10 @@
           <svg class="nav-tag__spark nav-tag__spark--r" viewBox="0 0 16 16" aria-hidden="true">
             <path d="M8 1 L9.6 6.4 L15 8 L9.6 9.6 L8 15 L6.4 9.6 L1 8 L6.4 6.4 Z" fill="#F5B434" />
           </svg>
-          <span class="nav-tag__badge" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="4.5" width="18" height="16.5" rx="3" />
-              <path d="M8 2.5v4M16 2.5v4M3 9.5h18" />
-              <path d="M12 13v2.5l1.8 1.2" />
-            </svg>
+          <span class="nav-tag__icon" aria-hidden="true">
+            <img class="nav-tag__art" src="img/icon-schedule.webp" alt="" width="58" height="58" />
           </span>
           <span class="nav-tag__title">ตารางเวลา</span>
-          <span class="nav-tag__sub">18.30 – 21.30 น.</span>
           <span class="nav-tag__cta">
             ดูตาราง
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -3140,16 +2924,10 @@
           <svg class="nav-tag__spark nav-tag__spark--r" viewBox="0 0 16 16" aria-hidden="true">
             <path d="M8 1 L9.6 6.4 L15 8 L9.6 9.6 L8 15 L6.4 9.6 L1 8 L6.4 6.4 Z" fill="#F46B7A" />
           </svg>
-          <span class="nav-tag__badge" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="8" width="18" height="4" rx="1" />
-              <path d="M12 8v13" />
-              <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" />
-              <path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5" />
-            </svg>
+          <span class="nav-tag__icon" aria-hidden="true">
+            <img class="nav-tag__art" src="img/icon-benefits.webp" alt="" width="58" height="58" />
           </span>
           <span class="nav-tag__title">สิ่งที่ได้</span>
-          <span class="nav-tag__sub">พื้นฐาน AI และผลงาน</span>
           <span class="nav-tag__cta">
             ดูสิ่งที่ได้
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -3188,16 +2966,10 @@
           <svg class="nav-tag__spark nav-tag__spark--r" viewBox="0 0 16 16" aria-hidden="true">
             <path d="M8 1 L9.6 6.4 L15 8 L9.6 9.6 L8 15 L6.4 9.6 L1 8 L6.4 6.4 Z" fill="#F5B434" />
           </svg>
-          <span class="nav-tag__badge" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-              <circle cx="9" cy="7" r="3.5" />
-              <path d="M22 21v-2a4 4 0 0 0-3-3.8" />
-              <path d="M16 3.5a3.5 3.5 0 0 1 0 7" />
-            </svg>
+          <span class="nav-tag__icon" aria-hidden="true">
+            <img class="nav-tag__art" src="img/icon-vibe.webp" alt="" width="58" height="58" />
           </span>
           <span class="nav-tag__title">บรรยากาศ</span>
-          <span class="nav-tag__sub">สนุก จับมือทำ</span>
           <span class="nav-tag__cta">
             ดูบรรยากาศ
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -3254,7 +3026,7 @@
           <span class="sr-only" data-course="name">AI Kickoff</span>
           <img
             class="title-artwork"
-            src="img/title-aikickoff.png?v=14"
+            src="img/title-aikickoff.webp"
             alt="AI Kickoff"
             width="920"
             height="268"
@@ -3315,40 +3087,26 @@
         <!-- Mobile-Only 4 Tactile Topic Buttons -->
         <div class="mobile-topic-tags" role="navigation" aria-label="หมวดหมู่รายละเอียด">
           <button type="button" class="m-tag-btn m-tag-btn--berry" data-open-sheet="overview">
-            <span class="m-tag-btn__badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H11v17H4.5A2.5 2.5 0 0 0 2 22V5.5z" />
-                <path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H13v17h6.5a2.5 2.5 0 0 1 2.5 2V5.5z" />
-              </svg>
+            <span class="m-tag-btn__icon" aria-hidden="true">
+              <img class="m-tag-btn__art" src="img/icon-overview.webp" alt="" width="38" height="38" />
             </span>
             <span>เนื้อหา</span>
           </button>
           <button type="button" class="m-tag-btn m-tag-btn--blue" data-open-sheet="schedule">
-            <span class="m-tag-btn__badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="4.5" width="18" height="16.5" rx="3" />
-                <path d="M8 2.5v4M16 2.5v4M3 9.5h18" />
-              </svg>
+            <span class="m-tag-btn__icon" aria-hidden="true">
+              <img class="m-tag-btn__art" src="img/icon-schedule.webp" alt="" width="38" height="38" />
             </span>
             <span>ตารางเวลา</span>
           </button>
           <button type="button" class="m-tag-btn m-tag-btn--gold" data-open-sheet="benefits">
-            <span class="m-tag-btn__badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="8" width="18" height="4" rx="1" />
-                <path d="M12 8v13" />
-                <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" />
-              </svg>
+            <span class="m-tag-btn__icon" aria-hidden="true">
+              <img class="m-tag-btn__art" src="img/icon-benefits.webp" alt="" width="38" height="38" />
             </span>
             <span>สิ่งที่ได้</span>
           </button>
           <button type="button" class="m-tag-btn m-tag-btn--violet" data-open-sheet="vibe">
-            <span class="m-tag-btn__badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-                <circle cx="9" cy="7" r="3.5" />
-                <path d="M22 21v-2a4 4 0 0 0-3-3.8" />
-              </svg>
+            <span class="m-tag-btn__icon" aria-hidden="true">
+              <img class="m-tag-btn__art" src="img/icon-vibe.webp" alt="" width="38" height="38" />
             </span>
             <span>บรรยากาศ</span>
           </button>
@@ -3358,13 +3116,13 @@
       <!-- Bottom Mobile Diorama + Tactile Event Pass Dock -->
       <footer class="bottom-strip">
         <div class="mobile-diorama" aria-hidden="true">
-          <img class="mobile-diorama__tree mobile-diorama__tree--left" src="img/layer-trees-left.png?v=14" alt="" />
-          <img class="mobile-diorama__tree mobile-diorama__tree--right" src="img/layer-trees-right.png?v=14" alt="" />
+          <img class="mobile-diorama__tree mobile-diorama__tree--left" src="img/layer-trees-left.webp" alt="" />
+          <img class="mobile-diorama__tree mobile-diorama__tree--right" src="img/layer-trees-right.webp" alt="" />
           <svg class="mobile-diorama__snow" viewBox="0 0 440 80" preserveAspectRatio="none">
             <path d="M0 80 L0 26 Q110 2 220 34 Q330 56 440 22 L440 80 Z" fill="#FFFFFF" />
           </svg>
-          <img class="mobile-diorama__mascot mobile-diorama__mascot--left" src="img/layer-hamster-left.png?v=14" alt="" />
-          <img class="mobile-diorama__mascot mobile-diorama__mascot--right" src="img/layer-cat-right.png?v=14" alt="" />
+          <img class="mobile-diorama__mascot mobile-diorama__mascot--left" src="img/layer-hamster-left.webp" alt="" />
+          <img class="mobile-diorama__mascot mobile-diorama__mascot--right" src="img/layer-cat-right.webp" alt="" />
         </div>
 
         <div class="spec-dock-wrap">
@@ -3442,7 +3200,7 @@
         </svg>
         <img
           class="sheet-holly-art"
-          src="img/art-holly.png?v=14"
+          src="img/art-holly.webp"
           alt=""
           width="240"
           height="201"
@@ -3586,45 +3344,38 @@
               icon: 'spark',
               tone: 'blue',
               title: 'พื้นฐานการใช้ AI ตั้งแต่เริ่มต้น',
-              desc: 'เข้าใจวิธีสั่งงาน (Prompt) และเลือกใช้เครื่องมือ Generative AI ได้ถูกต้อง ไม่จำเป็นต้องมีพื้นฐานมาก่อน',
             },
             {
               icon: 'media',
               tone: 'violet',
               title: 'วิธีใช้ AI สร้างสื่อเหมือนในโซเชียล',
-              desc: 'ฝึกทำครบทั้งรูปภาพประกอบ เสียงประกอบ และพากย์เสียง จนรวมเป็นนิทาน 1 เรื่องที่พร้อมเล่าและแชร์ต่อ',
             },
             {
               icon: 'folder',
               tone: 'berry',
               title: 'ได้ผลงานจริง นำไปใส่พอร์ตได้',
-              desc: 'จบกิจกรรมพร้อมชิ้นงานนิทานของตัวเอง สามารถนำไปต่อยอดใส่ Portfolio หรือใช้นำเสนอไอเดียได้ทันที',
             },
             {
               icon: 'gift',
               tone: 'gold',
               title: 'ลุ้นรับบัตรสอยดาว กิจกรรมวันปีใหม่',
-              desc: 'ร่วมลุ้นรางวัล Lucky Prize รับบัตรสอยดาว เพื่อใช้ร่วมกิจกรรมพิเศษวันปีใหม่ของ Hamster Hub',
             },
           ],
           vibe: [
             {
               icon: 'play',
               tone: 'violet',
-              title: 'เรียนสนุกผ่านเกม พี่ๆ ใจดี สอนแบบจับมือทำ',
-              desc: 'เริ่มต้นด้วยกิจกรรม Ice Breaking คลายความเกร็ง แล้วค่อยๆ พาลงมือทำทีละขั้นตอน ถามได้ตลอดไม่ต้องกลัวตามไม่ทัน',
+              title: 'เรียนสนุกผ่านเกม พี่ๆ ใจดี จับมือทำ',
             },
             {
               icon: 'users',
               tone: 'blue',
-              title: 'สภาพแวดล้อมดี เรียนรู้ไปพร้อมกับเพื่อน',
-              desc: 'เจอน้องๆ วัยเดียวกันที่สนใจ AI เหมือนกัน ได้ชมผลงานและแลกเปลี่ยนแรงบันดาลใจในช่วง Showcase',
+              title: 'สภาพแวดล้อมดี เรียนไปพร้อมเพื่อน',
             },
             {
               icon: 'user',
               tone: 'berry',
-              title: 'เรียนออนไลน์ผ่าน Discord แบบงานเดี่ยว',
-              desc: 'เข้าเรียนสะดวกจากที่บ้าน ทุกคนได้ลงมือสร้างสรรค์นิทานของตัวเองเต็มที่ 100% ในแบบที่ชอบ',
+              title: 'เรียนออนไลน์ผ่าน Discord งานเดี่ยว',
             },
           ],
         };
@@ -3644,23 +3395,13 @@
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
           user:
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
-          image:
-            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 15l-5-5L5 20"/></svg>',
-          sound:
-            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>',
-          mic:
-            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v5"/></svg>',
-          book:
-            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H11v17H4.5A2.5 2.5 0 0 0 2 22V5.5z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H13v17h6.5a2.5 2.5 0 0 1 2.5 2V5.5z"/></svg>',
+          volume:
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
         };
 
         const SNOW_RIMS = {
-          whyBar:
-            '<svg class="tile-snow-rim" viewBox="0 0 700 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H700 V8 C660 13 620 7 576 11 C530 15 492 7 442 11 C390 15 352 8 302 12 C250 16 214 8 164 12 C114 16 78 9 36 14 C16 16 0 13 0 10 Z" fill="rgba(255,255,255,0.92)"/></svg>',
           scheduleBar:
             '<svg class="tile-snow-rim" viewBox="0 0 700 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H700 V9 C662 14 624 8 580 11 C534 14 494 7 444 10 C392 13 356 8 306 11 C254 14 218 7 166 11 C116 15 80 9 38 13 C18 15 0 12 0 9 Z" fill="rgba(255,255,255,0.92)"/></svg>',
-          leadBenefits:
-            '<svg class="tile-snow-rim" viewBox="0 0 280 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H280 V9 C252 14 226 8 192 13 C158 18 136 10 100 16 C68 21 44 12 20 17 C8 19 0 16 0 12 Z" fill="rgba(255,255,255,0.94)"/></svg>',
         };
 
         const detailSheet = document.getElementById('detailSheet');
@@ -3680,55 +3421,67 @@
             .replace(/'/g, '&#39;');
         }
 
+        function renderPointChips(items) {
+          return items
+            .map(
+              (item) =>
+                '<div class="point-chip' +
+                (item.tone === 'gold' ? ' point-chip--gold' : '') +
+                '">' +
+                '<span class="point-chip__icon point-chip__icon--' +
+                escapeHtml(item.tone) +
+                '">' +
+                (ICONS[item.icon] || '') +
+                '</span>' +
+                '<span class="point-chip__title">' +
+                escapeHtml(item.title) +
+                '</span>' +
+                '</div>'
+            )
+            .join('');
+        }
+
         function renderOverview() {
           return (
-            '<div class="bento-overview">' +
-            '<div class="bento-tile bento-tile--festive">' +
-            '<img class="festive-pine-img festive-pine-img--left" src="img/art-pine-corner.png?v=14" alt="" aria-hidden="true" />' +
-            '<img class="festive-pine-img festive-pine-img--right" src="img/art-pine-corner.png?v=14" alt="" aria-hidden="true" />' +
-            '<div class="festive-content">' +
-            '<div class="festive-badges">' +
-            '<span class="festive-kicker">' +
+            '<div class="overview-visual">' +
+            '<div class="overview-head">' +
+            '<div class="overview-badges">' +
+            '<span class="overview-pill">' +
             escapeHtml(COURSE.workMode) +
             '</span>' +
-            '<span class="festive-kicker festive-kicker--accent">เล่าเรื่องด้วย AI</span>' +
+            '<span class="overview-pill overview-pill--berry">ไม่ต้องมีพื้นฐาน</span>' +
             '</div>' +
-            '<h3 class="festive-title">ใช้ Generative AI สร้างนิทาน 1 เรื่อง</h3>' +
-            '<p class="festive-sub">สร้างครบทั้งรูปภาพ เสียงประกอบ และพากย์เสียงในชิ้นงานเดียว</p>' +
-            '<div class="festive-parts">' +
-            '<span class="festive-chip">' +
-            ICONS.image +
-            '<span>รูปภาพ</span></span>' +
-            '<span class="festive-chip">' +
-            ICONS.sound +
-            '<span>เสียงประกอบ</span></span>' +
-            '<span class="festive-chip">' +
-            ICONS.mic +
-            '<span>พากย์เสียง</span></span>' +
+            '<h3 class="overview-title">สร้างนิทานด้วย AI 1 เรื่อง จบใน 2 ชั่วโมง</h3>' +
             '</div>' +
+            '<div class="overview-steps">' +
+            '<article class="step-card step-card--blue">' +
+            '<div class="step-card__media">' +
+            '<img class="step-card__img" src="img/step-image.webp" alt="สร้างรูปภาพด้วย AI" width="640" height="480" />' +
+            '<span class="step-card__num" aria-hidden="true">1</span>' +
             '</div>' +
+            '<div class="step-card__foot"><h4 class="step-card__title">สร้างรูปภาพด้วย AI</h4></div>' +
+            '</article>' +
+            '<article class="step-card step-card--violet">' +
+            '<div class="step-card__media">' +
+            '<img class="step-card__img" src="img/step-audio.webp" alt="สร้างเสียงและพากย์เสียง" width="640" height="480" />' +
+            '<span class="step-card__num" aria-hidden="true">2</span>' +
             '</div>' +
-            '<div class="bento-tile bento-tile--why">' +
-            SNOW_RIMS.whyBar +
-            '<div class="why-head">' +
-            '<span class="why-icon">' +
-            ICONS.book +
-            '</span>' +
-            '<h4 class="why-title">ทำไมต้องสร้างนิทาน?</h4>' +
+            '<div class="step-card__foot"><h4 class="step-card__title">สร้างเสียงและพากย์เสียง</h4></div>' +
+            '</article>' +
+            '<article class="step-card step-card--berry">' +
+            '<div class="step-card__media">' +
+            '<img class="step-card__img" src="img/step-story.webp" alt="ได้นิทานของตัวเอง 1 เรื่อง" width="640" height="480" />' +
+            '<span class="step-card__num" aria-hidden="true">3</span>' +
             '</div>' +
-            '<p class="why-desc">ตอนนี้ใครก็สร้างผลงานได้ น้องต้องแตกต่าง ด้วยความคิดสร้างสรรค์ การเล่าเรื่องและการสื่อสาร ในกิจกรรมนี้ น้องจะได้ฝึกทำผลงานด้วย AI ฝึกจินตนาการ ออกจากกรอบความคิดเดิมๆ</p>' +
-            '<div class="why-showcase">' +
-            '<span class="why-showcase__badge">Showcase</span>' +
-            '<span class="why-showcase__text">แข่งขันหางานที่เล่าเรื่องได้ดีที่สุด ชิงรางวัลในคลาส</span>' +
-            '</div>' +
+            '<div class="step-card__foot"><h4 class="step-card__title">ได้นิทานของตัวเอง 1 เรื่อง</h4></div>' +
+            '</article>' +
             '</div>' +
             '<div class="bento-tile bento-tile--prize">' +
             '<div>' +
             '<span class="bento-kicker bento-kicker--gold">Lucky Prize</span>' +
-            '<h4 class="bento-title">ลุ้นรับ บัตรสอยดาว</h4>' +
-            '<p class="bento-sub">ใช้ร่วมกิจกรรมพิเศษวันปีใหม่ของ Hamster Hub</p>' +
+            '<h4 class="bento-title">ลุ้นรับบัตรสอยดาว กิจกรรมวันปีใหม่</h4>' +
             '</div>' +
-            '<img class="chibi-prop-img" src="img/art-gift.png?v=14" alt="" aria-hidden="true" />' +
+            '<img class="chibi-prop-img" src="img/art-gift.webp" alt="" aria-hidden="true" />' +
             '</div>' +
             '</div>'
           );
@@ -3767,62 +3520,10 @@
             escapeHtml(COURSE.time) +
             ')</span>' +
             '</div>' +
-            '<img class="schedule-bauble-img" src="img/art-bauble.png?v=14" alt="" aria-hidden="true" />' +
+            '<img class="schedule-bauble-img" src="img/art-bauble.webp" alt="" aria-hidden="true" />' +
             '</div>' +
             '<div class="schedule-list">' +
             rows +
-            '</div>'
-          );
-        }
-
-        function renderSplitBlocks(kicker, heading, meta, items, snowRimSvg, artSrc) {
-          const rows = items
-            .map(
-              (item) =>
-                '<div class="soft-item' +
-                (item.tone === 'gold' ? ' soft-item--gold' : '') +
-                '">' +
-                '<span class="soft-item__icon soft-item__icon--' +
-                escapeHtml(item.tone) +
-                '">' +
-                (ICONS[item.icon] || '') +
-                '</span>' +
-                '<div class="soft-item__content">' +
-                '<span class="soft-item__title">' +
-                escapeHtml(item.title) +
-                '</span>' +
-                '<p class="soft-item__desc">' +
-                escapeHtml(item.desc) +
-                '</p>' +
-                '</div>' +
-                '</div>'
-            )
-            .join('');
-
-          return (
-            '<div class="apple-split">' +
-            '<div class="apple-lead">' +
-            snowRimSvg +
-            '<div>' +
-            '<span class="bento-kicker">' +
-            escapeHtml(kicker) +
-            '</span>' +
-            '<h3>' +
-            escapeHtml(heading) +
-            '</h3>' +
-            '<p>' +
-            escapeHtml(meta) +
-            '</p>' +
-            '</div>' +
-            '<div class="apple-lead__prop">' +
-            '<img class="chibi-prop-img chibi-prop-img--lead" src="' +
-            escapeHtml(artSrc) +
-            '" alt="" aria-hidden="true" />' +
-            '</div>' +
-            '</div>' +
-            '<div class="soft-stack">' +
-            rows +
-            '</div>' +
             '</div>'
           );
         }
@@ -3840,76 +3541,81 @@
           });
         }
 
-        function renderVibe() {
-          const cards = CONTENT.vibe
-            .map(
-              (item) =>
-                '<div class="vibe-card">' +
-                '<div class="vibe-card__head">' +
-                '<span class="vibe-card__icon vibe-card__icon--' +
-                escapeHtml(item.tone) +
-                '">' +
-                (ICONS[item.icon] || '') +
-                '</span>' +
-                '<span class="vibe-card__title">' +
-                escapeHtml(item.title) +
-                '</span>' +
-                '</div>' +
-                '<p class="vibe-card__desc">' +
-                escapeHtml(item.desc) +
-                '</p>' +
-                '</div>'
-            )
-            .join('');
-
+        function renderBenefits() {
           return (
-            '<div class="vibe-showcase">' +
-            '<div class="vibe-stage">' +
-            '<video class="vibe-video" src="vid/vibe.mp4" poster="img/vibe-poster.jpg" playsinline preload="metadata" aria-label="คลิปบรรยากาศการเรียนจริงผ่าน Discord ของ Hamster Hub"></video>' +
-            '<button type="button" class="vibe-play-overlay" aria-label="เล่นคลิปบรรยากาศการเรียน">' +
-            '<span class="vibe-badge"><span class="vibe-badge__dot" aria-hidden="true"></span>บรรยากาศจริงใน ' +
-            escapeHtml(COURSE.platform) +
-            '</span>' +
-            '<span class="vibe-duration">0:36</span>' +
-            '<span class="vibe-play-btn" aria-hidden="true">' +
-            '<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="8 5 19 12 8 19 8 5"/></svg>' +
-            '</span>' +
-            '<span class="vibe-play-hint">กดเพื่อดูคลิปบรรยากาศในคลาส</span>' +
-            '</button>' +
+            '<div class="benefits-showcase">' +
+            '<div class="benefits-stage">' +
+            '<video class="vibe-video" src="vid/benefits.mp4" poster="img/benefits-poster.jpg" controls playsinline preload="auto" aria-label="ตัวอย่างผลงานนิทานที่สร้างด้วย AI"></video>' +
+            '<button type="button" class="video-sound-btn" hidden>' +
+            ICONS.volume +
+            '<span>เปิดเสียง</span></button>' +
             '</div>' +
-            '<div class="vibe-highlights">' +
-            cards +
+            '<div class="benefits-panel">' +
+            '<div class="benefits-panel__head">' +
+            '<span class="benefits-panel__kicker">ตัวอย่างผลงานจริง</span>' +
+            '<h3 class="benefits-panel__title">พื้นฐาน AI และผลงาน</h3>' +
+            '</div>' +
+            '<div class="benefits-list">' +
+            renderPointChips(CONTENT.benefits) +
+            '</div>' +
             '</div>' +
             '</div>'
           );
         }
 
-        function bindVibePlayer() {
+        function renderVibe() {
+          return (
+            '<div class="vibe-showcase">' +
+            '<div class="vibe-stage">' +
+            '<video class="vibe-video" src="vid/vibe.mp4" poster="img/vibe-poster.jpg" controls playsinline preload="auto" aria-label="คลิปบรรยากาศการเรียนจริงผ่าน Discord ของ Hamster Hub"></video>' +
+            '<button type="button" class="video-sound-btn" hidden>' +
+            ICONS.volume +
+            '<span>เปิดเสียง</span></button>' +
+            '</div>' +
+            '<div class="vibe-highlights">' +
+            renderPointChips(CONTENT.vibe) +
+            '</div>' +
+            '</div>'
+          );
+        }
+
+        function mountAutoplayVideo() {
           const video = sheetBody.querySelector('.vibe-video');
-          const overlay = sheetBody.querySelector('.vibe-play-overlay');
-          if (!video || !overlay) return;
+          const soundBtn = sheetBody.querySelector('.video-sound-btn');
+          if (!video) return;
 
-          overlay.addEventListener('click', () => {
-            video.controls = true;
-            overlay.classList.add('is-hidden');
-            const p = video.play();
-            if (p && typeof p.catch === 'function') {
-              p.catch(() => {
-                video.controls = false;
-                overlay.classList.remove('is-hidden');
-              });
-            }
-          });
+          video.controls = true;
+          video.muted = false;
+          video.volume = 1;
 
-          video.addEventListener('play', () => {
-            video.controls = true;
-            overlay.classList.add('is-hidden');
-          });
+          if (soundBtn) {
+            soundBtn.addEventListener('click', () => {
+              video.muted = false;
+              video.volume = 1;
+              soundBtn.hidden = true;
+              const p = video.play();
+              if (p && typeof p.catch === 'function') p.catch(() => {});
+            });
 
-          video.addEventListener('ended', () => {
-            video.controls = false;
-            overlay.classList.remove('is-hidden');
-          });
+            video.addEventListener('volumechange', () => {
+              if (!video.muted && video.volume > 0) {
+                soundBtn.hidden = true;
+              }
+            });
+          }
+
+          const playPromise = video.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(() => {
+              // Fallback if browser policy blocks unmuted autoplay: play muted + show 1-tap unmute pill
+              video.muted = true;
+              if (soundBtn) soundBtn.hidden = false;
+              const mutedPromise = video.play();
+              if (mutedPromise && typeof mutedPromise.catch === 'function') {
+                mutedPromise.catch(() => {});
+              }
+            });
+          }
         }
 
         function renderTabContent(key) {
@@ -3919,17 +3625,11 @@
           } else if (key === 'schedule') {
             sheetBody.innerHTML = renderSchedule();
           } else if (key === 'benefits') {
-            sheetBody.innerHTML = renderSplitBlocks(
-              'จบใน 2 ชั่วโมง',
-              'พื้นฐาน AI และผลงาน',
-              'ไม่จำเป็นต้องมีพื้นฐานมาก่อน พี่ๆ พาลงมือทำจนจบ ได้ทั้งความรู้และชิ้นงานจริงกลับบ้าน',
-              CONTENT.benefits,
-              SNOW_RIMS.leadBenefits,
-              'img/art-gift.png?v=14'
-            );
+            sheetBody.innerHTML = renderBenefits();
+            mountAutoplayVideo();
           } else {
             sheetBody.innerHTML = renderVibe();
-            bindVibePlayer();
+            mountAutoplayVideo();
           }
           sheetBody.scrollTop = 0;
         }
@@ -3968,7 +3668,14 @@
 
           const prefersReduced =
             window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          if (immediate || prefersReduced || currentTabKey === null || currentTabKey === key) {
+          const isVideoTab = key === 'benefits' || key === 'vibe';
+          if (
+            immediate ||
+            isVideoTab ||
+            prefersReduced ||
+            currentTabKey === null ||
+            currentTabKey === key
+          ) {
             currentTabKey = key;
             sheetBody.classList.remove('is-swapping');
             renderTabContent(key);

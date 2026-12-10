@@ -4,13 +4,16 @@ Single-file, zero-build, single-screen Christmas landing page for **AI Kickoff**
 
 ## Structure
 - `index.html` — Complete self-contained single-screen Christmas landing page (HTML + inline `<style>` + inline `<script>`).
-- `img/layer-*.png` — Multi-layer parallax winter pine forest and official Hamster Hub mascot artwork (transparent PNGs).
-- `img/title-aikickoff.png` — Bespoke snow-capped festive hand-lettered `AI Kickoff` display logotype.
-- `img/art-*.png` — Festive modal accents (`art-pine-corner.png`, `art-gift.png`, `art-bauble.png`, `art-holly.png`).
+- `img/layer-*.webp` — Multi-layer parallax winter pine forest and official Hamster Hub mascot artwork (transparent WebP).
+- `img/title-aikickoff.webp` — Bespoke snow-capped festive hand-lettered `AI Kickoff` display logotype.
+- `img/icon-*.webp` — Official Hamster Hub fluffy illustrated navigation icons (`icon-overview`, `icon-schedule`, `icon-benefits`, `icon-vibe`).
+- `img/step-*.webp` — 3-step illustrated story creation visual flow (`step-image`, `step-audio`, `step-story`) for the `เนื้อหา` tab.
+- `img/art-*.webp` — Festive modal accents (`art-gift.webp`, `art-bauble.webp`, `art-holly.webp`).
 - `img/logo.png` & `img/favicon.png` — Official Hamster Hub mascot logo and browser tab icon.
 - `img/og.jpg` — `1200×630` Open Graph social preview image for Facebook / LINE.
-- `img/vibe-poster.jpg` — Video poster preview frame for the `บรรยากาศ` classroom clip.
-- `vid/vibe.mp4` — Compressed `1280×710` H.264/AAC (`faststart`) real Hamster Hub Discord classroom highlight clip shown in the `บรรยากาศ` tab.
+- `img/benefits-poster.jpg` & `img/vibe-poster.jpg` — Poster preview frames for the example AI story and Discord classroom videos.
+- `vid/benefits.mp4` — Compressed vertical 9:16 real AI-created story showcase video (`สิ่งที่ได้` tab, autoplays with audio on open).
+- `vid/vibe.mp4` — Compressed `1280×710` H.264/AAC (`faststart`) real Hamster Hub Discord classroom highlight clip (`บรรยากาศ` tab, autoplays with audio on open).
 
 ## Editable Course Data (`const COURSE`)
 All mutable course values (course name, price, dates, time, platform, registration deadline, seats) are centralized in `const COURSE` at the top of the `<script>` tag inside `index.html`.

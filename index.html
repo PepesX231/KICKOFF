@@ -44,11 +44,11 @@
 
     <style>
       /* ======================================================================
-         AI Kickoff — Hamster Hub Interactive Holiday Ornament Hub
+         AI Kickoff — Luxury Storybook Holiday Ornament Hub by Hamster Hub
          - Razor-sharp 2K HD original Hamster Hub Christmas illustration
-         - Centered Hamster Hub logo only (zero boring top tabbar)
-         - 4 Creative Interactive Hanging Ornament Gift-Tags dangling from pine corners
-         - Festive ticket-ribbon display lockup + unified snow-capped CTA hover
+         - Iconic centered logo emblem that expands smoothly on hover to reveal "Hamster Hub"
+         - 4 Luxury Porcelain & Gold-Foil Hanging Gift-Tags with bespoke chibi watercolor art
+         - Bespoke watercolor chibi illustrations across every Detail Sheet Bento box
          - Zero grey divider lines, zero dots, zero OS emojis, zero cursor/click clutter
          - Strict 1-Page No-Scroll (100dvh) + Hamster Hub iframe handoff ready
          ====================================================================== */
@@ -220,14 +220,13 @@
         animation: glowBreath 3.6s ease-in-out 0.4s infinite alternate;
       }
 
-      /* Ultra-light center halo ONLY behind typography so the 2K BG stays razor crisp */
       .world-scrim {
         position: absolute;
         inset: 0;
         background: radial-gradient(
           ellipse 34% 30% at 50% 45%,
-          rgba(246, 250, 255, 0.32) 0%,
-          rgba(238, 245, 255, 0.1) 58%,
+          rgba(246, 250, 255, 0.3) 0%,
+          rgba(238, 245, 255, 0.08) 58%,
           rgba(232, 238, 255, 0) 100%
         );
       }
@@ -251,8 +250,7 @@
       }
 
       /* ======================================================================
-         Creative Hanging Holiday Ornament Gift-Tag Navigation (NO Top Tabbar!)
-         4 interactive tags dangling directly from the left & right pine boughs
+         Luxury Porcelain & Champagne-Gold Hanging Holiday Medallions
          ====================================================================== */
 
       .hanging-nav {
@@ -279,24 +277,23 @@
         outline: none;
       }
 
-      /* Staggered positions hanging cleanly beneath top-left & top-right pine branches */
       .ornament-hanger--1 {
-        left: clamp(32px, 5.2vw, 96px);
+        left: clamp(28px, 4.8vw, 90px);
         animation: hangSwingA 4.8s ease-in-out infinite;
       }
 
       .ornament-hanger--2 {
-        left: clamp(168px, 16.2vw, 258px);
+        left: clamp(174px, 16.4vw, 266px);
         animation: hangSwingB 5.6s ease-in-out infinite;
       }
 
       .ornament-hanger--3 {
-        right: clamp(168px, 16.2vw, 258px);
+        right: clamp(174px, 16.4vw, 266px);
         animation: hangSwingA 5.2s ease-in-out 0.6s infinite;
       }
 
       .ornament-hanger--4 {
-        right: clamp(32px, 5.2vw, 96px);
+        right: clamp(28px, 4.8vw, 90px);
         animation: hangSwingB 4.6s ease-in-out 0.3s infinite;
       }
 
@@ -306,145 +303,185 @@
         z-index: 8;
       }
 
-      /* Delicate Gold Ribbon String + Top Ring Eyelet */
+      /* Delicate Gold Silk Thread with Tiny Metallic Pearl Bead */
       .ornament-string {
-        width: 2px;
-        background: linear-gradient(180deg, rgba(196, 146, 46, 0.25) 0%, #d49b2f 65%, #b57b14 100%);
-        border-radius: 99px;
+        position: relative;
+        width: 1.8px;
+        background: linear-gradient(180deg, rgba(212, 160, 56, 0.2) 0%, #dfa844 58%, #b37a18 100%);
+      }
+
+      .ornament-string::after {
+        content: '';
+        position: absolute;
+        bottom: 10px;
+        left: 50%;
+        width: 6px;
+        height: 6px;
+        transform: translateX(-50%);
+        border-radius: 50%;
+        background: radial-gradient(circle at 35% 35%, #fff8dc 0%, #e0a73c 65%, #9d6810 100%);
+        box-shadow: 0 1px 4px rgba(154, 104, 16, 0.32);
       }
 
       .ornament-hanger--1 .ornament-string {
-        height: clamp(64px, 9.2vh, 108px);
+        height: clamp(54px, 7.6vh, 92px);
       }
       .ornament-hanger--2 .ornament-string {
-        height: clamp(104px, 14.5vh, 162px);
+        height: clamp(92px, 12.6vh, 148px);
       }
       .ornament-hanger--3 .ornament-string {
-        height: clamp(104px, 14.5vh, 162px);
+        height: clamp(92px, 12.6vh, 148px);
       }
       .ornament-hanger--4 .ornament-string {
-        height: clamp(64px, 9.2vh, 108px);
+        height: clamp(54px, 7.6vh, 92px);
       }
 
-      .ornament-eyelet {
-        width: 12px;
-        height: 12px;
-        margin-top: -2px;
-        margin-bottom: -5px;
-        border-radius: 50%;
-        border: 2.2px solid #d49b2f;
-        background: #fff9e6;
-        z-index: 2;
-        box-shadow: 0 2px 5px rgba(154, 104, 16, 0.22);
+      /* Champagne-Gold Crown Clasp */
+      .ornament-clasp {
+        width: 18px;
+        height: 11px;
+        margin-top: -1px;
+        margin-bottom: -4px;
+        border-radius: 8px 8px 3px 3px;
+        background: linear-gradient(135deg, #fff2bf 0%, #dfa53a 52%, #b57b18 100%);
+        box-shadow:
+          0 2px 6px rgba(140, 92, 12, 0.28),
+          inset 0 1px 1px rgba(255, 255, 255, 0.8);
+        z-index: 3;
       }
 
-      /* Tactile Holiday Gift-Tag Card (Inspired by Ref Image 4 Festive Tags & Coupons) */
+      /* Outer Champagne-Gold Metallic Foil Frame */
+      .ornament-shell {
+        position: relative;
+        padding: 2px;
+        border-radius: 22px;
+        background: linear-gradient(
+          145deg,
+          #fff4cc 0%,
+          #e3b04b 28%,
+          #f8e096 56%,
+          #c98e27 84%,
+          #f6dc8d 100%
+        );
+        box-shadow:
+          0 14px 30px rgba(26, 48, 96, 0.16),
+          0 4px 12px rgba(196, 138, 32, 0.16);
+        transition:
+          transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+          box-shadow 0.28s ease;
+      }
+
+      .ornament-hanger:hover .ornament-shell,
+      .ornament-hanger:focus-visible .ornament-shell {
+        transform: translateY(-5px) scale(1.06);
+        box-shadow:
+          0 22px 42px rgba(24, 46, 98, 0.24),
+          0 0 24px rgba(236, 186, 78, 0.42);
+      }
+
+      /* Inner Porcelain Luxury Plaque */
       .ornament-tag {
         position: relative;
-        min-width: 118px;
-        padding: 12px 15px 11px;
-        border-radius: 18px;
-        background: rgba(255, 255, 255, 0.92);
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
-        box-shadow:
-          0 12px 26px rgba(26, 48, 96, 0.14),
-          inset 0 0 0 1.5px rgba(255, 255, 255, 0.9);
+        overflow: hidden;
+        min-width: 128px;
+        padding: 12px 14px 12px;
+        border-radius: 20px;
+        background: linear-gradient(168deg, #ffffff 0%, #fbfcff 58%, #f2f6ff 100%);
         display: flex;
         flex-direction: column;
         align-items: center;
         gap: 3px;
-        transition:
-          transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
-          box-shadow 0.26s ease,
-          background-color 0.2s ease;
       }
 
-      /* Delicate Festive Top Accent Strip Inside Each Tag */
+      /* Subtle Fine Gold Filigree Inner Hairline */
       .ornament-tag::before {
         content: '';
         position: absolute;
         inset: 4px;
-        border-radius: 14px;
-        border: 1px dashed rgba(204, 51, 66, 0.22);
+        border-radius: 16px;
+        border: 1px solid rgba(212, 160, 56, 0.28);
         pointer-events: none;
       }
 
-      .ornament-hanger--2 .ornament-tag::before {
-        border-color: rgba(35, 81, 173, 0.22);
+      /* Luxury Diagonal Foil Shimmer Glint on Hover */
+      .ornament-tag::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -130%;
+        width: 75%;
+        height: 100%;
+        background: linear-gradient(
+          112deg,
+          rgba(255, 255, 255, 0) 0%,
+          rgba(255, 248, 214, 0.62) 50%,
+          rgba(255, 255, 255, 0) 100%
+        );
+        transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        pointer-events: none;
+      }
+
+      .ornament-hanger:hover .ornament-tag::after,
+      .ornament-hanger:focus-visible .ornament-tag::after {
+        left: 145%;
+      }
+
+      /* Luxury Theme Tints per Medallion */
+      .ornament-hanger--1 .ornament-tag {
+        background: linear-gradient(168deg, #ffffff 0%, #fff9fa 60%, #fff0f2 100%);
+      }
+
+      .ornament-hanger--2 .ornament-tag {
+        background: linear-gradient(168deg, #ffffff 0%, #f7faff 60%, #edf3ff 100%);
       }
 
       .ornament-hanger--3 .ornament-tag {
-        background: linear-gradient(155deg, rgba(255, 251, 236, 0.96) 0%, rgba(255, 240, 198, 0.94) 100%);
+        background: linear-gradient(160deg, #fffdf4 0%, #fff4d2 56%, #ffe6a3 100%);
       }
 
       .ornament-hanger--3 .ornament-tag::before {
-        border-color: rgba(196, 134, 24, 0.34);
+        border-color: rgba(196, 134, 24, 0.42);
       }
 
-      .ornament-hanger--4 .ornament-tag::before {
-        border-color: rgba(90, 76, 181, 0.24);
+      .ornament-hanger--4 .ornament-tag {
+        background: linear-gradient(168deg, #ffffff 0%, #faf8ff 60%, #f1ecff 100%);
       }
 
-      .ornament-hanger:hover .ornament-tag,
-      .ornament-hanger:focus-visible .ornament-tag {
-        transform: translateY(-4px) scale(1.06);
-        background: #ffffff;
-        box-shadow:
-          0 18px 34px rgba(24, 48, 102, 0.22),
-          0 0 0 2.5px rgba(212, 155, 47, 0.45);
-      }
-
-      .ornament-hanger--3:hover .ornament-tag,
-      .ornament-hanger--3:focus-visible .ornament-tag {
-        background: linear-gradient(155deg, #fffdf4 0%, #ffe8ab 100%);
-      }
-
-      .ornament-tag__icon {
-        width: 28px;
-        height: 28px;
-        border-radius: 10px;
-        display: grid;
-        place-items: center;
+      /* Bespoke Watercolor Chibi Miniature Emblem */
+      .ornament-art {
+        width: 52px;
+        height: 52px;
+        object-fit: contain;
         margin-bottom: 2px;
+        filter: drop-shadow(0 4px 8px rgba(32, 48, 88, 0.14));
+        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        user-select: none;
+        -webkit-user-drag: none;
       }
 
-      .ornament-tag__icon svg {
-        width: 16px;
-        height: 16px;
-      }
-
-      .ornament-tag__icon--berry {
-        background: var(--accent-berry-tint);
-        color: var(--accent-berry);
-      }
-
-      .ornament-tag__icon--blue {
-        background: var(--accent-blue-tint);
-        color: var(--accent-blue);
-      }
-
-      .ornament-tag__icon--gold {
-        background: rgba(255, 255, 255, 0.85);
-        color: var(--accent-gold-ink);
-      }
-
-      .ornament-tag__icon--violet {
-        background: var(--accent-violet-tint);
-        color: var(--accent-violet);
+      .ornament-hanger:hover .ornament-art {
+        transform: scale(1.09) rotate(-3deg);
       }
 
       .ornament-tag__title {
         font-family: var(--font-heading);
-        font-size: 0.9rem;
+        font-size: 0.92rem;
         font-weight: 700;
         color: var(--ink-primary);
         line-height: 1.2;
         white-space: nowrap;
       }
 
+      .ornament-hanger--1 .ornament-tag__title {
+        color: #9e1f2d;
+      }
+
+      .ornament-hanger--3 .ornament-tag__title {
+        color: #7c4c00;
+      }
+
       .ornament-tag__sub {
-        font-size: 0.7rem;
+        font-size: 0.69rem;
         font-weight: 600;
         color: var(--ink-muted);
         line-height: 1.2;
@@ -452,11 +489,11 @@
       }
 
       .ornament-hanger--3 .ornament-tag__sub {
-        color: var(--accent-gold-ink);
+        color: #996206;
       }
 
       /* ======================================================================
-         Single-Screen Poster Shell (Centered Logo Only)
+         Single-Screen Poster Shell + Iconic Hover-Expand Centered Logo
          ====================================================================== */
 
       .page-shell {
@@ -467,12 +504,13 @@
         height: 100%;
         height: 100dvh;
         margin: 0 auto;
-        padding: clamp(18px, 2.8vh, 32px) clamp(20px, 4%, 48px) clamp(16px, 2.6vh, 28px);
+        padding: clamp(16px, 2.4vh, 28px) clamp(20px, 4%, 48px) clamp(16px, 2.6vh, 28px);
         display: grid;
         grid-template-rows: auto minmax(0, 1fr) auto;
         grid-template-columns: minmax(0, 1fr);
       }
 
+      /* Centered Iconic Logo ONLY at rest -> Expands Frosted Capsule on Hover! */
       .top-brand {
         display: flex;
         align-items: center;
@@ -483,40 +521,76 @@
       .brand-link {
         display: inline-flex;
         align-items: center;
-        gap: 10px;
-        padding: 4px 10px;
+        justify-content: center;
+        padding: 5px;
         border-radius: var(--radius-pill);
+        background: rgba(255, 255, 255, 0.62);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        box-shadow:
+          0 8px 22px rgba(24, 46, 94, 0.14),
+          inset 0 0 0 1.5px rgba(255, 255, 255, 0.88);
         text-decoration: none;
         color: var(--ink-primary);
-        transition: transform 0.18s ease, opacity 0.18s ease;
+        transition:
+          padding 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+          background-color 0.28s ease,
+          box-shadow 0.28s ease,
+          transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
       }
 
-      .brand-link:hover {
+      .brand-link:hover,
+      .brand-link:focus-visible {
+        padding: 5px 20px 5px 6px;
+        background: rgba(255, 255, 255, 0.94);
+        box-shadow:
+          0 12px 30px rgba(24, 46, 94, 0.18),
+          0 0 0 1.5px rgba(227, 176, 75, 0.42),
+          inset 0 0 0 1.5px rgba(255, 255, 255, 1);
         transform: translateY(-1px);
-        opacity: 0.9;
       }
 
       .brand-logo {
-        width: clamp(34px, 3vw, 42px);
-        height: clamp(34px, 3vw, 42px);
+        width: clamp(48px, 4.2vw, 60px);
+        height: clamp(48px, 4.2vw, 60px);
         border-radius: 50%;
         object-fit: contain;
         flex-shrink: 0;
-        filter: drop-shadow(0 4px 10px rgba(24, 46, 94, 0.14));
+        transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .brand-link:hover .brand-logo,
+      .brand-link:focus-visible .brand-logo {
+        transform: scale(0.92) rotate(-6deg);
       }
 
       .brand-wordmark {
+        display: inline-block;
+        max-width: 0;
+        opacity: 0;
+        margin-left: 0;
+        overflow: hidden;
+        white-space: nowrap;
         font-family: var(--font-display);
-        font-size: clamp(1.08rem, 1.45vw, 1.3rem);
+        font-size: clamp(1.06rem, 1.35vw, 1.24rem);
         font-weight: 700;
         letter-spacing: -0.015em;
         color: var(--ink-primary);
-        text-shadow: 0 2px 14px rgba(255, 255, 255, 0.95);
-        white-space: nowrap;
+        transition:
+          max-width 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 0.26s ease 0.06s,
+          margin-left 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .brand-link:hover .brand-wordmark,
+      .brand-link:focus-visible .brand-wordmark {
+        max-width: 170px;
+        opacity: 1;
+        margin-left: 10px;
       }
 
       /* ======================================================================
-         Elevated Poster Hero Centerpiece (Ref Image 4 Inspired — NO Pill Box!)
+         Elevated Poster Hero Centerpiece
          ====================================================================== */
 
       .hero-center {
@@ -530,7 +604,6 @@
         will-change: transform;
       }
 
-      /* Pure Editorial Festive Gift Line (ZERO Rounded Pill Box!) */
       .gift-editorial {
         display: inline-flex;
         align-items: center;
@@ -562,7 +635,6 @@
         filter: drop-shadow(0 2px 10px rgba(255, 255, 255, 0.95));
       }
 
-      /* Hero Artwork */
       .course-title {
         position: relative;
         margin: 0 0 clamp(10px, 1.5vh, 16px);
@@ -583,7 +655,6 @@
         animation: titleFloat 5.2s ease-in-out 0.8s infinite;
       }
 
-      /* Ref-Image-4-Inspired Chamfered Festive Ribbon Banner (Gold-Trimmed) */
       .ribbon-banner {
         position: relative;
         display: inline-flex;
@@ -627,7 +698,6 @@
         color: transparent;
       }
 
-      /* Hero CTA Row — UNIFIED Transform on .btn-cta-wrap so Snow NEVER Detaches! */
       .hero-actions {
         display: inline-flex;
         flex-wrap: wrap;
@@ -743,7 +813,6 @@
         transform: translateY(-3px);
       }
 
-      /* Mobile Topic Gift-Tag Bar (Hidden on Desktop where Hanging Ornaments Show) */
       .mobile-topic-tags {
         display: none;
       }
@@ -760,7 +829,7 @@
       }
 
       /* ======================================================================
-         Bottom Frosted Holiday Event Pass Ticket Stub (Ref Image 4 Inspired!)
+         Bottom Frosted Holiday Event Pass Ticket Stub
          ====================================================================== */
 
       .bottom-strip {
@@ -799,7 +868,6 @@
         backdrop-filter: blur(22px) saturate(180%);
         -webkit-backdrop-filter: blur(22px) saturate(180%);
         box-shadow: 0 14px 34px rgba(32, 58, 114, 0.14);
-        /* Subtle holiday ticket stub side notches */
         -webkit-mask-image:
           radial-gradient(circle 9px at 0% 54%, transparent 0, transparent 9px, #000 9.5px),
           radial-gradient(circle 9px at 100% 54%, transparent 0, transparent 9px, #000 9.5px);
@@ -853,17 +921,18 @@
       }
 
       /* ======================================================================
-         Festive Bespoke-Snow Apple Bento Detail Sheet (ZERO Lines)
+         Festive Watercolor-Chibi Apple Bento Detail Sheet (ZERO Lines)
          ====================================================================== */
 
       .sheet-backdrop {
         position: fixed;
         inset: 0;
         z-index: 40;
-        display: grid;
-        place-items: center;
-        padding: clamp(16px, 3%, 34px);
-        background: rgba(18, 28, 56, 0.4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: clamp(12px, 3%, 34px);
+        background: rgba(18, 28, 56, 0.42);
         backdrop-filter: blur(18px);
         -webkit-backdrop-filter: blur(18px);
         animation: fadeIn 0.2s ease-out;
@@ -876,6 +945,8 @@
       .sheet-wrap {
         position: relative;
         width: min(768px, 100%);
+        min-width: 0;
+        max-width: 100%;
         max-height: min(86dvh, 690px);
         display: flex;
         flex-direction: column;
@@ -891,6 +962,20 @@
         pointer-events: none;
         z-index: 5;
         filter: drop-shadow(0 5px 8px rgba(38, 66, 128, 0.14));
+      }
+
+      /* Exquisite Watercolor Frosted Holly Sprig Perched Naturally on Right Snow Cornice */
+      .sheet-holly-art {
+        position: absolute;
+        top: -28px;
+        right: 88px;
+        width: 68px;
+        height: auto;
+        pointer-events: none;
+        z-index: 6;
+        filter: drop-shadow(0 6px 10px rgba(24, 42, 78, 0.18));
+        user-select: none;
+        transform: rotate(8deg);
       }
 
       .sheet {
@@ -917,6 +1002,8 @@
         align-items: center;
         gap: 3px;
         padding: 4px;
+        min-width: 0;
+        max-width: 100%;
         border-radius: var(--radius-pill);
         background: var(--surface-soft);
         overflow-x: auto;
@@ -991,7 +1078,7 @@
       }
 
       /* ======================================================================
-         Bespoke Decorated Apple Bento Boxes + Ref-4 Golden Coupon Ticket
+         Bespoke Decorated Apple Bento Boxes (Genuine Watercolor Chibi Art!)
          ====================================================================== */
 
       .bento-overview {
@@ -1022,51 +1109,64 @@
         display: block;
       }
 
+      /* Festive Crimson Hero Bento Card with Watercolor Frosted Pine & Hanging Baubles */
       .bento-tile--festive {
         grid-column: span 6;
-        padding: 28px 92px;
-        min-height: 140px;
+        padding: 28px 98px;
+        min-height: 142px;
         align-items: center;
         justify-content: center;
         text-align: center;
         background: radial-gradient(
           ellipse 80% 130% at 50% 42%,
-          #de3c4a 0%,
+          #df3c4a 0%,
           #c22534 56%,
-          #961622 100%
+          #941522 100%
         );
         color: #ffffff;
         box-shadow: 0 14px 30px rgba(164, 24, 38, 0.22);
       }
 
-      .festive-bough-svg {
+      .festive-pine-img {
         position: absolute;
-        top: 0;
-        width: 152px;
-        height: 140px;
+        top: -6px;
+        width: 138px;
+        height: auto;
         pointer-events: none;
+        user-select: none;
         z-index: 1;
+        filter: drop-shadow(0 6px 10px rgba(68, 8, 16, 0.34));
       }
 
-      .festive-bough-svg--left {
-        left: 0;
+      .festive-pine-img--left {
+        left: -6px;
       }
 
-      .festive-bough-svg--right {
-        right: 0;
+      .festive-pine-img--right {
+        right: -6px;
         transform: scaleX(-1);
       }
 
-      .svg-pendulum-a {
-        transform-box: view-box;
-        transform-origin: 54px 10px;
-        animation: pendulumA 4.6s ease-in-out infinite;
+      .festive-bauble-img {
+        position: absolute;
+        top: -4px;
+        width: 34px;
+        height: auto;
+        pointer-events: none;
+        user-select: none;
+        z-index: 1;
+        transform-origin: top center;
+        filter: drop-shadow(0 6px 8px rgba(68, 8, 16, 0.3));
       }
 
-      .svg-pendulum-b {
-        transform-box: view-box;
-        transform-origin: 96px 6px;
-        animation: pendulumB 5.4s ease-in-out infinite;
+      .festive-bauble-img--left {
+        left: 72px;
+        animation: pendulumA 4.5s ease-in-out infinite;
+      }
+
+      .festive-bauble-img--right {
+        right: 72px;
+        animation: pendulumB 5.2s ease-in-out infinite;
       }
 
       .festive-content {
@@ -1115,13 +1215,12 @@
         background: linear-gradient(155deg, #fff0f2 0%, #ffe4e8 100%);
       }
 
-      /* Ref-Image-4-Inspired Perforated Golden Star Coupon Tile */
       .bento-tile--prize {
         grid-column: span 6;
         flex-direction: row;
         align-items: center;
         justify-content: space-between;
-        padding: 20px 28px 18px;
+        padding: 18px 28px 16px;
         background: linear-gradient(135deg, #fff9e5 0%, #ffedc0 100%);
         -webkit-mask-image:
           radial-gradient(circle 10px at 0% 50%, transparent 0, transparent 10px, #000 10.5px),
@@ -1142,11 +1241,20 @@
         pointer-events: none;
       }
 
-      .storybook-prop-svg {
-        width: 68px;
-        height: 68px;
+      .chibi-prop-img {
+        width: 78px;
+        height: 78px;
+        object-fit: contain;
         flex-shrink: 0;
+        filter: drop-shadow(0 8px 14px rgba(130, 82, 10, 0.2));
         animation: gentleBob 4s ease-in-out infinite;
+        user-select: none;
+      }
+
+      .chibi-prop-img--lead {
+        width: 92px;
+        height: 92px;
+        filter: drop-shadow(0 10px 16px rgba(32, 52, 98, 0.16));
       }
 
       .bento-kicker {
@@ -1179,22 +1287,15 @@
         color: var(--ink-primary);
       }
 
-      .bento-icon {
-        width: 24px;
-        height: 24px;
-        color: var(--accent-blue);
-        flex-shrink: 0;
+      .bento-mini-art {
+        width: 38px;
+        height: 38px;
+        object-fit: contain;
+        filter: drop-shadow(0 4px 6px rgba(32, 48, 88, 0.14));
+        user-select: none;
       }
 
-      .bento-icon--violet {
-        color: var(--accent-violet);
-      }
-
-      .bento-icon--berry {
-        color: var(--accent-berry);
-      }
-
-      /* Tab 2: Borderless Soft Schedule Rows */
+      /* Tab 2: Borderless Soft Schedule Rows + Watercolor Filigree Bauble */
       .schedule-top {
         position: relative;
         overflow: hidden;
@@ -1224,13 +1325,15 @@
         color: var(--ink-secondary);
       }
 
-      .schedule-ornament-svg {
-        width: 42px;
-        height: 52px;
-        margin: -18px 0 -8px;
+      .schedule-bauble-img {
+        width: 44px;
+        height: auto;
+        margin: -18px 2px -8px;
         flex-shrink: 0;
         transform-origin: top center;
+        filter: drop-shadow(0 6px 10px rgba(32, 52, 98, 0.18));
         animation: pendulumA 4.6s ease-in-out infinite;
+        user-select: none;
       }
 
       .schedule-list {
@@ -1307,13 +1410,13 @@
       .apple-lead {
         position: relative;
         overflow: hidden;
-        padding: 32px 22px 20px;
+        padding: 32px 22px 18px;
         border-radius: 24px;
         background: linear-gradient(155deg, #eaf2ff 0%, #f1ecff 100%);
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        gap: 14px;
+        gap: 12px;
       }
 
       .apple-lead__prop {
@@ -1444,20 +1547,20 @@
       @keyframes hangSwingA {
         0%,
         100% {
-          transform: rotate(-2.1deg);
+          transform: rotate(-2deg);
         }
         50% {
-          transform: rotate(2.3deg);
+          transform: rotate(2.2deg);
         }
       }
 
       @keyframes hangSwingB {
         0%,
         100% {
-          transform: rotate(2deg);
+          transform: rotate(1.9deg);
         }
         50% {
-          transform: rotate(-2.2deg);
+          transform: rotate(-2.1deg);
         }
       }
 
@@ -1563,26 +1666,30 @@
          Responsive Single-Screen Fit (@ 375px, 1280px, 1440px, 1920px)
          ====================================================================== */
 
-      @media (max-width: 1120px) {
+      @media (max-width: 1180px) {
         .ornament-hanger--1 {
-          left: 18px;
+          left: 16px;
         }
         .ornament-hanger--2 {
-          left: 142px;
+          left: 148px;
         }
         .ornament-hanger--3 {
-          right: 142px;
+          right: 148px;
         }
         .ornament-hanger--4 {
-          right: 18px;
+          right: 16px;
         }
         .ornament-tag {
-          min-width: 106px;
-          padding: 10px 11px 9px;
+          min-width: 114px;
+          padding: 10px 10px 9px;
+        }
+        .ornament-art {
+          width: 44px;
+          height: 44px;
         }
       }
 
-      @media (max-width: 920px) {
+      @media (max-width: 960px) {
         .hanging-nav {
           display: none;
         }
@@ -1601,22 +1708,28 @@
           align-items: center;
           justify-content: center;
           gap: 3px;
-          padding: 7px 4px;
-          border-radius: 14px;
-          border: 1px dashed rgba(35, 81, 173, 0.2);
-          background: rgba(255, 255, 255, 0.86);
+          padding: 6px 4px;
+          border-radius: 15px;
+          border: 1.5px solid rgba(217, 165, 64, 0.36);
+          background: rgba(255, 255, 255, 0.9);
           color: var(--ink-primary);
           font-family: var(--font-heading);
-          font-size: 0.74rem;
-          font-weight: 600;
+          font-size: 0.72rem;
+          font-weight: 700;
           cursor: pointer;
-          box-shadow: 0 4px 12px rgba(32, 58, 114, 0.08);
+          box-shadow: 0 5px 14px rgba(32, 58, 114, 0.1);
           transition: transform 0.16s ease, background-color 0.16s ease;
         }
 
+        .m-tag-btn img {
+          width: 26px;
+          height: 26px;
+          object-fit: contain;
+        }
+
         .m-tag-btn--gold {
-          background: linear-gradient(150deg, #fffdf4 0%, #fff0c4 100%);
-          border-color: rgba(196, 134, 24, 0.34);
+          background: linear-gradient(150deg, #fffdf4 0%, #ffefc0 100%);
+          border-color: rgba(212, 152, 36, 0.54);
           color: var(--accent-gold-ink);
         }
 
@@ -1634,7 +1747,7 @@
 
         .page-shell {
           padding: 12px 14px 12px;
-          gap: 6px;
+          gap: 4px;
         }
 
         .hero-center {
@@ -1649,7 +1762,7 @@
           border-radius: 20px;
           overflow: hidden;
           aspect-ratio: 16 / 9;
-          max-height: 21vh;
+          max-height: 19vh;
           box-shadow: 0 10px 24px rgba(32, 58, 114, 0.14);
         }
 
@@ -1671,9 +1784,13 @@
           padding: 24px 20px;
         }
 
-        .festive-bough-svg {
-          width: 88px;
-          opacity: 0.7;
+        .festive-pine-img {
+          width: 86px;
+          opacity: 0.72;
+        }
+
+        .festive-bauble-img {
+          display: none;
         }
 
         .bento-tile--half {
@@ -1688,16 +1805,12 @@
 
       @media (max-width: 640px) {
         .brand-logo {
-          width: 28px;
-          height: 28px;
-        }
-
-        .brand-wordmark {
-          font-size: 0.96rem;
+          width: 42px;
+          height: 42px;
         }
 
         .gift-text {
-          font-size: 0.82rem;
+          font-size: 0.8rem;
         }
 
         .gift-flourish {
@@ -1705,16 +1818,16 @@
         }
 
         .title-artwork {
-          width: clamp(202px, 68%, 272px);
+          width: clamp(194px, 64%, 260px);
         }
 
         .ribbon-banner {
-          padding: 8px 26px;
-          margin-bottom: 14px;
+          padding: 7px 24px;
+          margin-bottom: 12px;
         }
 
         .core-message {
-          font-size: clamp(1.06rem, 4.6vw, 1.32rem);
+          font-size: clamp(1.02rem, 4.4vw, 1.28rem);
         }
 
         .btn-cta,
@@ -1733,17 +1846,40 @@
           top: -9px;
         }
 
+        .sheet-holly-art {
+          width: 46px;
+          top: -22px;
+          right: 52px;
+        }
+
         .sheet-head {
-          padding: 20px 16px 6px;
+          padding: 18px 14px 6px;
+          gap: 8px;
         }
 
         .seg-btn {
-          padding: 6px 12px;
-          font-size: 0.8rem;
+          padding: 6px 9px;
+          font-size: 0.75rem;
+        }
+
+        .sheet-close {
+          width: 32px;
+          height: 32px;
+          font-size: 0.96rem;
         }
 
         .sheet-body {
-          padding: 12px 16px 14px;
+          padding: 12px 14px 14px;
+        }
+
+        .bento-tile--prize {
+          padding: 14px 16px;
+          gap: 10px;
+        }
+
+        .chibi-prop-img {
+          width: 60px;
+          height: 60px;
         }
 
         .sched-row {
@@ -1766,7 +1902,7 @@
 
       @media (max-height: 680px) and (max-width: 640px) {
         .mobile-diorama {
-          max-height: 17vh;
+          max-height: 15.5vh;
           margin-bottom: 6px;
         }
       }
@@ -1810,83 +1946,68 @@
       <canvas id="snowFrontCanvas" class="snow-canvas-front"></canvas>
     </div>
 
-    <!-- Creative Hanging Holiday Ornament Gift-Tag Navigation (Dangling from Pine Corners!) -->
+    <!-- Luxury Porcelain & Gold-Foil Hanging Holiday Medallions -->
     <nav class="hanging-nav" aria-label="หัวข้อรายละเอียดกิจกรรม">
       <button type="button" class="ornament-hanger ornament-hanger--1" data-open-sheet="overview">
         <span class="ornament-string" aria-hidden="true"></span>
-        <span class="ornament-eyelet" aria-hidden="true"></span>
-        <span class="ornament-tag">
-          <span class="ornament-tag__icon ornament-tag__icon--berry" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3z" />
-            </svg>
+        <span class="ornament-clasp" aria-hidden="true"></span>
+        <span class="ornament-shell">
+          <span class="ornament-tag">
+            <img class="ornament-art" src="img/tag-story.png" alt="" width="52" height="52" aria-hidden="true" />
+            <span class="ornament-tag__title">เนื้อหา</span>
+            <span class="ornament-tag__sub">สร้างนิทาน AI</span>
           </span>
-          <span class="ornament-tag__title">เนื้อหา</span>
-          <span class="ornament-tag__sub">สร้างนิทาน AI</span>
         </span>
       </button>
 
       <button type="button" class="ornament-hanger ornament-hanger--2" data-open-sheet="schedule">
         <span class="ornament-string" aria-hidden="true"></span>
-        <span class="ornament-eyelet" aria-hidden="true"></span>
-        <span class="ornament-tag">
-          <span class="ornament-tag__icon ornament-tag__icon--blue" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="9" />
-              <polyline points="12 7 12 12 15.5 14" />
-            </svg>
+        <span class="ornament-clasp" aria-hidden="true"></span>
+        <span class="ornament-shell">
+          <span class="ornament-tag">
+            <img class="ornament-art" src="img/tag-clock.png" alt="" width="52" height="52" aria-hidden="true" />
+            <span class="ornament-tag__title">ตารางเวลา</span>
+            <span class="ornament-tag__sub">18.30 – 21.30 น.</span>
           </span>
-          <span class="ornament-tag__title">ตารางเวลา</span>
-          <span class="ornament-tag__sub">18.30 – 21.30 น.</span>
         </span>
       </button>
 
       <button type="button" class="ornament-hanger ornament-hanger--3" data-open-sheet="benefits">
         <span class="ornament-string" aria-hidden="true"></span>
-        <span class="ornament-eyelet" aria-hidden="true"></span>
-        <span class="ornament-tag">
-          <span class="ornament-tag__icon ornament-tag__icon--gold" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="8" width="18" height="4" rx="1" />
-              <path d="M12 8v13" />
-              <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" />
-              <path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5" />
-            </svg>
+        <span class="ornament-clasp" aria-hidden="true"></span>
+        <span class="ornament-shell">
+          <span class="ornament-tag">
+            <img class="ornament-art" src="img/tag-ticket.png" alt="" width="52" height="52" aria-hidden="true" />
+            <span class="ornament-tag__title">สิ่งที่ได้</span>
+            <span class="ornament-tag__sub">พอร์ต + สอยดาว</span>
           </span>
-          <span class="ornament-tag__title">สิ่งที่ได้</span>
-          <span class="ornament-tag__sub">พอร์ต + สอยดาว</span>
         </span>
       </button>
 
       <button type="button" class="ornament-hanger ornament-hanger--4" data-open-sheet="vibe">
         <span class="ornament-string" aria-hidden="true"></span>
-        <span class="ornament-eyelet" aria-hidden="true"></span>
-        <span class="ornament-tag">
-          <span class="ornament-tag__icon ornament-tag__icon--violet" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-              <circle cx="9" cy="7" r="4" />
-              <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
-              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-            </svg>
+        <span class="ornament-clasp" aria-hidden="true"></span>
+        <span class="ornament-shell">
+          <span class="ornament-tag">
+            <img class="ornament-art" src="img/tag-bells.png" alt="" width="52" height="52" aria-hidden="true" />
+            <span class="ornament-tag__title">บรรยากาศ</span>
+            <span class="ornament-tag__sub">สนุก จับมือทำ</span>
           </span>
-          <span class="ornament-tag__title">บรรยากาศ</span>
-          <span class="ornament-tag__sub">สนุก จับมือทำ</span>
         </span>
       </button>
     </nav>
 
     <!-- Single-Screen No-Scroll App Shell -->
     <div class="page-shell">
-      <!-- Centered Hamster Hub Brand Only -->
+      <!-- Centered Iconic Hamster Hub Logo ONLY (Expands on Hover to Reveal "Hamster Hub") -->
       <header class="top-brand">
-        <a href="https://www.hamsterhub.co/" class="brand-link" aria-label="กลับหน้าแรก Hamster Hub">
+        <a href="https://www.hamsterhub.co/" class="brand-link" aria-label="Hamster Hub — กลับหน้าแรก">
           <img
             class="brand-logo"
             src="img/logo.png"
             alt="โลโก้ Hamster Hub"
-            width="42"
-            height="42"
+            width="60"
+            height="60"
           />
           <span class="brand-wordmark">Hamster Hub</span>
         </a>
@@ -1894,7 +2015,6 @@
 
       <!-- Editorial Poster Centerpiece Hero -->
       <main class="hero-center" data-depth="0.26">
-        <!-- Pure Editorial Festive Gift Line (No Pill Box!) -->
         <div class="gift-editorial">
           <svg class="gift-flourish" viewBox="0 0 42 16" aria-hidden="true">
             <path d="M2 8 H22" stroke="#D99B26" stroke-width="1.6" stroke-linecap="round" opacity="0.7" />
@@ -1930,14 +2050,12 @@
           />
         </h1>
 
-        <!-- Ref-Image-4-Inspired Chamfered Gold-Trimmed Ribbon Banner -->
         <div class="ribbon-banner">
           <p class="core-message" data-course="coreMessageMain"></p>
         </div>
 
         <div class="hero-actions">
           <span class="btn-cta-wrap">
-            <!-- Continuous Pill-Hugging Snow Drape (Moves Together with Button on Hover!) -->
             <svg
               class="btn-cta-snow-svg"
               viewBox="0 0 220 26"
@@ -1971,12 +2089,24 @@
           </button>
         </div>
 
-        <!-- Mobile-Only Compact 4-Topic Gift Tag Row -->
+        <!-- Mobile-Only 4-Medallion Gift Tag Row -->
         <div class="mobile-topic-tags" role="navigation" aria-label="หมวดหมู่รายละเอียด">
-          <button type="button" class="m-tag-btn" data-open-sheet="overview">เนื้อหา</button>
-          <button type="button" class="m-tag-btn" data-open-sheet="schedule">ตารางเวลา</button>
-          <button type="button" class="m-tag-btn m-tag-btn--gold" data-open-sheet="benefits">สิ่งที่ได้</button>
-          <button type="button" class="m-tag-btn" data-open-sheet="vibe">บรรยากาศ</button>
+          <button type="button" class="m-tag-btn" data-open-sheet="overview">
+            <img src="img/tag-story.png" alt="" width="26" height="26" aria-hidden="true" />
+            <span>เนื้อหา</span>
+          </button>
+          <button type="button" class="m-tag-btn" data-open-sheet="schedule">
+            <img src="img/tag-clock.png" alt="" width="26" height="26" aria-hidden="true" />
+            <span>ตารางเวลา</span>
+          </button>
+          <button type="button" class="m-tag-btn m-tag-btn--gold" data-open-sheet="benefits">
+            <img src="img/tag-ticket.png" alt="" width="26" height="26" aria-hidden="true" />
+            <span>สิ่งที่ได้</span>
+          </button>
+          <button type="button" class="m-tag-btn" data-open-sheet="vibe">
+            <img src="img/tag-bells.png" alt="" width="26" height="26" aria-hidden="true" />
+            <span>บรรยากาศ</span>
+          </button>
         </div>
       </main>
 
@@ -2036,7 +2166,7 @@
       </footer>
     </div>
 
-    <!-- Festive Bespoke-Snow Apple Bento Detail Sheet -->
+    <!-- Festive Watercolor-Chibi Apple Bento Detail Sheet -->
     <div
       id="detailSheet"
       class="sheet-backdrop"
@@ -2063,27 +2193,15 @@
             d="M16 26 C16 11 38 4 94 4 C162 4 214 7 294 6 C380 5 436 3 512 4 C588 5 642 3 696 5 C738 7 752 14 752 26 C752 32 738 33 722 26 C704 18 692 28 666 24 C638 20 618 14 584 22 C552 29 534 17 498 20 C464 23 444 15 408 18 C368 21 344 14 304 17 C264 20 236 14 196 17 C154 20 124 14 88 21 C56 27 42 20 28 26 C20 29 16 29 16 26 Z"
             fill="url(#sheetSnowGrad)"
           />
-          <g transform="translate(658, 4)">
-            <path
-              d="M22 14 C10 10 4 4 2 0 C9 1 16 4 24 10 Z"
-              fill="#4E9E7A"
-              stroke="#2C4A52"
-              stroke-width="1.3"
-              stroke-linejoin="round"
-            />
-            <path
-              d="M26 14 C36 8 44 6 52 5 C46 12 38 16 28 17 Z"
-              fill="#5BB38A"
-              stroke="#2C4A52"
-              stroke-width="1.3"
-              stroke-linejoin="round"
-            />
-            <circle cx="24" cy="14" r="4.2" fill="#DE4552" stroke="#2C4A52" stroke-width="1.2" />
-            <circle cx="30" cy="17" r="3.6" fill="#C92E3C" stroke="#2C4A52" stroke-width="1.2" />
-            <circle cx="19" cy="18" r="3.4" fill="#E95965" stroke="#2C4A52" stroke-width="1.2" />
-            <circle cx="23" cy="12.8" r="1.1" fill="#FFD4D8" />
-          </g>
         </svg>
+        <img
+          class="sheet-holly-art"
+          src="img/art-holly.png"
+          alt=""
+          width="220"
+          height="220"
+          aria-hidden="true"
+        />
 
         <div class="sheet">
           <div class="sheet-head">
@@ -2235,8 +2353,6 @@
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>',
           gift:
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>',
-          award:
-            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M8.5 13l-1.5 8 5-3 5 3-1.5-8"/></svg>',
           play:
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="10 8 16 12 10 16 10 8"/></svg>',
           users:
@@ -2256,77 +2372,6 @@
             '<svg class="tile-snow-rim" viewBox="0 0 280 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H280 V9 C252 14 226 8 192 13 C158 18 136 10 100 16 C68 21 44 12 20 17 C8 19 0 16 0 12 Z" fill="rgba(255,255,255,0.94)"/><path d="M0 12 C8 16 20 17 44 12 C68 12 80 20 100 16 C136 10 158 18 192 13 C226 8 252 14 280 9 V12 C252 17 226 11 192 16 C158 21 136 13 100 19 C68 24 44 15 20 20 C8 22 0 19 0 15 Z" fill="rgba(182,208,248,0.45)"/></svg>',
           leadVibe:
             '<svg class="tile-snow-rim" viewBox="0 0 280 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H280 V13 C262 19 238 18 210 13 C182 8 158 16 124 12 C90 8 66 15 36 11 C18 8 0 12 0 8 Z" fill="rgba(255,255,255,0.94)"/><path d="M0 8 C18 12 36 11 66 15 C90 12 104 10 124 12 C158 16 182 8 210 13 C238 18 262 19 280 13 V16 C262 22 238 21 210 16 C182 11 158 19 124 15 C90 11 66 18 36 14 C18 11 0 15 0 11 Z" fill="rgba(182,208,248,0.45)"/></svg>',
-        };
-
-        const STORYBOOK_ART = {
-          festiveBough: function (side) {
-            return (
-              '<svg class="festive-bough-svg festive-bough-svg--' +
-              side +
-              '" viewBox="0 0 152 140" aria-hidden="true">' +
-              '<g stroke="#28354E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">' +
-              '<path d="M-4 -4 C24 8 66 14 124 6 C108 18 86 24 64 22 C44 26 24 46 18 76 C12 96 6 114 -4 126 Z" fill="#2F7A61"/>' +
-              '<path d="M-2 0 C22 10 54 12 96 8 C84 18 68 20 52 18 C34 26 16 48 10 86 L-2 98 Z" fill="#419376"/>' +
-              '<path d="M12 4 C28 1 44 2 56 8 C46 12 30 12 16 9 Z" fill="#F4F8FF" stroke="#4D688E" stroke-width="1.1"/>' +
-              '<path d="M72 4 C86 2 102 2 114 7 C104 11 88 12 74 9 Z" fill="#F4F8FF" stroke="#4D688E" stroke-width="1.1"/>' +
-              '<path d="M2 42 C10 38 18 44 16 56 C10 58 4 54 2 48 Z" fill="#F4F8FF" stroke="#4D688E" stroke-width="1.1"/>' +
-              '</g>' +
-              '<g>' +
-              '<circle cx="24" cy="22" r="4.2" fill="#FFE694"/><circle cx="24" cy="22" r="8" fill="#FFE694" opacity="0.28"/>' +
-              '<circle cx="72" cy="18" r="3.4" fill="#FFE694"/><circle cx="72" cy="18" r="7" fill="#FFE694" opacity="0.24"/>' +
-              '<circle cx="108" cy="14" r="3.2" fill="#FFE694"/><circle cx="108" cy="14" r="6.5" fill="#FFE694" opacity="0.24"/>' +
-              '<circle cx="12" cy="72" r="3.6" fill="#FFE694"/><circle cx="12" cy="72" r="7" fill="#FFE694" opacity="0.26"/>' +
-              '</g>' +
-              '<g class="svg-pendulum-a">' +
-              '<line x1="54" y1="10" x2="54" y2="54" stroke="#F8D88A" stroke-width="1.6"/>' +
-              '<rect x="49" y="52" width="10" height="6" rx="2" fill="#F3C15A" stroke="#28354E" stroke-width="1.3"/>' +
-              '<circle cx="54" cy="76" r="20" fill="#E34351" stroke="#28354E" stroke-width="1.5"/>' +
-              '<path d="M37 68 Q54 78 71 66" fill="none" stroke="#F8D172" stroke-width="4.5" stroke-linecap="round"/>' +
-              '<path d="M36 82 Q54 92 72 80" fill="none" stroke="#F8D172" stroke-width="4.5" stroke-linecap="round"/>' +
-              '<ellipse cx="47" cy="68" rx="3.2" ry="5.5" transform="rotate(-24 47 68)" fill="#FFFFFF" opacity="0.42"/>' +
-              '</g>' +
-              '<g class="svg-pendulum-b">' +
-              '<line x1="96" y1="6" x2="96" y2="32" stroke="#F8D88A" stroke-width="1.4"/>' +
-              '<rect x="92" y="31" width="8" height="5" rx="1.5" fill="#F3C15A" stroke="#28354E" stroke-width="1.2"/>' +
-              '<circle cx="96" cy="48" r="13" fill="#F4C45B" stroke="#28354E" stroke-width="1.4"/>' +
-              '<path d="M84 46 Q96 52 108 45" fill="none" stroke="#FFF2C2" stroke-width="3" stroke-linecap="round"/>' +
-              '<ellipse cx="91" cy="43" rx="2.2" ry="3.6" transform="rotate(-20 91 43)" fill="#FFFFFF" opacity="0.5"/>' +
-              '</g>' +
-              '</svg>'
-            );
-          },
-          giftTicket:
-            '<svg class="storybook-prop-svg" viewBox="0 0 80 80" aria-hidden="true">' +
-            '<g stroke="#2C3654" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' +
-            '<rect x="40" y="7" width="22" height="28" rx="4" transform="rotate(14 51 21)" fill="#FFE07D"/>' +
-            '<path d="M51 14 L52.8 18.6 L57.5 19.6 L53.4 22.3 L54 27 L50 24.4 L46 27 L46.6 22.3 L42.5 19.6 L47.2 18.6 Z" fill="#FFF8D8" stroke="#C48618" stroke-width="1.1"/>' +
-            '<rect x="14" y="34" width="52" height="36" rx="7" fill="#E85A66"/>' +
-            '<rect x="11" y="27" width="58" height="12" rx="5" fill="#F06B76"/>' +
-            '<rect x="35" y="27" width="10" height="43" fill="#FAD16C"/>' +
-            '<path d="M40 27 C31 15 18 16 21 25 C23 30 33 28 40 27 Z" fill="#FAD16C"/>' +
-            '<path d="M40 27 C49 15 62 16 59 25 C57 30 47 28 40 27 Z" fill="#FAD16C"/>' +
-            '<circle cx="24" cy="50" r="2.2" fill="#FFD0D6" stroke="none"/>' +
-            '<circle cx="29" cy="60" r="2.2" fill="#FFD0D6" stroke="none"/>' +
-            '<circle cx="56" cy="48" r="2.2" fill="#FFD0D6" stroke="none"/>' +
-            '<circle cx="52" cy="61" r="2.2" fill="#FFD0D6" stroke="none"/>' +
-            '</g></svg>',
-          santaHat:
-            '<svg class="storybook-prop-svg" viewBox="0 0 80 80" aria-hidden="true">' +
-            '<g stroke="#2C3654" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' +
-            '<path d="M16 50 C20 22 44 12 62 24 C66 27 68 35 66 42 L58 40 C55 32 48 28 40 30 C32 32 26 40 24 50 Z" fill="#E6525E"/>' +
-            '<path d="M13 48 C13 43 22 41 38 43 C54 45 63 49 62 55 C61 61 50 63 35 61 C20 59 13 54 13 48 Z" fill="#FFFFFF"/>' +
-            '<circle cx="67" cy="44" r="8" fill="#FFFFFF"/>' +
-            '<path d="M27 29 C32 23 40 20 47 21" fill="none" stroke="#FF9BA4" stroke-width="2.4"/>' +
-            '</g></svg>',
-          scheduleOrnament:
-            '<svg class="schedule-ornament-svg" viewBox="0 0 46 58" aria-hidden="true">' +
-            '<line x1="23" y1="0" x2="23" y2="18" stroke="#C89328" stroke-width="1.8"/>' +
-            '<rect x="18" y="17" width="10" height="5" rx="2" fill="#F7C95B" stroke="#2C3654" stroke-width="1.4"/>' +
-            '<circle cx="23" cy="37" r="16" fill="#E34B58" stroke="#2C3654" stroke-width="1.5"/>' +
-            '<path d="M9 32 Q23 39 37 31" fill="none" stroke="#F9D578" stroke-width="3.6" stroke-linecap="round"/>' +
-            '<path d="M9 42 Q23 49 37 41" fill="none" stroke="#F9D578" stroke-width="3.6" stroke-linecap="round"/>' +
-            '<ellipse cx="17" cy="30" rx="2.6" ry="4.4" transform="rotate(-22 17 30)" fill="#FFFFFF" opacity="0.45"/>' +
-            '</svg>',
         };
 
         const detailSheet = document.getElementById('detailSheet');
@@ -2349,8 +2394,10 @@
           return (
             '<div class="bento-overview">' +
             '<div class="bento-tile bento-tile--festive">' +
-            STORYBOOK_ART.festiveBough('left') +
-            STORYBOOK_ART.festiveBough('right') +
+            '<img class="festive-pine-img festive-pine-img--left" src="img/art-pine-corner.png" alt="" aria-hidden="true" />' +
+            '<img class="festive-pine-img festive-pine-img--right" src="img/art-pine-corner.png" alt="" aria-hidden="true" />' +
+            '<img class="festive-bauble-img festive-bauble-img--left" src="img/art-bauble.png" alt="" aria-hidden="true" />' +
+            '<img class="festive-bauble-img festive-bauble-img--right" src="img/art-bauble.png" alt="" aria-hidden="true" />' +
             '<div class="festive-content">' +
             '<span class="festive-kicker">1 สายหลัก ' +
             escapeHtml(COURSE.workMode) +
@@ -2360,9 +2407,7 @@
             '</div>' +
             '<div class="bento-tile bento-tile--half bento-tile--violet">' +
             SNOW_RIMS.tileLeft +
-            '<span class="bento-icon bento-icon--violet">' +
-            ICONS.spark +
-            '</span>' +
+            '<img class="bento-mini-art" src="img/tag-story.png" alt="" aria-hidden="true" />' +
             '<div>' +
             '<span class="bento-kicker bento-kicker--violet">Storytelling</span>' +
             '<h4 class="bento-title">ฝึกจินตนาการและการเล่าเรื่อง</h4>' +
@@ -2370,9 +2415,7 @@
             '</div>' +
             '<div class="bento-tile bento-tile--half bento-tile--berry">' +
             SNOW_RIMS.tileRight +
-            '<span class="bento-icon bento-icon--berry">' +
-            ICONS.award +
-            '</span>' +
+            '<img class="bento-mini-art" src="img/tag-bells.png" alt="" aria-hidden="true" />' +
             '<div>' +
             '<span class="bento-kicker bento-kicker--berry">Showcase</span>' +
             '<h4 class="bento-title">แข่งขันหางานที่เล่าเรื่องได้ดีที่สุด</h4>' +
@@ -2383,7 +2426,7 @@
             '<span class="bento-kicker bento-kicker--gold">Lucky Prize</span>' +
             '<h4 class="bento-title">บัตรสอยดาว ใช้ในกิจกรรมวันปีใหม่</h4>' +
             '</div>' +
-            STORYBOOK_ART.giftTicket +
+            '<img class="chibi-prop-img" src="img/art-gift.png" alt="" aria-hidden="true" />' +
             '</div>' +
             '</div>'
           );
@@ -2420,7 +2463,7 @@
             escapeHtml(COURSE.platform) +
             '</span>' +
             '</div>' +
-            STORYBOOK_ART.scheduleOrnament +
+            '<img class="schedule-bauble-img" src="img/art-bauble.png" alt="" aria-hidden="true" />' +
             '</div>' +
             '<div class="schedule-list">' +
             rows +
@@ -2428,7 +2471,7 @@
           );
         }
 
-        function renderSplitBlocks(kicker, heading, meta, items, snowRimSvg, propSvg) {
+        function renderSplitBlocks(kicker, heading, meta, items, snowRimSvg, artSrc) {
           const rows = items
             .map(
               (item) =>
@@ -2463,7 +2506,9 @@
             '</p>' +
             '</div>' +
             '<div class="apple-lead__prop">' +
-            propSvg +
+            '<img class="chibi-prop-img chibi-prop-img--lead" src="' +
+            escapeHtml(artSrc) +
+            '" alt="" aria-hidden="true" />' +
             '</div>' +
             '</div>' +
             '<div class="soft-stack">' +
@@ -2493,7 +2538,7 @@
               'พื้นฐาน AI พร้อมผลงานจริงใส่พอร์ต',
               CONTENT.benefits,
               SNOW_RIMS.leadBenefits,
-              STORYBOOK_ART.giftTicket
+              'img/art-gift.png'
             );
           } else {
             sheetBody.innerHTML = renderSplitBlocks(
@@ -2502,7 +2547,7 @@
               'เรียนออนไลน์บน ' + COURSE.platform,
               CONTENT.vibe,
               SNOW_RIMS.leadVibe,
-              STORYBOOK_ART.santaHat
+              'img/art-santahat.png'
             );
           }
 
@@ -2553,7 +2598,7 @@
         }
 
         // ====================================================================
-        // Subtle 3D Cinema Camera Rig (Autonomous Drift + Smooth Depth Layers)
+        // Subtle 3D Cinema Camera Rig
         // ====================================================================
         function initCameraRig() {
           if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {

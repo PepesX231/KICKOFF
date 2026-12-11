@@ -18,7 +18,7 @@ Single-file, zero-build, single-screen Christmas landing page for **AI Kickoff**
 
 ## Layouts
 - **Desktop / tablet (wider than 760px):** single-screen no-scroll poster with hanging topic cards that open the detail sheet.
-- **Mobile (760px and below):** separate one-screen, no-scroll layout inside the same `index.html` (`.m-app`): 4 hanging ornament topic cards with the round logo, title, snow scene (trees + hamster + cat, reusing the desktop layers), snow-capped event ticket with holly, and a snow-capped register button. Topic cards open the same detail sheet as a swipe-to-close bottom sheet.
+- **Mobile (760px and below):** separate one-screen, no-scroll layout inside the same `index.html` (`.m-app`), designed for phones with all buttons in the thumb zone: round logo, title, snow scene (trees + hamster + cat, reusing the desktop layers), then a snowbank with the event ticket, a 2x2 grid of snow-capped topic tiles and the register button. Topic tiles open the same detail sheet as a swipe-to-close bottom sheet.
 
 ## Editable Course Data (`const COURSE`)
 All mutable course values (course name, price, dates, time, platform, registration deadline, seats) are centralized in `const COURSE` at the top of the `<script>` tag inside `index.html`.

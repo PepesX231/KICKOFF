@@ -44,9 +44,9 @@
 
     <style>
       /* ======================================================================
-         AI Kickoff — Official Hamster Hub Holiday Landing Page (v24)
-         - Dedicated mobile layout (max-width 760px): scrollable story page,
-           sticky section tabs, inline sections and sticky bottom CTA
+         AI Kickoff — Official Hamster Hub Holiday Landing Page (v25)
+         - Dedicated mobile layout (max-width 760px): one screen, no scroll,
+           topic buttons open the detail bottom sheet
          - Official Hamster Hub fluffy mascot & icon art style (WebP alpha)
          - Seamless unified hanging ornaments with real 2D spring-pendulum physics
          - Visual 3-step illustrated overview + autoplay videos (muted Benefits / audio Vibe)
@@ -2606,8 +2606,9 @@
 
       /* ======================================================================
          Dedicated Mobile Layout (max-width: 760px)
-         Separate scrollable story page: hero, sticky section tabs,
-         inline sections (no popup) and a sticky bottom CTA in the thumb zone.
+         One screen, no scroll (like desktop): logo, title, hero art,
+         event ticket, 4 topic buttons and the register CTA. Topics open
+         the detail sheet as a native-feeling bottom sheet.
          ====================================================================== */
 
       .m-app {
@@ -2617,111 +2618,112 @@
       @media (max-width: 760px) {
         html,
         body {
-          height: auto;
-          min-height: 100%;
-          overflow: visible;
-          overflow-x: clip;
-          background: #f5f7ff;
+          height: 100%;
+          height: 100dvh;
+          overflow: hidden;
         }
 
         .stage-3d,
-        .snow-canvas-front,
         .hanging-nav,
-        .page-shell,
-        .sheet-backdrop {
+        .page-shell {
           display: none !important;
         }
 
         .m-app {
           display: block;
           position: relative;
-          min-height: 100svh;
-          padding-bottom: calc(84px + env(safe-area-inset-bottom));
-          background: #f5f7ff;
+          z-index: 5;
+          height: 100%;
           color: var(--ink-primary);
           -webkit-tap-highlight-color: transparent;
+          background:
+            radial-gradient(ellipse 90% 40% at 50% 30%, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 70%),
+            linear-gradient(180deg, #c2dcff 0%, #d6e6ff 34%, #e4e3ff 66%, #f4f3ff 100%);
         }
 
-        .m-wrap {
+        .m-screen {
+          height: 100%;
           width: 100%;
           max-width: 520px;
           margin: 0 auto;
-        }
-
-        /* ---------- Hero ---------- */
-        .m-hero {
-          position: relative;
-          padding: 14px 16px 18px;
-          text-align: center;
-          background: linear-gradient(
-            180deg,
-            #c2dcff 0%,
-            #d2e3fd 34%,
-            #dde6fb 58%,
-            #eef1fd 82%,
-            #f5f7ff 100%
-          );
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: clamp(5px, 1.5svh, 16px);
+          padding: max(10px, env(safe-area-inset-top)) 16px max(12px, env(safe-area-inset-bottom));
           overflow: hidden;
+          text-align: center;
         }
 
-        .m-hero__in > * {
+        .m-screen > * {
+          flex-shrink: 0;
           animation: heroSlideUp 520ms var(--ease-out) both;
         }
 
-        .m-hero__in > :nth-child(2) {
-          animation-delay: 50ms;
+        .m-screen > :nth-child(2) {
+          animation-delay: 40ms;
         }
-        .m-hero__in > :nth-child(3) {
-          animation-delay: 90ms;
+        .m-screen > :nth-child(3) {
+          animation-delay: 80ms;
         }
-        .m-hero__in > :nth-child(4) {
-          animation-delay: 140ms;
+        .m-screen > :nth-child(4) {
+          animation-delay: 120ms;
         }
-        .m-hero__in > :nth-child(5) {
-          animation-delay: 190ms;
+        .m-screen > :nth-child(5) {
+          animation-delay: 160ms;
         }
-        .m-hero__in > :nth-child(6) {
+        .m-screen > :nth-child(6) {
+          animation-delay: 210ms;
+        }
+        .m-screen > :nth-child(7) {
           animation-delay: 250ms;
+        }
+        .m-screen > :nth-child(8) {
+          animation-delay: 290ms;
         }
 
         .m-logo {
           display: inline-flex;
           align-items: center;
-          gap: 8px;
-          padding: 4px 14px 4px 4px;
+          gap: 7px;
+          padding: 3px 12px 3px 3px;
           border-radius: var(--radius-pill);
           background: rgba(255, 255, 255, 0.82);
-          box-shadow: 0 4px 14px rgba(30, 54, 108, 0.1);
+          box-shadow: 0 3px 12px rgba(30, 54, 108, 0.1);
           color: var(--ink-primary);
           font-family: var(--font-display);
-          font-size: 0.92rem;
+          font-size: 0.82rem;
           font-weight: 700;
           text-decoration: none;
         }
 
         .m-logo img {
-          width: 32px;
-          height: 32px;
+          width: 28px;
+          height: 28px;
           border-radius: 50%;
           display: block;
         }
 
+        /* Gift line kept quiet: small text and tiny flourishes */
         .m-gift {
-          margin: 14px 0 0;
+          margin: 0;
           display: flex;
           align-items: center;
           justify-content: center;
-          gap: 8px;
+          gap: 6px;
           font-family: var(--font-heading);
-          font-size: clamp(0.86rem, 3.9vw, 1rem);
-          font-weight: 700;
-          color: var(--accent-berry);
+          font-size: 0.76rem;
+          font-weight: 600;
+          letter-spacing: 0.01em;
+          color: #b8424f;
         }
 
         .m-gift__fl {
-          width: 26px;
-          height: 10px;
+          width: 18px;
+          height: 7px;
           flex-shrink: 0;
+          opacity: 0.85;
         }
 
         .m-gift__fl--r {
@@ -2729,8 +2731,8 @@
         }
 
         .m-title {
-          margin: 4px auto 0;
-          width: min(92%, 390px);
+          margin: 0;
+          width: min(84%, 360px, 46svh);
         }
 
         .m-title img {
@@ -2741,57 +2743,71 @@
         }
 
         .m-tagline {
-          display: inline-block;
-          margin: 4px auto 0;
-          padding: 7px 20px;
+          margin: -2px 0 0;
+          padding: 6px 18px;
           border-radius: var(--radius-pill);
           background: #ffffff;
           box-shadow:
-            0 4px 0 #c9dafa,
-            0 10px 20px rgba(30, 54, 108, 0.1);
+            0 3px 0 #c9dafa,
+            0 8px 18px rgba(30, 54, 108, 0.1);
           font-family: var(--font-heading);
-          font-size: clamp(1.02rem, 4.8vw, 1.25rem);
+          font-size: clamp(0.98rem, min(4.6vw, 2.5svh), 1.2rem);
           font-weight: 700;
           color: #1b3274;
         }
 
+        /* Hero art shrinks to whatever height is left so everything fits one screen */
         .m-hero-art {
-          position: relative;
-          margin: 8px -16px 0;
+          flex: 0 1 auto;
+          min-height: 0;
+          width: calc(100% + 32px);
+          margin: 0 -16px calc(-1 * clamp(14px, 3svh, 28px));
+          display: flex;
+          align-items: flex-end;
+          justify-content: center;
+          pointer-events: none;
         }
 
         .m-hero-art img {
           display: block;
-          width: 100%;
+          width: auto;
           height: auto;
-          -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
-          mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+          max-width: 100%;
+          max-height: 100%;
+          -webkit-mask-image:
+            linear-gradient(180deg, transparent 0%, #000 20%, #000 80%, transparent 100%),
+            linear-gradient(90deg, transparent 0%, #000 9%, #000 91%, transparent 100%);
+          -webkit-mask-composite: source-in;
+          mask-image:
+            linear-gradient(180deg, transparent 0%, #000 20%, #000 80%, transparent 100%),
+            linear-gradient(90deg, transparent 0%, #000 9%, #000 91%, transparent 100%);
+          mask-composite: intersect;
           user-select: none;
           -webkit-user-drag: none;
         }
 
-        /* Event info ticket overlapping the snowy bottom of the hero art */
+        /* Event ticket */
         .m-ticket {
           position: relative;
           z-index: 2;
-          margin: -34px 0 0;
+          width: 100%;
           display: grid;
           grid-template-columns: repeat(2, minmax(0, 1fr));
-          padding: 4px;
-          border-radius: 22px;
+          padding: 3px;
+          border-radius: 20px;
           background: #ffffff;
           box-shadow:
             0 4px 0 #d3e0fa,
-            0 16px 30px rgba(28, 50, 104, 0.12);
+            0 14px 28px rgba(28, 50, 104, 0.12);
           text-align: left;
         }
 
         .m-ticket__cell {
           display: flex;
           align-items: center;
-          gap: 10px;
+          gap: 9px;
           min-width: 0;
-          padding: 10px;
+          padding: clamp(6px, 1.1svh, 10px) 10px;
         }
 
         .m-ticket__cell:nth-child(odd) {
@@ -2803,19 +2819,19 @@
         }
 
         .m-ticket__ic {
-          width: 34px;
-          height: 34px;
+          width: 30px;
+          height: 30px;
           flex-shrink: 0;
           display: grid;
           place-items: center;
-          border-radius: 11px;
+          border-radius: 10px;
           background: var(--accent-blue-tint);
           color: var(--accent-blue);
         }
 
         .m-ticket__ic svg {
-          width: 18px;
-          height: 18px;
+          width: 16px;
+          height: 16px;
         }
 
         .m-ticket__ic--violet {
@@ -2834,684 +2850,60 @@
 
         .m-ticket__k {
           display: block;
-          font-size: 0.72rem;
+          font-size: 0.68rem;
           font-weight: 600;
           color: var(--ink-muted);
-          line-height: 1.3;
+          line-height: 1.25;
         }
 
         .m-ticket__v {
           display: block;
           font-family: var(--font-heading);
-          font-size: 0.94rem;
+          font-size: 0.9rem;
           font-weight: 700;
           color: var(--ink-primary);
           line-height: 1.3;
           white-space: nowrap;
-          overflow: hidden;
-          text-overflow: ellipsis;
         }
 
         .m-ticket__v--free {
           color: var(--accent-berry);
         }
 
-        /* ---------- Sticky Section Tabs ---------- */
-        .m-tabs {
-          position: sticky;
-          top: 0;
-          z-index: 30;
-          padding: 8px 12px;
-          background: rgba(245, 247, 255, 0.88);
-          -webkit-backdrop-filter: blur(14px) saturate(160%);
-          backdrop-filter: blur(14px) saturate(160%);
-          transition: box-shadow 200ms ease;
-        }
-
-        .m-tabs.is-stuck {
-          box-shadow: 0 6px 18px rgba(28, 50, 104, 0.1);
-        }
-
-        .m-tabs__track {
-          position: relative;
+        /* 4 topic buttons (open the bottom sheet) */
+        .m-topics {
+          width: 100%;
           display: grid;
           grid-template-columns: repeat(4, minmax(0, 1fr));
-          padding: 4px;
-          border-radius: var(--radius-pill);
-          background: #ffffff;
-          box-shadow:
-            inset 0 0 0 1.5px #dbe5fb,
-            0 4px 12px rgba(28, 50, 104, 0.06);
+          gap: 8px;
         }
 
-        .m-tabs__ind {
-          position: absolute;
-          top: 4px;
-          bottom: 4px;
-          left: 4px;
-          width: calc((100% - 8px) / 4);
-          border-radius: var(--radius-pill);
-          background: linear-gradient(180deg, #ec4b5a 0%, #c92e3d 100%);
-          box-shadow: 0 4px 10px rgba(176, 32, 46, 0.26);
-          transform: translate3d(calc(var(--i, 0) * 100%), 0, 0);
-          transition:
-            transform 340ms var(--ease-out),
-            background-color 200ms ease;
-        }
-
-        .m-tabs__track[data-active='schedule'] .m-tabs__ind {
-          background: linear-gradient(180deg, #4b7bea 0%, #2651b5 100%);
-          box-shadow: 0 4px 10px rgba(38, 81, 181, 0.28);
-        }
-
-        .m-tabs__track[data-active='benefits'] .m-tabs__ind {
-          background: linear-gradient(180deg, #f1ae32 0%, #cf7f0b 100%);
-          box-shadow: 0 4px 10px rgba(201, 119, 9, 0.28);
-        }
-
-        .m-tabs__track[data-active='vibe'] .m-tabs__ind {
-          background: linear-gradient(180deg, #8b78ea 0%, #5f4bb6 100%);
-          box-shadow: 0 4px 10px rgba(95, 75, 182, 0.28);
-        }
-
-        .m-tab {
-          position: relative;
-          z-index: 1;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          min-height: 40px;
-          border-radius: var(--radius-pill);
-          font-family: var(--font-heading);
-          font-size: 0.86rem;
-          font-weight: 700;
-          color: var(--ink-secondary);
-          text-decoration: none;
-          white-space: nowrap;
-          transition: color 200ms ease;
-        }
-
-        .m-tab.is-active {
-          color: #ffffff;
-        }
-
-        .m-tab:focus-visible {
-          outline: 3px solid var(--accent-blue);
-          outline-offset: 2px;
-        }
-
-        /* ---------- Sections ---------- */
-        .m-main {
-          padding: 4px 16px 8px;
-        }
-
-        .m-sec {
-          --sec-accent: var(--accent-berry);
-          scroll-margin-top: 66px;
-          padding: 22px 0 10px;
-        }
-
-        .m-sec--schedule {
-          --sec-accent: var(--accent-blue);
-        }
-
-        .m-sec--benefits {
-          --sec-accent: var(--accent-gold-ink);
-        }
-
-        .m-sec--vibe {
-          --sec-accent: var(--accent-violet);
-        }
-
-        .m-sec + .m-sec {
-          margin-top: 10px;
-          border-top: 1.5px dashed #dbe4f7;
-        }
-
-        .m-sec__head {
-          display: flex;
-          align-items: center;
-          gap: 12px;
-          margin-bottom: 14px;
-        }
-
-        .m-sec__icon {
-          width: 54px;
-          height: 54px;
-          flex-shrink: 0;
-          display: block;
-          filter: drop-shadow(0 6px 10px rgba(24, 44, 92, 0.14));
-        }
-
-        .m-sec__kicker {
-          margin: 0;
-          font-family: var(--font-heading);
-          font-size: 0.8rem;
-          font-weight: 700;
-          color: var(--sec-accent);
-        }
-
-        .m-sec__title {
-          margin: 1px 0 0;
-          font-family: var(--font-heading);
-          font-size: clamp(1.16rem, 5.3vw, 1.4rem);
-          font-weight: 700;
-          line-height: 1.28;
-          color: var(--ink-primary);
-          text-wrap: balance;
-        }
-
-        .m-sec__sub {
-          margin: 3px 0 0;
-          font-size: 0.86rem;
-          color: var(--ink-muted);
-        }
-
-        .m-pills {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 6px;
-          margin: -2px 0 14px;
-        }
-
-        .m-pill {
-          padding: 5px 12px;
-          border-radius: var(--radius-pill);
-          background: var(--accent-blue-tint);
-          color: var(--accent-blue-deep);
-          font-family: var(--font-heading);
-          font-size: 0.78rem;
-          font-weight: 700;
-        }
-
-        .m-pill--berry {
-          background: var(--accent-berry-tint);
-          color: var(--accent-berry-deep);
-        }
-
-        .m-pill--violet {
-          background: var(--accent-violet-tint);
-          color: var(--accent-violet-deep);
-        }
-
-        /* 3-step swipe carousel */
-        .m-steps {
-          display: grid;
-          grid-auto-flow: column;
-          grid-auto-columns: 78%;
-          gap: 12px;
-          margin: 0 -16px;
-          padding: 4px 16px 12px;
-          overflow-x: auto;
-          scroll-snap-type: x mandatory;
-          scroll-padding: 0 16px;
-          overscroll-behavior-x: contain;
-          scrollbar-width: none;
-        }
-
-        .m-steps::-webkit-scrollbar {
-          display: none;
-        }
-
-        .m-step {
-          --step-accent: var(--accent-blue);
-          --step-lip: #cfdcf8;
-          --step-tint: #eaf2ff;
-          scroll-snap-align: start;
-          margin: 0;
-          border-radius: 22px;
-          background: #ffffff;
-          overflow: hidden;
-          box-shadow:
-            0 4px 0 var(--step-lip),
-            0 12px 24px rgba(28, 50, 104, 0.1);
-        }
-
-        .m-step--violet {
-          --step-accent: var(--accent-violet);
-          --step-lip: #ddd5fb;
-          --step-tint: #f2efff;
-        }
-
-        .m-step--berry {
-          --step-accent: var(--accent-berry);
-          --step-lip: #f6d0d5;
-          --step-tint: #fff0f2;
-        }
-
-        .m-step__media {
-          position: relative;
-          aspect-ratio: 4 / 3;
-          background: var(--step-tint);
-        }
-
-        .m-step__media img {
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-          display: block;
-        }
-
-        .m-step__num {
-          position: absolute;
-          left: 10px;
-          top: 10px;
-          width: 32px;
-          height: 32px;
-          display: grid;
-          place-items: center;
-          border-radius: 50%;
-          background: var(--step-accent);
-          color: #ffffff;
-          font-family: var(--font-display);
-          font-size: 1rem;
-          font-weight: 700;
-          box-shadow:
-            0 0 0 3px #ffffff,
-            0 4px 10px rgba(24, 44, 92, 0.2);
-        }
-
-        .m-step__title {
-          margin: 0;
-          padding: 12px 14px 14px;
-          font-family: var(--font-heading);
-          font-size: 1rem;
-          font-weight: 700;
-          line-height: 1.3;
-        }
-
-        .m-dots {
-          display: flex;
-          justify-content: center;
-          gap: 6px;
-          margin: 2px 0 16px;
-        }
-
-        .m-dots span {
-          width: 7px;
-          height: 7px;
-          border-radius: var(--radius-pill);
-          background: #cfdaf3;
-          transition:
-            width 260ms var(--ease-out),
-            background-color 200ms ease;
-        }
-
-        .m-dots span.is-on {
-          width: 20px;
-          background: var(--accent-berry);
-        }
-
-        .m-prize {
-          display: flex;
-          align-items: center;
-          gap: 12px;
-          padding: 12px 14px 12px 16px;
-          border-radius: 20px;
-          background: linear-gradient(135deg, #fff8e4 0%, #ffefc4 100%);
-          border: 1.5px dashed #e8c46a;
-        }
-
-        .m-prize__txt {
-          flex: 1;
-          min-width: 0;
-        }
-
-        .m-prize__k {
-          display: block;
-          font-family: var(--font-display);
-          font-size: 0.8rem;
-          font-weight: 700;
-          color: var(--accent-gold-ink);
-        }
-
-        .m-prize__t {
-          margin: 2px 0 0;
-          font-family: var(--font-heading);
-          font-size: 1rem;
-          font-weight: 700;
-          line-height: 1.32;
-        }
-
-        .m-prize__art {
-          width: 62px;
-          height: 62px;
-          flex-shrink: 0;
-          object-fit: contain;
-          display: block;
-        }
-
-        /* Schedule timeline */
-        .m-timeline {
-          list-style: none;
-          margin: 0;
-          padding: 2px 0 0;
-        }
-
-        .m-tl {
-          --tl-c: var(--accent-blue);
-          --tl-tint: var(--accent-blue-tint);
-          position: relative;
-          display: grid;
-          grid-template-columns: 22px minmax(0, 1fr);
-          gap: 0 12px;
-          padding-bottom: 12px;
-        }
-
-        .m-tl--violet {
-          --tl-c: var(--accent-violet);
-          --tl-tint: var(--accent-violet-tint);
-        }
-
-        .m-tl--berry {
-          --tl-c: var(--accent-berry);
-          --tl-tint: var(--accent-berry-tint);
-        }
-
-        .m-tl::before {
-          content: '';
-          position: absolute;
-          left: 10px;
-          top: 22px;
-          bottom: -2px;
-          width: 2px;
-          border-radius: 2px;
-          background: #d7e2f8;
-        }
-
-        .m-tl:last-child::before {
-          display: none;
-        }
-
-        .m-tl__dot {
-          position: relative;
-          z-index: 1;
-          width: 22px;
-          height: 22px;
-          margin-top: 12px;
-          border-radius: 50%;
-          background: #ffffff;
-          border: 3.5px solid var(--tl-c);
-        }
-
-        .m-tl__card {
-          padding: 10px 14px 12px;
+        .m-topics .m-tag-btn {
+          min-height: 44px;
+          padding: clamp(5px, 1svh, 9px) 2px clamp(5px, 0.9svh, 8px);
           border-radius: 16px;
-          background: #ffffff;
-          box-shadow:
-            0 2px 0 #e1e9fa,
-            0 6px 14px rgba(28, 50, 104, 0.06);
-        }
-
-        .m-tl__top {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: 8px;
-        }
-
-        .m-tl__time {
-          font-family: var(--font-heading);
-          font-size: 0.96rem;
-          font-weight: 700;
-          font-variant-numeric: tabular-nums;
-          white-space: nowrap;
-        }
-
-        .m-tl__phase {
-          padding: 3px 10px;
-          border-radius: var(--radius-pill);
-          background: var(--tl-tint);
-          color: var(--tl-c);
-          font-family: var(--font-heading);
-          font-size: 0.74rem;
-          font-weight: 700;
-          white-space: nowrap;
-        }
-
-        .m-tl__desc {
-          margin: 4px 0 0;
-          font-size: 0.88rem;
-          line-height: 1.45;
-          color: var(--ink-secondary);
-        }
-
-        /* Video cards */
-        .m-video {
-          position: relative;
-          overflow: hidden;
-          border-radius: 22px;
-          background: #0d1222;
-          box-shadow: 0 14px 30px rgba(20, 32, 70, 0.22);
-        }
-
-        .m-video--tall {
-          width: min(66%, 280px);
-          aspect-ratio: 9 / 16;
-          margin: 0 auto 16px;
-        }
-
-        .m-video--wide {
-          width: 100%;
-          aspect-ratio: 1280 / 710;
-          margin: 0 0 14px;
-        }
-
-        .m-vid {
-          width: 100%;
-          height: 100%;
-          display: block;
-          object-fit: cover;
-        }
-
-        .m-video__badge {
-          position: absolute;
-          left: 10px;
-          top: 10px;
-          padding: 4px 10px;
-          border-radius: var(--radius-pill);
-          background: rgba(255, 247, 223, 0.95);
-          color: var(--accent-gold-ink);
-          font-family: var(--font-heading);
-          font-size: 0.72rem;
-          font-weight: 700;
-          pointer-events: none;
-        }
-
-        .m-video__play {
-          position: absolute;
-          inset: 0;
-          margin: auto;
-          width: 58px;
-          height: 58px;
-          display: grid;
-          place-items: center;
-          border-radius: 50%;
-          background: rgba(255, 255, 255, 0.92);
-          color: var(--ink-primary);
-          box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-          opacity: 0;
-          transform: scale(0.9);
-          transition:
-            opacity 200ms ease,
-            transform 220ms var(--ease-out);
-          pointer-events: none;
-        }
-
-        .m-video__play svg {
-          width: 24px;
-          height: 24px;
-          margin-left: 3px;
-        }
-
-        .m-video.is-paused .m-video__play {
-          opacity: 1;
-          transform: scale(1);
-        }
-
-        .m-sound {
-          position: absolute;
-          right: 10px;
-          bottom: 10px;
-          display: inline-flex;
-          align-items: center;
-          gap: 6px;
-          min-height: 38px;
-          padding: 0 14px 0 12px;
-          border: 0;
-          border-radius: var(--radius-pill);
-          background: rgba(13, 18, 34, 0.66);
-          color: #ffffff;
-          font-family: var(--font-heading);
-          font-size: 0.8rem;
-          font-weight: 700;
-          cursor: pointer;
-          -webkit-backdrop-filter: blur(8px);
-          backdrop-filter: blur(8px);
-          transition:
-            transform 130ms var(--ease-out),
-            background-color 200ms ease;
-        }
-
-        .m-sound:active {
-          transform: scale(0.95);
-        }
-
-        .m-sound svg {
-          width: 16px;
-          height: 16px;
-        }
-
-        .m-sound .m-sound__on {
-          display: none;
-        }
-
-        .m-sound.is-on {
-          background: rgba(255, 255, 255, 0.9);
-          color: var(--ink-primary);
-        }
-
-        .m-sound.is-on .m-sound__on {
-          display: block;
-        }
-
-        .m-sound.is-on .m-sound__off {
-          display: none;
-        }
-
-        .m-chips {
-          list-style: none;
-          margin: 0;
-          padding: 0;
-          display: grid;
-          gap: 8px;
-        }
-
-        .m-chip {
-          display: flex;
-          align-items: center;
-          gap: 12px;
-          padding: 9px 14px 9px 10px;
-          border-radius: 16px;
-          background: #ffffff;
-          box-shadow:
-            0 2px 0 #e1e9fa,
-            0 6px 14px rgba(28, 50, 104, 0.06);
-          font-family: var(--font-heading);
-          font-size: 0.93rem;
-          font-weight: 600;
-          line-height: 1.35;
-        }
-
-        .m-chip img {
-          width: 42px;
-          height: 42px;
-          flex-shrink: 0;
-          object-fit: contain;
-          display: block;
-        }
-
-        .m-chip--gold {
-          background: linear-gradient(135deg, #fff8e4 0%, #fff0cc 100%);
-          box-shadow: 0 2px 0 #f2dca4;
-        }
-
-        .m-foot {
-          padding: 28px 16px 12px;
-          text-align: center;
-        }
-
-        .m-foot__brand {
-          display: inline-flex;
-          align-items: center;
-          gap: 8px;
-          font-family: var(--font-display);
-          font-size: 0.95rem;
-          font-weight: 700;
-          color: var(--ink-secondary);
-        }
-
-        .m-foot__brand img {
-          width: 28px;
-          height: 28px;
-          border-radius: 50%;
-        }
-
-        /* ---------- Sticky Bottom CTA (Thumb Zone) ---------- */
-        .m-cta-bar {
-          position: fixed;
-          left: 0;
-          right: 0;
-          bottom: 0;
-          z-index: 40;
-          display: flex;
-          align-items: center;
-          gap: 12px;
-          padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
-          background: rgba(255, 255, 255, 0.92);
-          -webkit-backdrop-filter: blur(16px) saturate(170%);
-          backdrop-filter: blur(16px) saturate(170%);
-          border-top: 1px solid rgba(214, 226, 250, 0.9);
-          box-shadow: 0 -8px 24px rgba(28, 50, 104, 0.1);
-          animation: mBarIn 460ms var(--ease-out) 260ms both;
-        }
-
-        .m-cta-bar__info {
-          display: flex;
-          flex-direction: column;
-          min-width: 0;
-          line-height: 1.15;
-        }
-
-        .m-cta-bar__date {
-          font-family: var(--font-heading);
-          font-size: 0.98rem;
-          font-weight: 700;
-          color: var(--ink-primary);
-          white-space: nowrap;
-        }
-
-        .m-cta-bar__when {
-          margin-top: 2px;
           font-size: 0.76rem;
-          font-weight: 600;
-          color: var(--ink-muted);
-          white-space: nowrap;
         }
 
+        .m-topics .m-tag-btn__icon {
+          width: clamp(28px, 5svh, 40px);
+          height: clamp(28px, 5svh, 40px);
+        }
+
+        /* Register CTA */
         .m-cta {
-          flex: 1;
+          width: 100%;
           display: inline-flex;
           align-items: center;
           justify-content: center;
           gap: 8px;
-          min-height: 50px;
-          padding: 0 18px;
+          min-height: clamp(46px, 7svh, 54px);
+          margin-bottom: 4px;
           border-radius: var(--radius-pill);
           background: linear-gradient(180deg, #ec4b5a 0%, #c92e3d 100%);
           color: #ffffff;
           font-family: var(--font-heading);
-          font-size: 1.02rem;
+          font-size: 1.04rem;
           font-weight: 700;
           text-decoration: none;
           white-space: nowrap;
@@ -3541,83 +2933,183 @@
           outline-offset: 3px;
         }
 
-        /* Scroll reveal (only when JS is running) */
-        .m-js .m-reveal {
-          opacity: 0;
-          transform: translate3d(0, 14px, 0);
-          transition:
-            opacity 420ms ease-out,
-            transform 520ms var(--ease-out);
-        }
-
-        .m-js .m-reveal.is-in {
-          opacity: 1;
-          transform: none;
-        }
-
-        @media (max-width: 380px) {
+        @media (max-width: 370px) {
           .m-ticket__cell {
-            gap: 8px;
-            padding: 9px 8px;
+            gap: 7px;
+            padding-inline: 7px;
           }
 
           .m-ticket__ic {
-            width: 28px;
-            height: 28px;
-            border-radius: 9px;
-          }
-
-          .m-ticket__ic svg {
-            width: 16px;
-            height: 16px;
+            width: 26px;
+            height: 26px;
           }
 
           .m-ticket__v {
-            font-size: 0.86rem;
-            white-space: normal;
+            font-size: 0.82rem;
+          }
+
+          .m-topics {
+            gap: 6px;
+          }
+
+          .m-topics .m-tag-btn {
+            font-size: 0.7rem;
           }
         }
 
-        @media (max-height: 640px) {
-          .m-title {
-            width: min(80%, 330px);
-          }
-
-          .m-hero-art {
-            height: 200px;
-          }
-
-          .m-hero-art img {
-            height: 100%;
-            object-fit: cover;
-            object-position: center 72%;
+        @media (max-height: 580px) {
+          .m-logo {
+            display: none;
           }
         }
-      }
 
-      @keyframes mBarIn {
-        from {
+        @media (max-height: 480px) {
+          html,
+          body {
+            height: auto;
+            overflow-y: auto;
+          }
+
+          .m-app {
+            height: auto;
+            min-height: 100dvh;
+          }
+
+          .m-screen {
+            height: auto;
+          }
+        }
+
+        /* ---------- Detail sheet becomes a bottom sheet ---------- */
+        .sheet-backdrop {
+          align-items: flex-end;
+          padding: 0;
+          backdrop-filter: blur(6px);
+          -webkit-backdrop-filter: blur(6px);
+        }
+
+        .sheet-wrap {
+          width: 100%;
+          max-height: 90svh;
+          opacity: 1;
           transform: translate3d(0, 100%, 0);
+          transition: transform 220ms var(--ease-out);
         }
-        to {
+
+        .sheet-backdrop.is-open .sheet-wrap {
+          opacity: 1;
           transform: translate3d(0, 0, 0);
+          transition: transform 420ms var(--ease-drawer);
+        }
+
+        .sheet-wrap.is-dragging {
+          transition: none !important;
+        }
+
+        .sheet {
+          max-height: 90svh;
+          border-radius: 26px 26px 0 0;
+          box-shadow: 0 -16px 40px rgba(18, 30, 62, 0.22);
+        }
+
+        .sheet-wrap::before {
+          content: '';
+          position: absolute;
+          top: 7px;
+          left: 50%;
+          z-index: 7;
+          width: 40px;
+          height: 5px;
+          margin-left: -20px;
+          border-radius: 99px;
+          background: rgba(22, 34, 68, 0.18);
+        }
+
+        .sheet-snow-cornice {
+          display: none;
+        }
+
+        .sheet-holly-art {
+          top: -18px;
+          right: 18px;
+          width: 44px;
+        }
+
+        .sheet-head {
+          padding: 22px 14px 6px;
+          touch-action: none;
+        }
+
+        .sheet-body {
+          padding: 10px 14px 14px;
+          overscroll-behavior: contain;
+        }
+
+        .sheet-foot {
+          padding: 10px 14px calc(12px + env(safe-area-inset-bottom));
+        }
+
+        /* Benefits tab: video and points side by side so all fit without scrolling */
+        .benefits-showcase {
+          grid-template-columns: 40% minmax(0, 1fr);
+          gap: 12px;
+          align-items: start;
+        }
+
+        .benefits-stage {
+          width: 100%;
+          height: auto;
+          margin: 0;
+          border-radius: 16px;
+        }
+
+        .benefits-panel {
+          gap: 7px;
+        }
+
+        .benefits-panel__head {
+          align-items: flex-start;
+          text-align: left;
+          gap: 3px;
+        }
+
+        .benefits-panel__kicker {
+          font-size: 0.68rem;
+          padding: 2px 8px;
+        }
+
+        .benefits-panel__title {
+          font-size: 1rem;
+        }
+
+        .benefits-list {
+          gap: 6px;
+        }
+
+        .benefits-list .point-chip {
+          gap: 7px;
+          padding: 6px 8px;
+          border-radius: 12px;
+        }
+
+        .benefits-list .point-chip__icon {
+          width: 30px;
+          height: 30px;
+        }
+
+        .benefits-list .point-chip__title {
+          font-size: 0.78rem;
+          line-height: 1.3;
         }
       }
 
       @media (max-width: 760px) and (prefers-reduced-motion: reduce) {
-        .m-hero__in > *,
-        .m-cta-bar {
+        .m-screen > * {
           animation: none;
         }
 
-        .m-js .m-reveal {
-          opacity: 1;
-          transform: none;
-          transition: none;
-        }
-
-        .m-tabs__ind,
-        .m-dots span {
+        .sheet-wrap,
+        .sheet-backdrop.is-open .sheet-wrap {
           transition: none;
         }
       }
@@ -3626,242 +3118,101 @@
   <body>
     <!-- ==================================================================
          Dedicated Mobile Layout (shown only at max-width: 760px)
+         One screen, no scroll. Topics open the detail bottom sheet.
          ================================================================== -->
     <div class="m-app" id="mApp">
-      <section class="m-hero" id="m-home">
-        <div class="m-wrap m-hero__in">
-          <a href="https://www.hamsterhub.co/" class="m-logo" aria-label="Hamster Hub — กลับหน้าแรก">
-            <img src="img/logo.png?v=14" alt="" width="32" height="32" />
-            <span>Hamster Hub</span>
-          </a>
+      <div class="m-screen">
+        <a href="https://www.hamsterhub.co/" class="m-logo" aria-label="Hamster Hub — กลับหน้าแรก">
+          <img src="img/logo.png?v=14" alt="" width="28" height="28" />
+          <span>Hamster Hub</span>
+        </a>
 
-          <p class="m-gift">
-            <svg class="m-gift__fl" viewBox="0 0 42 16" aria-hidden="true">
-              <path d="M2 8 H22" stroke="#D99B26" stroke-width="1.6" stroke-linecap="round" opacity="0.7" />
-              <path d="M32 1 L34.2 5.8 L39 8 L34.2 10.2 L32 15 L29.8 10.2 L25 8 L29.8 5.8 Z" fill="#F7C95B" stroke="#B57B14" stroke-width="1.1" stroke-linejoin="round" />
-            </svg>
-            <span data-course="coreMessageGift"></span>
-            <svg class="m-gift__fl m-gift__fl--r" viewBox="0 0 42 16" aria-hidden="true">
-              <path d="M2 8 H22" stroke="#D99B26" stroke-width="1.6" stroke-linecap="round" opacity="0.7" />
-              <path d="M32 1 L34.2 5.8 L39 8 L34.2 10.2 L32 15 L29.8 10.2 L25 8 L29.8 5.8 Z" fill="#F7C95B" stroke="#B57B14" stroke-width="1.1" stroke-linejoin="round" />
-            </svg>
-          </p>
+        <p class="m-gift">
+          <svg class="m-gift__fl" viewBox="0 0 42 16" aria-hidden="true">
+            <path d="M2 8 H22" stroke="#D99B26" stroke-width="1.6" stroke-linecap="round" opacity="0.7" />
+            <path d="M32 1 L34.2 5.8 L39 8 L34.2 10.2 L32 15 L29.8 10.2 L25 8 L29.8 5.8 Z" fill="#F7C95B" stroke="#B57B14" stroke-width="1.1" stroke-linejoin="round" />
+          </svg>
+          <span data-course="coreMessageGift"></span>
+          <svg class="m-gift__fl m-gift__fl--r" viewBox="0 0 42 16" aria-hidden="true">
+            <path d="M2 8 H22" stroke="#D99B26" stroke-width="1.6" stroke-linecap="round" opacity="0.7" />
+            <path d="M32 1 L34.2 5.8 L39 8 L34.2 10.2 L32 15 L29.8 10.2 L25 8 L29.8 5.8 Z" fill="#F7C95B" stroke="#B57B14" stroke-width="1.1" stroke-linejoin="round" />
+          </svg>
+        </p>
 
-          <h1 class="m-title">
-            <img src="img/title-aikickoff.webp" alt="AI Kickoff" width="920" height="268" />
-          </h1>
+        <h1 class="m-title">
+          <img src="img/title-aikickoff.webp" alt="AI Kickoff" width="920" height="268" />
+        </h1>
 
-          <p class="m-tagline" data-course="coreMessageMain"></p>
+        <p class="m-tagline" data-course="coreMessageMain"></p>
 
-          <div class="m-hero-art">
-            <img
-              src="img/m-hero.webp"
-              alt="แฮมสเตอร์กับแมวของ Hamster Hub นั่งสร้างนิทานด้วย AI กลางหิมะ"
-              width="960"
-              height="586"
-              fetchpriority="high"
-            />
+        <div class="m-hero-art">
+          <img
+            src="img/m-hero.webp"
+            alt="แฮมสเตอร์กับแมวของ Hamster Hub นั่งสร้างนิทานด้วย AI กลางหิมะ"
+            width="960"
+            height="586"
+            fetchpriority="high"
+          />
+        </div>
+
+        <div class="m-ticket" role="group" aria-label="ข้อมูลกิจกรรม">
+          <div class="m-ticket__cell">
+            <span class="m-ticket__ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3" /><path d="M3.5 10h17M8 3v4M16 3v4" /></svg>
+            </span>
+            <span class="m-ticket__txt">
+              <span class="m-ticket__k">วันที่</span>
+              <span class="m-ticket__v" data-course="dateShort"></span>
+            </span>
           </div>
-
-          <div class="m-ticket" role="group" aria-label="ข้อมูลกิจกรรม">
-            <div class="m-ticket__cell">
-              <span class="m-ticket__ic" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3" /><path d="M3.5 10h17M8 3v4M16 3v4" /></svg>
-              </span>
-              <span class="m-ticket__txt">
-                <span class="m-ticket__k">วันที่</span>
-                <span class="m-ticket__v" data-course="dateShort"></span>
-              </span>
-            </div>
-            <div class="m-ticket__cell">
-              <span class="m-ticket__ic m-ticket__ic--violet" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></svg>
-              </span>
-              <span class="m-ticket__txt">
-                <span class="m-ticket__k">เวลา</span>
-                <span class="m-ticket__v" data-course="time"></span>
-              </span>
-            </div>
-            <div class="m-ticket__cell">
-              <span class="m-ticket__ic" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="2.5" /><path d="M8.5 20h7M12 16.5V20" /></svg>
-              </span>
-              <span class="m-ticket__txt">
-                <span class="m-ticket__k">สถานที่</span>
-                <span class="m-ticket__v" data-course="platform"></span>
-              </span>
-            </div>
-            <div class="m-ticket__cell">
-              <span class="m-ticket__ic m-ticket__ic--berry" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8.5" width="17" height="4" rx="1" /><path d="M5 12.5V20h14v-7.5M12 8.5V20M12 8.5C10.5 5.5 7 5 7 7.3c0 1.5 2.5 1.2 5 1.2zM12 8.5c1.5-3 5-3.5 5-1.2 0 1.5-2.5 1.2-5 1.2z" /></svg>
-              </span>
-              <span class="m-ticket__txt">
-                <span class="m-ticket__k" data-course="statusText">ค่าเข้าร่วม</span>
-                <span class="m-ticket__v m-ticket__v--free" data-course="priceDisplay"></span>
-              </span>
-            </div>
+          <div class="m-ticket__cell">
+            <span class="m-ticket__ic m-ticket__ic--violet" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></svg>
+            </span>
+            <span class="m-ticket__txt">
+              <span class="m-ticket__k">เวลา</span>
+              <span class="m-ticket__v" data-course="time"></span>
+            </span>
+          </div>
+          <div class="m-ticket__cell">
+            <span class="m-ticket__ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="2.5" /><path d="M8.5 20h7M12 16.5V20" /></svg>
+            </span>
+            <span class="m-ticket__txt">
+              <span class="m-ticket__k">สถานที่</span>
+              <span class="m-ticket__v" data-course="platform"></span>
+            </span>
+          </div>
+          <div class="m-ticket__cell">
+            <span class="m-ticket__ic m-ticket__ic--berry" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8.5" width="17" height="4" rx="1" /><path d="M5 12.5V20h14v-7.5M12 8.5V20M12 8.5C10.5 5.5 7 5 7 7.3c0 1.5 2.5 1.2 5 1.2zM12 8.5c1.5-3 5-3.5 5-1.2 0 1.5-2.5 1.2-5 1.2z" /></svg>
+            </span>
+            <span class="m-ticket__txt">
+              <span class="m-ticket__k" data-course="statusText">ค่าเข้าร่วม</span>
+              <span class="m-ticket__v m-ticket__v--free" data-course="priceDisplay"></span>
+            </span>
           </div>
         </div>
-      </section>
 
-      <nav class="m-tabs" aria-label="หัวข้อกิจกรรม">
-        <div class="m-wrap">
-          <div class="m-tabs__track" data-active="overview">
-            <span class="m-tabs__ind" aria-hidden="true"></span>
-            <a href="#overview" class="m-tab is-active" data-m-tab="overview" aria-current="true">เนื้อหา</a>
-            <a href="#schedule" class="m-tab" data-m-tab="schedule">ตารางเวลา</a>
-            <a href="#benefits" class="m-tab" data-m-tab="benefits">สิ่งที่ได้</a>
-            <a href="#vibe" class="m-tab" data-m-tab="vibe">บรรยากาศ</a>
-          </div>
-        </div>
-      </nav>
+        <nav class="m-topics" aria-label="หัวข้อรายละเอียดกิจกรรม">
+          <button type="button" class="m-tag-btn m-tag-btn--berry" data-open-sheet="overview">
+            <span class="m-tag-btn__icon" aria-hidden="true"><img class="m-tag-btn__art" src="img/icon-overview.webp" alt="" width="38" height="38" /></span>
+            <span>เนื้อหา</span>
+          </button>
+          <button type="button" class="m-tag-btn m-tag-btn--blue" data-open-sheet="schedule">
+            <span class="m-tag-btn__icon" aria-hidden="true"><img class="m-tag-btn__art" src="img/icon-schedule.webp" alt="" width="38" height="38" /></span>
+            <span>ตารางเวลา</span>
+          </button>
+          <button type="button" class="m-tag-btn m-tag-btn--gold" data-open-sheet="benefits">
+            <span class="m-tag-btn__icon" aria-hidden="true"><img class="m-tag-btn__art" src="img/icon-benefits.webp" alt="" width="38" height="38" /></span>
+            <span>สิ่งที่ได้</span>
+          </button>
+          <button type="button" class="m-tag-btn m-tag-btn--violet" data-open-sheet="vibe">
+            <span class="m-tag-btn__icon" aria-hidden="true"><img class="m-tag-btn__art" src="img/icon-vibe.webp" alt="" width="38" height="38" /></span>
+            <span>บรรยากาศ</span>
+          </button>
+        </nav>
 
-      <main class="m-main">
-        <div class="m-wrap">
-          <!-- เนื้อหา -->
-          <section class="m-sec m-sec--overview" id="m-overview" data-m-sec="overview" aria-labelledby="mOverviewTitle">
-            <header class="m-sec__head m-reveal">
-              <img class="m-sec__icon" src="img/icon-overview.webp" alt="" width="54" height="54" />
-              <div>
-                <p class="m-sec__kicker">เนื้อหา</p>
-                <h2 class="m-sec__title" id="mOverviewTitle">สร้างนิทานด้วย AI 1 เรื่อง</h2>
-              </div>
-            </header>
-            <div class="m-pills m-reveal">
-              <span class="m-pill" data-course="workMode"></span>
-              <span class="m-pill m-pill--berry">ไม่ต้องมีพื้นฐาน</span>
-              <span class="m-pill m-pill--violet">จบใน 2 ชั่วโมง</span>
-            </div>
-            <div class="m-steps m-reveal" id="mSteps" aria-label="3 ขั้นตอนการสร้างนิทาน">
-              <article class="m-step m-step--blue">
-                <div class="m-step__media">
-                  <img src="img/step-image.webp" alt="สร้างรูปภาพด้วย AI" width="640" height="480" loading="lazy" />
-                  <span class="m-step__num" aria-hidden="true">1</span>
-                </div>
-                <h3 class="m-step__title">สร้างรูปภาพด้วย AI</h3>
-              </article>
-              <article class="m-step m-step--violet">
-                <div class="m-step__media">
-                  <img src="img/step-audio.webp" alt="สร้างเสียงและพากย์เสียง" width="640" height="480" loading="lazy" />
-                  <span class="m-step__num" aria-hidden="true">2</span>
-                </div>
-                <h3 class="m-step__title">สร้างเสียงและพากย์เสียง</h3>
-              </article>
-              <article class="m-step m-step--berry">
-                <div class="m-step__media">
-                  <img src="img/step-story.webp" alt="ได้นิทานของตัวเอง 1 เรื่อง" width="640" height="480" loading="lazy" />
-                  <span class="m-step__num" aria-hidden="true">3</span>
-                </div>
-                <h3 class="m-step__title">ได้นิทานของตัวเอง 1 เรื่อง</h3>
-              </article>
-            </div>
-            <div class="m-dots" id="mDots" aria-hidden="true"><span class="is-on"></span><span></span><span></span></div>
-            <div class="m-prize m-reveal">
-              <div class="m-prize__txt">
-                <span class="m-prize__k">Lucky Prize</span>
-                <p class="m-prize__t">ลุ้นรับบัตรสอยดาว กิจกรรมวันปีใหม่</p>
-              </div>
-              <img class="m-prize__art" src="img/art-gift.webp" alt="" width="62" height="62" loading="lazy" />
-            </div>
-          </section>
-
-          <!-- ตารางเวลา -->
-          <section class="m-sec m-sec--schedule" id="m-schedule" data-m-sec="schedule" aria-labelledby="mScheduleTitle">
-            <header class="m-sec__head m-reveal">
-              <img class="m-sec__icon" src="img/icon-schedule.webp" alt="" width="54" height="54" loading="lazy" />
-              <div>
-                <p class="m-sec__kicker">ตารางเวลา</p>
-                <h2 class="m-sec__title" id="mScheduleTitle" data-course="dateThai"></h2>
-                <p class="m-sec__sub">เปิด Check-in 18.30 น. บน Discord</p>
-              </div>
-            </header>
-            <ol class="m-timeline" id="mTimeline"></ol>
-          </section>
-
-          <!-- สิ่งที่ได้ -->
-          <section class="m-sec m-sec--benefits" id="m-benefits" data-m-sec="benefits" aria-labelledby="mBenefitsTitle">
-            <header class="m-sec__head m-reveal">
-              <img class="m-sec__icon" src="img/icon-benefits.webp" alt="" width="54" height="54" loading="lazy" />
-              <div>
-                <p class="m-sec__kicker">สิ่งที่ได้</p>
-                <h2 class="m-sec__title" id="mBenefitsTitle">พื้นฐาน AI และผลงาน</h2>
-              </div>
-            </header>
-            <div class="m-video m-video--tall m-reveal is-paused">
-              <video
-                class="m-vid"
-                src="vid/benefits.mp4"
-                poster="img/benefits-poster.jpg"
-                muted
-                loop
-                playsinline
-                preload="metadata"
-                aria-label="ตัวอย่างผลงานนิทานที่สร้างด้วย AI"
-              ></video>
-              <span class="m-video__badge">ตัวอย่างผลงานจริง</span>
-              <span class="m-video__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 5v14l12-7z" fill="currentColor" /></svg></span>
-              <button type="button" class="m-sound" aria-pressed="false">
-                <svg class="m-sound__off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" /><path d="M22 9l-6 6M16 9l6 6" /></svg>
-                <svg class="m-sound__on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" /><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14" /></svg>
-                <span>เปิดเสียง</span>
-              </button>
-            </div>
-            <ul class="m-chips">
-              <li class="m-chip m-reveal"><img src="img/chip-ai.webp" alt="" width="42" height="42" loading="lazy" />พื้นฐานการใช้ AI ตั้งแต่เริ่มต้น</li>
-              <li class="m-chip m-reveal"><img src="img/chip-media.webp" alt="" width="42" height="42" loading="lazy" />วิธีใช้ AI สร้างสื่อเหมือนในโซเชียล</li>
-              <li class="m-chip m-reveal"><img src="img/chip-portfolio.webp" alt="" width="42" height="42" loading="lazy" />ได้ผลงานจริง นำไปใส่พอร์ตได้</li>
-              <li class="m-chip m-chip--gold m-reveal"><img src="img/icon-benefits.webp" alt="" width="42" height="42" loading="lazy" />ลุ้นรับบัตรสอยดาว กิจกรรมวันปีใหม่</li>
-            </ul>
-          </section>
-
-          <!-- บรรยากาศ -->
-          <section class="m-sec m-sec--vibe" id="m-vibe" data-m-sec="vibe" aria-labelledby="mVibeTitle">
-            <header class="m-sec__head m-reveal">
-              <img class="m-sec__icon" src="img/icon-vibe.webp" alt="" width="54" height="54" loading="lazy" />
-              <div>
-                <p class="m-sec__kicker">บรรยากาศ</p>
-                <h2 class="m-sec__title" id="mVibeTitle">เรียนสนุกบน Discord</h2>
-              </div>
-            </header>
-            <div class="m-video m-video--wide m-reveal is-paused">
-              <video
-                class="m-vid"
-                src="vid/vibe.mp4"
-                poster="img/vibe-poster.jpg"
-                muted
-                loop
-                playsinline
-                preload="none"
-                aria-label="คลิปบรรยากาศการเรียนจริงผ่าน Discord ของ Hamster Hub"
-              ></video>
-              <span class="m-video__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 5v14l12-7z" fill="currentColor" /></svg></span>
-              <button type="button" class="m-sound" aria-pressed="false">
-                <svg class="m-sound__off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" /><path d="M22 9l-6 6M16 9l6 6" /></svg>
-                <svg class="m-sound__on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" /><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14" /></svg>
-                <span>เปิดเสียง</span>
-              </button>
-            </div>
-            <ul class="m-chips">
-              <li class="m-chip m-reveal"><img src="img/chip-game.webp" alt="" width="42" height="42" loading="lazy" />เรียนสนุกผ่านเกม พี่ๆ ใจดี จับมือทำ</li>
-              <li class="m-chip m-reveal"><img src="img/chip-friends.webp" alt="" width="42" height="42" loading="lazy" />สภาพแวดล้อมดี เรียนไปพร้อมเพื่อน</li>
-              <li class="m-chip m-reveal"><img src="img/chip-laptop.webp" alt="" width="42" height="42" loading="lazy" />เรียนออนไลน์ผ่าน Discord งานเดี่ยว</li>
-            </ul>
-          </section>
-        </div>
-      </main>
-
-      <footer class="m-foot">
-        <span class="m-foot__brand">
-          <img src="img/logo.png?v=14" alt="" width="28" height="28" loading="lazy" />
-          Hamster Hub
-        </span>
-      </footer>
-
-      <div class="m-cta-bar">
-        <div class="m-cta-bar__info">
-          <span class="m-cta-bar__date" data-course="dateShort"></span>
-          <span class="m-cta-bar__when" data-course="time"></span>
-        </div>
         <a href="https://www.hamsterhub.co/kickoff" class="m-cta">
           <span>สมัครเข้าร่วมฟรี</span>
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -3870,6 +3221,7 @@
         </a>
       </div>
     </div>
+
     <!-- Smooth Multi-Layer Parallax Winter Stage (Streak-Free Sky + Nested Forest) -->
     <div class="stage-3d" aria-hidden="true">
       <!-- Plane 0: Silky Streak-Free Pastel Winter Sky + Delicate Stars -->
@@ -4833,7 +4185,7 @@
         const MOBILE_MQ = window.matchMedia('(max-width: 760px)');
 
         const initialHash = window.location.hash.replace(/^#/, '');
-        if (VALID_TABS.includes(initialHash) && !MOBILE_MQ.matches) {
+        if (VALID_TABS.includes(initialHash)) {
           openSheet(initialHash);
         }
 
@@ -5071,7 +4423,7 @@
           }
 
           function render(now) {
-            if (!document.hidden && window.innerWidth > 760) {
+            if (!document.hidden) {
               const dt = lastTime ? Math.min(2.4, Math.max(0.25, (now - lastTime) / 16.667)) : 1;
               lastTime = now;
               drawPlane(bCtx, backFlakes, dt);
@@ -5258,7 +4610,7 @@
 
             clearWave();
             const isMobile = window.innerWidth <= 960;
-            const targets = isMobile ? mobileTags : desktopTags;
+            const targets = isMobile ? mobileTags.filter((el) => el.offsetParent !== null) : desktopTags;
             const delays = isMobile ? [0, 130, 245, 345] : [0, 210, 400, 570];
             const holdMs = isMobile ? 540 : 680;
 
@@ -5302,279 +4654,64 @@
         }
 
         // ====================================================================
-        // Dedicated Mobile Layout: sticky tabs + scroll-spy, swipe steps,
-        // in-view muted autoplay videos with sound toggle, scroll reveal
+        // Mobile: swipe the bottom sheet down to close (velocity-aware)
         // ====================================================================
         function initMobileApp() {
-          const app = document.getElementById('mApp');
-          if (!app) return;
+          const wrap = detailSheet ? detailSheet.querySelector('.sheet-wrap') : null;
+          const handleZone = detailSheet ? detailSheet.querySelector('.sheet-head') : null;
+          if (!wrap || !handleZone) return;
 
-          const prefersReduced =
-            window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          const ORDER = ['overview', 'schedule', 'benefits', 'vibe'];
-          app.classList.add('m-js');
+          let startY = 0;
+          let startT = 0;
+          let dragY = 0;
+          let dragging = false;
+          let pointerId = null;
 
-          function safePlay(video) {
-            const p = video.play();
-            if (p && typeof p.catch === 'function') p.catch(() => {});
-          }
-
-          // Schedule timeline from the same CONTENT data as the desktop sheet
-          const timeline = document.getElementById('mTimeline');
-          if (timeline) {
-            timeline.innerHTML = CONTENT.schedule
-              .map(
-                (slot) =>
-                  '<li class="m-tl m-tl--' +
-                  escapeHtml(slot.tone) +
-                  ' m-reveal">' +
-                  '<span class="m-tl__dot" aria-hidden="true"></span>' +
-                  '<div class="m-tl__card"><div class="m-tl__top">' +
-                  '<span class="m-tl__time">' +
-                  escapeHtml(slot.time) +
-                  '</span><span class="m-tl__phase">' +
-                  escapeHtml(slot.phase) +
-                  '</span></div><p class="m-tl__desc">' +
-                  escapeHtml(slot.desc) +
-                  '</p></div></li>'
-              )
-              .join('');
-          }
-
-          // ---------- Sticky tabs + scroll-spy ----------
-          const tabsNav = app.querySelector('.m-tabs');
-          const track = app.querySelector('.m-tabs__track');
-          const tabs = Array.from(app.querySelectorAll('.m-tab'));
-          const sections = Array.from(app.querySelectorAll('[data-m-sec]'));
-          let activeKey = 'overview';
-          let lockUntil = 0;
-
-          function setActive(key) {
-            if (!track || key === activeKey) return;
-            activeKey = key;
-            track.style.setProperty('--i', String(Math.max(0, ORDER.indexOf(key))));
-            track.dataset.active = key;
-            tabs.forEach((tab) => {
-              const on = tab.dataset.mTab === key;
-              tab.classList.toggle('is-active', on);
-              if (on) tab.setAttribute('aria-current', 'true');
-              else tab.removeAttribute('aria-current');
-            });
-          }
-
-          function scrollToSection(key, smooth) {
-            const sec = document.getElementById('m-' + key);
-            if (!sec) return;
-            setActive(key);
-            lockUntil = performance.now() + 1000;
-            sec.scrollIntoView({ behavior: smooth && !prefersReduced ? 'smooth' : 'auto', block: 'start' });
-          }
-
-          tabs.forEach((tab) => {
-            tab.addEventListener('click', (event) => {
-              event.preventDefault();
-              scrollToSection(tab.dataset.mTab, true);
-            });
-          });
-
-          let spyQueued = false;
-          function runSpy() {
-            spyQueued = false;
-            if (!MOBILE_MQ.matches || !tabsNav) return;
-            const navRect = tabsNav.getBoundingClientRect();
-            tabsNav.classList.toggle('is-stuck', navRect.top <= 0.5);
-            if (performance.now() < lockUntil) return;
-            const line = navRect.bottom + window.innerHeight * 0.28;
-            let current = ORDER[0];
-            sections.forEach((sec) => {
-              if (sec.getBoundingClientRect().top <= line) current = sec.dataset.mSec;
-            });
-            setActive(current);
-          }
-
-          window.addEventListener(
-            'scroll',
-            () => {
-              if (!spyQueued) {
-                spyQueued = true;
-                requestAnimationFrame(runSpy);
-              }
-            },
-            { passive: true }
-          );
-          window.addEventListener('scrollend', () => {
-            lockUntil = 0;
-            runSpy();
-          });
-
-          // ---------- Swipe steps dots ----------
-          const steps = document.getElementById('mSteps');
-          const dots = Array.from(app.querySelectorAll('#mDots span'));
-          if (steps && dots.length) {
-            let dotQueued = false;
-            steps.addEventListener(
-              'scroll',
-              () => {
-                if (dotQueued) return;
-                dotQueued = true;
-                requestAnimationFrame(() => {
-                  dotQueued = false;
-                  const base = steps.getBoundingClientRect().left + 16;
-                  let best = 0;
-                  let bestDist = Infinity;
-                  Array.from(steps.children).forEach((card, idx) => {
-                    const dist = Math.abs(card.getBoundingClientRect().left - base);
-                    if (dist < bestDist) {
-                      bestDist = dist;
-                      best = idx;
-                    }
-                  });
-                  dots.forEach((dot, idx) => dot.classList.toggle('is-on', idx === best));
-                });
-              },
-              { passive: true }
-            );
-          }
-
-          // ---------- Videos: muted autoplay in view + sound toggle ----------
-          const videoCards = Array.from(app.querySelectorAll('.m-video'));
-          videoCards.forEach((card) => {
-            const video = card.querySelector('video');
-            const soundBtn = card.querySelector('.m-sound');
-            if (!video) return;
-            card._userPaused = false;
-            video.muted = true;
-
-            function syncUi() {
-              card.classList.toggle('is-paused', video.paused);
-              if (soundBtn) {
-                const on = !video.muted;
-                soundBtn.classList.toggle('is-on', on);
-                soundBtn.setAttribute('aria-pressed', String(on));
-                const label = soundBtn.querySelector('span');
-                if (label) label.textContent = on ? 'ปิดเสียง' : 'เปิดเสียง';
-              }
+          handleZone.addEventListener('pointerdown', (event) => {
+            if (!MOBILE_MQ.matches || detailSheet.hidden) return;
+            if (event.target.closest('button')) return;
+            if (dragging) return;
+            dragging = true;
+            pointerId = event.pointerId;
+            startY = event.clientY;
+            startT = performance.now();
+            dragY = 0;
+            wrap.classList.add('is-dragging');
+            try {
+              handleZone.setPointerCapture(pointerId);
+            } catch (err) {
+              // ignore capture errors
             }
-
-            video.addEventListener('play', syncUi);
-            video.addEventListener('pause', syncUi);
-            video.addEventListener('volumechange', syncUi);
-
-            if (soundBtn) {
-              soundBtn.addEventListener('click', (event) => {
-                event.stopPropagation();
-                if (video.muted) {
-                  videoCards.forEach((other) => {
-                    const ov = other.querySelector('video');
-                    if (ov && ov !== video) ov.muted = true;
-                  });
-                  video.muted = false;
-                  video.volume = 1;
-                  card._userPaused = false;
-                  safePlay(video);
-                } else {
-                  video.muted = true;
-                }
-              });
-            }
-
-            video.addEventListener('click', () => {
-              if (video.paused) {
-                card._userPaused = false;
-                safePlay(video);
-              } else {
-                card._userPaused = true;
-                video.pause();
-              }
-            });
-
-            syncUi();
           });
 
-          function pauseAllMobileVideos() {
-            videoCards.forEach((card) => {
-              const v = card.querySelector('video');
-              if (v && !v.paused) v.pause();
-            });
-          }
-
-          if ('IntersectionObserver' in window) {
-            const preloadIo = new IntersectionObserver(
-              (entries) => {
-                entries.forEach((entry) => {
-                  if (!entry.isIntersecting) return;
-                  const v = entry.target.querySelector('video');
-                  if (v && v.preload !== 'auto') v.preload = 'auto';
-                  preloadIo.unobserve(entry.target);
-                });
-              },
-              { rootMargin: '500px 0px' }
-            );
-
-            const playIo = new IntersectionObserver(
-              (entries) => {
-                entries.forEach((entry) => {
-                  const card = entry.target;
-                  const v = card.querySelector('video');
-                  if (!v) return;
-                  const visible = entry.isIntersecting && entry.intersectionRatio >= 0.55;
-                  if (visible && MOBILE_MQ.matches && !card._userPaused && !document.hidden) {
-                    safePlay(v);
-                  } else if (!visible && !v.paused) {
-                    v.pause();
-                  }
-                });
-              },
-              { threshold: [0, 0.55, 0.85] }
-            );
-
-            videoCards.forEach((card) => {
-              preloadIo.observe(card);
-              playIo.observe(card);
-            });
-
-            // Scroll reveal (once)
-            const revealEls = Array.from(app.querySelectorAll('.m-reveal'));
-            if (prefersReduced) {
-              revealEls.forEach((el) => el.classList.add('is-in'));
-            } else {
-              const revealIo = new IntersectionObserver(
-                (entries) => {
-                  entries.forEach((entry) => {
-                    if (!entry.isIntersecting) return;
-                    entry.target.classList.add('is-in');
-                    revealIo.unobserve(entry.target);
-                  });
-                },
-                { rootMargin: '0px 0px -8% 0px', threshold: 0.12 }
-              );
-              revealEls.forEach((el) => revealIo.observe(el));
-            }
-          } else {
-            app.querySelectorAll('.m-reveal').forEach((el) => el.classList.add('is-in'));
-          }
-
-          document.addEventListener('visibilitychange', () => {
-            if (document.hidden) pauseAllMobileVideos();
+          handleZone.addEventListener('pointermove', (event) => {
+            if (!dragging || event.pointerId !== pointerId) return;
+            const dy = event.clientY - startY;
+            // Free movement downward, heavy friction upward
+            dragY = dy > 0 ? dy : dy * 0.18;
+            wrap.style.transform = 'translate3d(0,' + dragY.toFixed(1) + 'px,0)';
           });
 
-          function onLayoutChange(event) {
-            if (event.matches) {
+          function endDrag(event) {
+            if (!dragging || (event && event.pointerId !== pointerId)) return;
+            dragging = false;
+            wrap.classList.remove('is-dragging');
+            const elapsed = Math.max(1, performance.now() - startT);
+            const velocity = dragY / elapsed;
+            if (dragY > 110 || (dragY > 24 && velocity > 0.5)) {
+              wrap.style.transform = 'translate3d(0,100%,0)';
               closeSheet();
+              window.setTimeout(() => {
+                wrap.style.transform = '';
+              }, 260);
             } else {
-              pauseAllMobileVideos();
+              wrap.style.transform = '';
             }
-          }
-          if (typeof MOBILE_MQ.addEventListener === 'function') {
-            MOBILE_MQ.addEventListener('change', onLayoutChange);
-          } else if (typeof MOBILE_MQ.addListener === 'function') {
-            MOBILE_MQ.addListener(onLayoutChange);
+            dragY = 0;
           }
 
-          // Deep link (#overview, #schedule, #benefits, #vibe) on mobile
-          if (MOBILE_MQ.matches && ORDER.includes(initialHash)) {
-            requestAnimationFrame(() => scrollToSection(initialHash, false));
-          }
+          handleZone.addEventListener('pointerup', endDrag);
+          handleZone.addEventListener('pointercancel', endDrag);
         }
 
         initMobileApp();

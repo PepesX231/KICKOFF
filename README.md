@@ -8,7 +8,6 @@ Single-file, zero-build, single-screen Christmas landing page for **AI Kickoff**
 - `img/title-aikickoff.webp` — Bespoke snow-capped festive hand-lettered `AI Kickoff` display logotype.
 - `img/icon-*.webp` — Official Hamster Hub fluffy illustrated navigation icons (`icon-overview`, `icon-schedule`, `icon-benefits`, `icon-vibe`).
 - `img/chip-*.webp` — Official Hamster Hub fluffy illustrated modal highlight chip icons (`chip-ai`, `chip-media`, `chip-portfolio`, `chip-game`, `chip-friends`, `chip-laptop`).
-- `img/m-hero.webp` — Mobile-only hero illustration (hamster + cat together in the snow).
 - `img/step-*.webp` — 3-step illustrated story creation visual flow (`step-image`, `step-audio`, `step-story`) for the `เนื้อหา` tab.
 - `img/art-*.webp` — Festive modal accents (`art-gift.webp`, `art-bauble.webp`, `art-holly.webp`).
 - `img/logo.png` & `img/favicon.png` — Official Hamster Hub mascot logo and browser tab icon.
@@ -19,7 +18,7 @@ Single-file, zero-build, single-screen Christmas landing page for **AI Kickoff**
 
 ## Layouts
 - **Desktop / tablet (wider than 760px):** single-screen no-scroll poster with hanging topic cards that open the detail sheet.
-- **Mobile (760px and below):** separate one-screen, no-scroll layout inside the same `index.html` (`.m-app`): logo, title, hero art, event ticket, 4 topic buttons and the register button. Topic buttons open the same detail sheet as a swipe-to-close bottom sheet.
+- **Mobile (760px and below):** separate one-screen, no-scroll layout inside the same `index.html` (`.m-app`): 4 hanging ornament topic cards with the round logo, title, snow scene (trees + hamster + cat, reusing the desktop layers), snow-capped event ticket with holly, and a snow-capped register button. Topic cards open the same detail sheet as a swipe-to-close bottom sheet.
 
 ## Editable Course Data (`const COURSE`)
 All mutable course values (course name, price, dates, time, platform, registration deadline, seats) are centralized in `const COURSE` at the top of the `<script>` tag inside `index.html`.

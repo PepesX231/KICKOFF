@@ -8,6 +8,7 @@ Single-file, zero-build, single-screen Christmas landing page for **AI Kickoff**
 - `img/title-aikickoff.webp` — Bespoke snow-capped festive hand-lettered `AI Kickoff` display logotype.
 - `img/icon-*.webp` — Official Hamster Hub fluffy illustrated navigation icons (`icon-overview`, `icon-schedule`, `icon-benefits`, `icon-vibe`).
 - `img/chip-*.webp` — Official Hamster Hub fluffy illustrated modal highlight chip icons (`chip-ai`, `chip-media`, `chip-portfolio`, `chip-game`, `chip-friends`, `chip-laptop`).
+- `img/m-hero.webp` — Mobile-only hero illustration (hamster + cat together in the snow).
 - `img/step-*.webp` — 3-step illustrated story creation visual flow (`step-image`, `step-audio`, `step-story`) for the `เนื้อหา` tab.
 - `img/art-*.webp` — Festive modal accents (`art-gift.webp`, `art-bauble.webp`, `art-holly.webp`).
 - `img/logo.png` & `img/favicon.png` — Official Hamster Hub mascot logo and browser tab icon.
@@ -15,6 +16,10 @@ Single-file, zero-build, single-screen Christmas landing page for **AI Kickoff**
 - `img/benefits-poster.jpg` & `img/vibe-poster.jpg` — Poster preview frames for the example AI story and Discord classroom videos.
 - `vid/benefits.mp4` — Compressed vertical 9:16 real AI-created story showcase video (`สิ่งที่ได้` tab, autoplays muted on open).
 - `vid/vibe.mp4` — Compressed `1280×710` H.264/AAC (`faststart`) real Hamster Hub Discord classroom highlight clip (`บรรยากาศ` tab, autoplays with audio on open).
+
+## Layouts
+- **Desktop / tablet (wider than 760px):** single-screen no-scroll poster with hanging topic cards that open the detail sheet.
+- **Mobile (760px and below):** separate scrollable layout inside the same `index.html` (`.m-app`): hero, sticky section tabs, inline sections (เนื้อหา / ตารางเวลา / สิ่งที่ได้ / บรรยากาศ), muted in-view autoplay videos with a sound button, and a sticky bottom register bar.
 
 ## Editable Course Data (`const COURSE`)
 All mutable course values (course name, price, dates, time, platform, registration deadline, seats) are centralized in `const COURSE` at the top of the `<script>` tag inside `index.html`.

@@ -49,10 +49,10 @@
 
     <style>
       /* ======================================================================
-         AI Kickoff — Official Hamster Hub Holiday Landing Page (v33)
+         AI Kickoff — Official Hamster Hub Holiday Landing Page (v34)
          - Star Pass card rendered in real-time WebGL (Three.js + GSAP, lazy CDN):
-           metal slab, iridescent face, pop-out official art layers, 3D logo coin,
-           bloom, spark burst; CSS 3D card below is the fallback
+           metal slab, iridescent face, custom soidao & friends sprites, 3D logo coin,
+           Hamster Hub orange matte-grain backdrop, bloom, spark burst; CSS 3D fallback
          - CSS fallback card: solid gold slab (front, back, edge), spins in from
            deep space, gold light burst, layered depth portal, holo foil,
            idle orbit + spring tilt, Hamster Hub logo medallion
@@ -3533,10 +3533,9 @@
         inset: 0;
         pointer-events: none;
         background:
-          radial-gradient(ellipse 70% 52% at 50% 40%, rgba(204, 146, 44, 0.42) 0%, rgba(120, 80, 20, 0.16) 42%, rgba(7, 6, 11, 0) 72%),
-          radial-gradient(ellipse 60% 38% at 15% 100%, rgba(160, 108, 32, 0.22) 0%, rgba(7, 6, 11, 0) 70%),
-          radial-gradient(ellipse 50% 34% at 92% 6%, rgba(120, 84, 200, 0.18) 0%, rgba(7, 6, 11, 0) 70%),
-          linear-gradient(180deg, #0d0b11 0%, #07060b 100%);
+          radial-gradient(ellipse 68% 72% at 6% 58%, rgba(245, 130, 32, 0.52) 0%, rgba(212, 94, 18, 0.28) 38%, rgba(92, 38, 10, 0.1) 62%, rgba(11, 10, 13, 0) 80%),
+          radial-gradient(ellipse 52% 46% at 14% 92%, rgba(232, 114, 24, 0.34) 0%, rgba(120, 50, 12, 0.12) 48%, rgba(11, 10, 13, 0) 76%),
+          linear-gradient(125deg, #151113 0%, #0d0b0f 48%, #0a090d 100%);
       }
 
       .star-fx-canvas {
@@ -6948,23 +6947,81 @@
       }
 
       function paintBackground() {
+        const W = 512;
+        const H = 1024;
         const c = document.createElement('canvas');
-        c.width = 512;
-        c.height = 1024;
+        c.width = W;
+        c.height = H;
         const x = c.getContext('2d');
-        x.fillStyle = '#07060b';
-        x.fillRect(0, 0, 512, 1024);
-        const g = x.createRadialGradient(256, 430, 10, 256, 430, 620);
-        g.addColorStop(0, 'rgba(150, 100, 34, 0.55)');
-        g.addColorStop(0.45, 'rgba(70, 44, 20, 0.35)');
-        g.addColorStop(1, 'rgba(7, 6, 11, 0)');
-        x.fillStyle = g;
-        x.fillRect(0, 0, 512, 1024);
-        const v = x.createRadialGradient(470, 40, 0, 470, 40, 420);
-        v.addColorStop(0, 'rgba(110, 70, 200, 0.28)');
-        v.addColorStop(1, 'rgba(110, 70, 200, 0)');
-        x.fillStyle = v;
-        x.fillRect(0, 0, 512, 1024);
+
+        // Deep matte charcoal base (right side stays dark and clean)
+        const base = x.createLinearGradient(0, 0, W, H);
+        base.addColorStop(0, '#141114');
+        base.addColorStop(0.5, '#0d0b0f');
+        base.addColorStop(1, '#09080c');
+        x.fillStyle = base;
+        x.fillRect(0, 0, W, H);
+
+        // Soft asymmetric Hamster Hub Orange glow rising along the left side
+        x.save();
+        x.scale(0.82, 1.38);
+        const g1 = x.createRadialGradient(42, 430, 8, 42, 430, 440);
+        g1.addColorStop(0, 'rgba(246, 134, 34, 0.62)');
+        g1.addColorStop(0.32, 'rgba(214, 96, 20, 0.36)');
+        g1.addColorStop(0.62, 'rgba(116, 48, 12, 0.14)');
+        g1.addColorStop(1, 'rgba(11, 10, 13, 0)');
+        x.fillStyle = g1;
+        x.fillRect(0, 0, W / 0.82, H / 1.38);
+        x.restore();
+
+        // Warm lower-left ember wash for elongated vertical falloff
+        const g2 = x.createRadialGradient(78, 860, 0, 78, 860, 390);
+        g2.addColorStop(0, 'rgba(235, 116, 24, 0.38)');
+        g2.addColorStop(0.45, 'rgba(138, 58, 14, 0.16)');
+        g2.addColorStop(1, 'rgba(11, 10, 13, 0)');
+        x.fillStyle = g2;
+        x.fillRect(0, 0, W, H);
+
+        // Subtle fine matte film grain matching dark editorial backdrop
+        const img = x.getImageData(0, 0, W, H);
+        const d = img.data;
+        let seed = 1337;
+        for (let i = 0; i < d.length; i += 4) {
+          seed = (seed * 1664525 + 1013904223) >>> 0;
+          const n = ((seed >>> 24) / 255 - 0.5) * 14;
+          d[i] = Math.max(0, Math.min(255, d[i] + n));
+          d[i + 1] = Math.max(0, Math.min(255, d[i + 1] + n));
+          d[i + 2] = Math.max(0, Math.min(255, d[i + 2] + n));
+        }
+        x.putImageData(img, 0, 0);
+
+        // Sparse tiny twinkling 4-point stars & dust glints
+        const rnd = () => {
+          seed = (seed * 1664525 + 1013904223) >>> 0;
+          return (seed >>> 8) / 16777216;
+        };
+        for (let i = 0; i < 42; i++) {
+          const sx = rnd() * W;
+          const sy = rnd() * H;
+          const alpha = 0.22 + rnd() * 0.58;
+          const big = i < 12;
+          x.fillStyle = `rgba(255, 232, 198, ${alpha.toFixed(2)})`;
+          if (big) {
+            const r = 3.2 + rnd() * 3.8;
+            x.beginPath();
+            x.moveTo(sx, sy - r);
+            x.quadraticCurveTo(sx, sy, sx + r, sy);
+            x.quadraticCurveTo(sx, sy, sx, sy + r);
+            x.quadraticCurveTo(sx, sy, sx - r, sy);
+            x.quadraticCurveTo(sx, sy, sx, sy - r);
+            x.fill();
+          } else {
+            const rad = 0.7 + rnd() * 1.1;
+            x.beginPath();
+            x.arc(sx, sy, rad, 0, Math.PI * 2);
+            x.fill();
+          }
+        }
         return c;
       }
 
@@ -7000,8 +7057,8 @@
 
         const [logoImg, hamsterTex, catTex, treeLTex, treeRTex] = await Promise.all([
           loadImg('img/logo.png?v=14'),
-          loadTex('img/layer-hamster-left.webp'),
-          loadTex('img/layer-cat-right.webp'),
+          loadTex('img/star-hamster-pole.webp'),
+          loadTex('img/star-cat-friends.webp'),
           loadTex('img/layer-trees-left.webp'),
           loadTex('img/layer-trees-right.webp'),
         ]);
@@ -7036,8 +7093,8 @@
         const key = new THREE.DirectionalLight(0xfff0d6, 2.2);
         key.position.set(3, 5, 6);
         scene.add(key);
-        const rim = new THREE.PointLight(0x9a6bff, 40, 30);
-        rim.position.set(-4, 3, -2);
+        const rim = new THREE.PointLight(0xff8a2b, 44, 30);
+        rim.position.set(-4.5, 1.5, -1.5);
         scene.add(rim);
         const shine = new THREE.PointLight(0xffffff, 0, 14);
         shine.position.set(-5, 1, 2.6);
@@ -7162,10 +7219,10 @@
           layers.push(m);
           return m;
         };
-        addLayer(treeLTex, 1.5, 1.64, -0.98, -0.12, 0.12, 0.92);
-        addLayer(treeRTex, 1.45, 1.62, 0.98, -0.12, 0.12, 0.92);
-        addLayer(hamsterTex, 1.62, 1.46, -0.6, -0.3, 0.26, 1);
-        addLayer(catTex, 1.62, 1.46, 0.62, -0.28, 0.32, 1);
+        addLayer(treeLTex, 1.44, 1.58, -1.0, -0.14, 0.11, 0.86);
+        addLayer(treeRTex, 1.4, 1.56, 1.0, -0.14, 0.11, 0.86);
+        addLayer(hamsterTex, 1.55, 1.98, -0.68, -0.06, 0.26, 1);
+        addLayer(catTex, 1.55, 1.72, 0.64, -0.2, 0.32, 1);
 
         // 3D logo coin floating above the card face
         const coinTex = canvasTex(paintCoinFace(logoImg));

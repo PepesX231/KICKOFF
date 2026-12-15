@@ -5,6 +5,7 @@ Single-file, zero-build, single-screen Christmas landing page for **AI Kickoff**
 ## Structure
 - `index.html` — Complete self-contained single-screen Christmas landing page (HTML + inline `<style>` + inline `<script>`).
 - `img/layer-*.webp` — Multi-layer parallax winter pine forest and official Hamster Hub mascot artwork (transparent WebP).
+- `img/star-*.webp` — Custom 3D Star Pass pop-out sprites (`star-hamster-pole.webp` soidao hamster + `star-cat-friends.webp` cat holding lucky ticket with cheering friends).
 - `img/title-aikickoff.webp` — Bespoke snow-capped festive hand-lettered `AI Kickoff` display logotype.
 - `img/icon-*.webp` — Official Hamster Hub fluffy illustrated navigation icons (`icon-overview`, `icon-schedule`, `icon-benefits`, `icon-vibe`).
 - `img/chip-*.webp` — Official Hamster Hub fluffy illustrated modal highlight chip icons (`chip-ai`, `chip-media`, `chip-portfolio`, `chip-game`, `chip-friends`, `chip-laptop`).

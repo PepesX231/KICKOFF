@@ -44,9 +44,10 @@
 
     <style>
       /* ======================================================================
-         AI Kickoff — Official Hamster Hub Holiday Landing Page (v28)
-         - Interactive Holographic 3D Lucky Star Ticket modal (invite 10 friends
-           mission) with damped spring tilt & official Hamster Hub badge
+         AI Kickoff — Official Hamster Hub Holiday Landing Page (v29)
+         - Interactive Holographic 3D Lucky Star Ticket modal with Tarot-Fan
+           deck unfurl, luminous halo shockwave, golden stardust burst canvas,
+           sweeping ribbon banner & damped spring tilt + Hamster Hub badge
          - Dedicated mobile layout (max-width 760px): one screen, no scroll,
            round logo, snow scene with mascots, snow-capped ticket, 2x2 topic
            tiles + CTA in the thumb zone; topics open the detail bottom sheet
@@ -3509,7 +3510,17 @@
         transition: opacity 260ms var(--ease-out);
       }
 
+      .star-fx-canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 1;
+      }
+
       .star-close {
+        z-index: 5;
         position: absolute;
         top: max(18px, env(safe-area-inset-top));
         right: 18px;
@@ -3540,11 +3551,13 @@
       }
 
       .star-stage {
+        position: relative;
+        z-index: 3;
         perspective: 1100px;
         display: grid;
         place-items: center;
         opacity: 0;
-        transform: translate3d(0, 22px, 0) scale(0.92) rotateY(-12deg);
+        transform: translate3d(0, 26px, 0) scale(0.9);
         transition:
           transform 220ms var(--ease-out),
           opacity 200ms var(--ease-out);
@@ -3552,14 +3565,179 @@
 
       .star-modal.is-open .star-stage {
         opacity: 1;
-        transform: translate3d(0, 0, 0) scale(1) rotateY(0deg);
+        transform: translate3d(0, 0, 0) scale(1);
         transition:
-          transform 440ms var(--ease-out),
-          opacity 320ms var(--ease-out);
+          transform 460ms var(--ease-out),
+          opacity 300ms var(--ease-out);
+      }
+
+      /* Rotating warm gold-violet radial rays behind the tarot fan */
+      .star-rays {
+        position: absolute;
+        width: min(115vw, 520px);
+        height: min(115vw, 520px);
+        border-radius: 50%;
+        background: repeating-conic-gradient(
+          from 0deg,
+          rgba(255, 224, 130, 0.14) 0deg 8deg,
+          rgba(255, 224, 130, 0) 8deg 24deg
+        );
+        -webkit-mask-image: radial-gradient(circle, #000 18%, transparent 68%);
+        mask-image: radial-gradient(circle, #000 18%, transparent 68%);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 420ms var(--ease-out);
+      }
+
+      .star-modal.is-open .star-rays {
+        opacity: 1;
+        animation: starRaysSpin 36s linear infinite;
+      }
+
+      /* Expanding white-gold halo shockwave ring on reveal (AE Tarot Alert style) */
+      .star-halo-ring {
+        position: absolute;
+        width: min(74vw, 290px);
+        height: min(74vw, 290px);
+        border-radius: 50%;
+        border: 3px solid rgba(255, 238, 178, 0.92);
+        box-shadow:
+          0 0 28px rgba(255, 214, 102, 0.85),
+          0 0 60px rgba(176, 122, 255, 0.65),
+          inset 0 0 24px rgba(255, 234, 170, 0.55);
+        opacity: 0;
+        transform: scale(0.55);
+        pointer-events: none;
+      }
+
+      .star-modal.is-open .star-halo-ring {
+        animation: starHaloBurst 820ms var(--ease-out) 40ms both;
+      }
+
+      /* Gentle weightless floating wrapper for the whole fanned tarot deck */
+      .star-deck {
+        position: relative;
+        display: grid;
+        place-items: center;
+        transform-style: preserve-3d;
+      }
+
+      .star-modal.is-open .star-deck {
+        animation: starDeckFloat 4.6s ease-in-out 520ms infinite alternate;
+      }
+
+      /* Companion fanned tarot wing cards behind the hero card */
+      .star-wing {
+        position: absolute;
+        width: min(74vw, 276px);
+        aspect-ratio: 3 / 4;
+        border-radius: 24px;
+        background: linear-gradient(155deg, #1b1730 0%, #100d20 55%, #1d1534 100%);
+        border: 1.5px solid rgba(246, 208, 120, 0.55);
+        box-shadow:
+          0 20px 44px rgba(0, 0, 0, 0.55),
+          inset 0 0 0 7px rgba(12, 10, 24, 0.9),
+          inset 0 0 0 8.5px rgba(246, 208, 120, 0.34);
+        opacity: 0;
+        transform: translate3d(0, 0, -40px) rotate(0deg) scale(0.92);
+        pointer-events: none;
+        transition:
+          transform 220ms var(--ease-out),
+          opacity 180ms var(--ease-out);
+      }
+
+      .star-wing::before {
+        content: '✦';
+        position: absolute;
+        top: 16px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 0.9rem;
+        color: rgba(250, 218, 134, 0.78);
+      }
+
+      .star-wing::after {
+        content: '';
+        position: absolute;
+        inset: 14px;
+        border-radius: 14px;
+        border: 1px dashed rgba(246, 208, 120, 0.28);
+      }
+
+      .star-modal.is-open .star-wing--l {
+        opacity: 0.94;
+        transform: translate3d(-58px, 10px, -40px) rotate(-13deg) scale(0.95);
+        transition:
+          transform 540ms var(--ease-out) 110ms,
+          opacity 360ms var(--ease-out) 110ms;
+      }
+
+      .star-modal.is-open .star-wing--r {
+        opacity: 0.94;
+        transform: translate3d(58px, 10px, -40px) rotate(13deg) scale(0.95);
+        transition:
+          transform 540ms var(--ease-out) 130ms,
+          opacity 360ms var(--ease-out) 130ms;
+      }
+
+      /* Twinkling 4-point gold-white stars around the fanned deck */
+      .star-spark {
+        position: absolute;
+        z-index: 4;
+        width: 22px;
+        height: 22px;
+        color: #fff2be;
+        filter: drop-shadow(0 0 10px rgba(255, 218, 114, 0.95));
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .star-spark--1 { top: -18px; left: -24px; width: 26px; height: 26px; }
+      .star-spark--2 { top: 26px; right: -34px; width: 18px; height: 18px; }
+      .star-spark--3 { bottom: 52px; left: -38px; width: 16px; height: 16px; }
+      .star-spark--4 { bottom: -10px; right: -22px; width: 24px; height: 24px; }
+
+      .star-modal.is-open .star-spark--1 { animation: starTwinkle 2.4s ease-in-out 180ms infinite; }
+      .star-modal.is-open .star-spark--2 { animation: starTwinkle 2.9s ease-in-out 520ms infinite; }
+      .star-modal.is-open .star-spark--3 { animation: starTwinkle 2.6s ease-in-out 860ms infinite; }
+      .star-modal.is-open .star-spark--4 { animation: starTwinkle 3.1s ease-in-out 340ms infinite; }
+
+      /* Sweeping alert ribbon banner (clip-path horizontal unfurl like AE Tarot alert) */
+      .star-ribbon {
+        position: relative;
+        z-index: 5;
+        margin-top: -18px;
+        padding: 7px 22px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #171329 0%, #241b42 100%);
+        border: 1.5px solid rgba(248, 212, 124, 0.72);
+        box-shadow:
+          0 10px 24px rgba(0, 0, 0, 0.52),
+          0 0 20px rgba(248, 212, 124, 0.25);
+        color: #fff3c9;
+        font-family: var(--font-heading);
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        white-space: nowrap;
+        clip-path: inset(0 50% 0 50%);
+        opacity: 0;
+        transition:
+          clip-path 200ms var(--ease-out),
+          opacity 180ms var(--ease-out);
+      }
+
+      .star-modal.is-open .star-ribbon {
+        clip-path: inset(0 0 0 0);
+        opacity: 1;
+        transition:
+          clip-path 480ms var(--ease-out) 210ms,
+          opacity 240ms var(--ease-out) 210ms;
       }
 
       .star-card {
         position: relative;
+        z-index: 3;
         width: min(82vw, 310px);
         aspect-ratio: 3 / 4;
         border-radius: 26px;
@@ -3790,6 +3968,8 @@
 
       /* Mission info & actions below card */
       .star-meta {
+        position: relative;
+        z-index: 4;
         width: min(92vw, 390px);
         display: flex;
         flex-direction: column;
@@ -3917,6 +4097,50 @@
         }
       }
 
+      @keyframes starRaysSpin {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes starHaloBurst {
+        0% {
+          opacity: 0;
+          transform: scale(0.55);
+        }
+        28% {
+          opacity: 0.95;
+        }
+        100% {
+          opacity: 0;
+          transform: scale(1.75);
+        }
+      }
+
+      @keyframes starDeckFloat {
+        from {
+          transform: translate3d(0, 0, 0);
+        }
+        to {
+          transform: translate3d(0, -8px, 0);
+        }
+      }
+
+      @keyframes starTwinkle {
+        0%,
+        100% {
+          opacity: 0.25;
+          transform: scale(0.75) rotate(0deg);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1.15) rotate(18deg);
+        }
+      }
+
       @media (max-width: 760px) {
         .bento-tile--prize {
           padding: 11px 14px;
@@ -3944,29 +4168,48 @@
         }
 
         .star-card {
-          width: min(76vw, 286px);
+          width: min(72vw, 268px);
+        }
+
+        .star-wing {
+          width: min(64vw, 240px);
+        }
+
+        .star-modal.is-open .star-wing--l {
+          transform: translate3d(-38px, 8px, -40px) rotate(-11deg) scale(0.94);
+        }
+
+        .star-modal.is-open .star-wing--r {
+          transform: translate3d(38px, 8px, -40px) rotate(11deg) scale(0.94);
         }
 
         .star-card__center {
-          width: 196px;
-          height: 196px;
+          width: 186px;
+          height: 186px;
         }
 
         .star-card__emblem {
-          width: 118px;
-          height: 118px;
+          width: 112px;
+          height: 112px;
         }
       }
 
       @media (prefers-reduced-motion: reduce) {
         .star-modal,
         .star-stage,
-        .star-meta {
+        .star-meta,
+        .star-wing,
+        .star-ribbon {
           transition: opacity 200ms ease;
           transform: none;
+          clip-path: none;
         }
 
         .star-modal.is-open .star-card__sweep,
+        .star-modal.is-open .star-rays,
+        .star-modal.is-open .star-halo-ring,
+        .star-modal.is-open .star-deck,
+        .star-modal.is-open .star-spark,
         .star-card__ring {
           animation: none;
         }
@@ -4637,12 +4880,26 @@
       aria-labelledby="starModalTitle"
       hidden
     >
+      <canvas id="starFxCanvas" class="star-fx-canvas" aria-hidden="true"></canvas>
+
       <button type="button" class="star-close" data-close-star-ticket aria-label="ปิดหน้าต่างบัตรสอยดาว">
         &times;
       </button>
 
       <div class="star-stage">
-        <div class="star-card" id="starCard" tabindex="0" aria-label="บัตรสอยดาวกิจกรรมวันปีใหม่ Hamster Hub โฮโลแกรม 3 มิติ">
+        <div class="star-rays" aria-hidden="true"></div>
+        <div class="star-halo-ring" aria-hidden="true"></div>
+
+        <div class="star-deck">
+          <div class="star-wing star-wing--l" aria-hidden="true"></div>
+          <div class="star-wing star-wing--r" aria-hidden="true"></div>
+
+          <svg class="star-spark star-spark--1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1l2.8 8.2L23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8z"/></svg>
+          <svg class="star-spark star-spark--2" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1l2.8 8.2L23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8z"/></svg>
+          <svg class="star-spark star-spark--3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1l2.8 8.2L23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8z"/></svg>
+          <svg class="star-spark star-spark--4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1l2.8 8.2L23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8z"/></svg>
+
+          <div class="star-card" id="starCard" tabindex="0" aria-label="บัตรสอยดาวกิจกรรมวันปีใหม่ Hamster Hub โฮโลแกรม 3 มิติ">
           <div class="star-card__surface" aria-hidden="true">
             <div class="star-card__foil" id="starFoil"></div>
             <div class="star-card__glare" id="starGlare"></div>
@@ -4711,6 +4968,9 @@
             </div>
           </div>
         </div>
+        </div>
+
+        <div class="star-ribbon" aria-hidden="true">✦ NEW YEAR STAR PASS 2026 ✦</div>
       </div>
 
       <div class="star-meta">
@@ -5280,6 +5540,136 @@
           wakeStarSpring();
         }
 
+        // ====================================================================
+        // Stardust & 4-Point Sparkle Burst Canvas (AE Tarot Alert FX)
+        // ====================================================================
+        const starFxCanvas = document.getElementById('starFxCanvas');
+        let starFxRaf = 0;
+        let starParticles = [];
+
+        function startStarFx() {
+          if (!starFxCanvas || starReducedMotion) return;
+          const ctx = starFxCanvas.getContext('2d');
+          if (!ctx) return;
+
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const w = window.innerWidth;
+          const h = window.innerHeight;
+          starFxCanvas.width = Math.round(w * dpr);
+          starFxCanvas.height = Math.round(h * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          const cx = w * 0.5;
+          const cy = h * 0.44;
+          const palette = ['#FFF5CC', '#FFE082', '#E5C6FF', '#FFFFFF', '#B9F2FF'];
+          starParticles = [];
+
+          // 1. Initial radial celebratory burst around the card
+          for (let i = 0; i < 34; i++) {
+            const ang = (Math.PI * 2 * i) / 34 + (Math.random() - 0.5) * 0.25;
+            const spd = 1.6 + Math.random() * 4.2;
+            starParticles.push({
+              kind: 'burst',
+              x: cx + Math.cos(ang) * (20 + Math.random() * 35),
+              y: cy + Math.sin(ang) * (20 + Math.random() * 45),
+              vx: Math.cos(ang) * spd,
+              vy: Math.sin(ang) * spd - 0.4,
+              size: 2.2 + Math.random() * 4.2,
+              star: i % 3 === 0,
+              alpha: 0.95,
+              decay: 0.013 + Math.random() * 0.012,
+              color: palette[i % palette.length],
+              phase: Math.random() * Math.PI * 2,
+            });
+          }
+
+          // 2. Ambient upward-drifting golden-lilac stardust
+          for (let i = 0; i < 28; i++) {
+            starParticles.push({
+              kind: 'ambient',
+              x: cx + (Math.random() - 0.5) * Math.min(w, 540),
+              y: cy + (Math.random() - 0.5) * Math.min(h * 0.72, 520),
+              vx: (Math.random() - 0.5) * 0.28,
+              vy: -0.25 - Math.random() * 0.55,
+              size: 1.4 + Math.random() * 3.1,
+              star: i % 4 === 0,
+              alpha: 0.25 + Math.random() * 0.65,
+              color: palette[i % palette.length],
+              phase: Math.random() * Math.PI * 2,
+            });
+          }
+
+          const drawFourPoint = (x, y, r, color, a) => {
+            ctx.save();
+            ctx.globalAlpha = a;
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            ctx.moveTo(x, y - r);
+            ctx.quadraticCurveTo(x, y, x + r, y);
+            ctx.quadraticCurveTo(x, y, x, y + r);
+            ctx.quadraticCurveTo(x, y, x - r, y);
+            ctx.quadraticCurveTo(x, y, x, y - r);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+          };
+
+          const tick = () => {
+            ctx.clearRect(0, 0, w, h);
+            for (let i = starParticles.length - 1; i >= 0; i--) {
+              const p = starParticles[i];
+              p.x += p.vx;
+              p.y += p.vy;
+              p.phase += 0.06;
+
+              if (p.kind === 'burst') {
+                p.vx *= 0.965;
+                p.vy *= 0.965;
+                p.alpha -= p.decay;
+                if (p.alpha <= 0.02) {
+                  starParticles.splice(i, 1);
+                  continue;
+                }
+              } else {
+                if (p.y < cy - 300) {
+                  p.y = cy + 260;
+                  p.x = cx + (Math.random() - 0.5) * Math.min(w, 540);
+                }
+              }
+
+              const twinkle = p.kind === 'ambient' ? 0.55 + 0.45 * Math.sin(p.phase) : 1;
+              const a = Math.max(0, Math.min(1, p.alpha * twinkle));
+              if (p.star) {
+                drawFourPoint(p.x, p.y, p.size * 1.9, p.color, a);
+              } else {
+                ctx.save();
+                ctx.globalAlpha = a;
+                ctx.fillStyle = p.color;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size * 0.65, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+              }
+            }
+            starFxRaf = window.requestAnimationFrame(tick);
+          };
+
+          if (starFxRaf) window.cancelAnimationFrame(starFxRaf);
+          starFxRaf = window.requestAnimationFrame(tick);
+        }
+
+        function stopStarFx() {
+          if (starFxRaf) {
+            window.cancelAnimationFrame(starFxRaf);
+            starFxRaf = 0;
+          }
+          if (starFxCanvas) {
+            const ctx = starFxCanvas.getContext('2d');
+            if (ctx) ctx.clearRect(0, 0, starFxCanvas.width, starFxCanvas.height);
+          }
+          starParticles = [];
+        }
+
         function openStarTicket(triggerEl) {
           if (!starModal) return;
           window.clearTimeout(starCloseTimer);
@@ -5295,12 +5685,14 @@
           starModal.hidden = false;
           void starModal.offsetWidth;
           starModal.classList.add('is-open');
+          startStarFx();
           if (starCard) starCard.focus({ preventScroll: true });
         }
 
         function closeStarTicket() {
           if (!starModal || starModal.hidden) return;
           starModal.classList.remove('is-open');
+          stopStarFx();
           starTargetRx = 0;
           starTargetRy = 0;
           if (starRaf) {

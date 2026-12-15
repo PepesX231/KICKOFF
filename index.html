@@ -44,8 +44,11 @@
 
     <style>
       /* ======================================================================
-         AI Kickoff — Official Hamster Hub Holiday Landing Page (v30)
-         - 3D Star Pass card: solid gold slab (front, back, edge), spins in from
+         AI Kickoff — Official Hamster Hub Holiday Landing Page (v31)
+         - Star Pass card rendered in real-time WebGL (Three.js + GSAP, lazy CDN):
+           metal slab, iridescent face, pop-out official art layers, 3D logo coin,
+           bloom, god-rays, spark burst; CSS 3D card below is the fallback
+         - CSS fallback card: solid gold slab (front, back, edge), spins in from
            deep space, gold light burst, layered depth portal, holo foil,
            idle orbit + spring tilt, Hamster Hub logo medallion
          - Dedicated mobile layout (max-width 760px): one screen, no scroll,
@@ -3540,6 +3543,38 @@
         pointer-events: none;
       }
 
+      /* WebGL stage: real 3D card rendered by Three.js */
+      .sm-gl {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 2;
+        display: none;
+        touch-action: none;
+        cursor: grab;
+      }
+
+      .sm-gl:active {
+        cursor: grabbing;
+      }
+
+      .star-modal.gl-on .sm-gl {
+        display: block;
+      }
+
+      .star-modal.gl-on .sm-rays,
+      .star-modal.gl-on .sm-flash,
+      .star-modal.gl-on .sm-ring,
+      .star-modal.gl-on .sm-float,
+      .star-modal.gl-on .star-fx-canvas {
+        visibility: hidden;
+      }
+
+      .star-modal.gl-on .star-stage {
+        pointer-events: none;
+      }
+
       .star-close {
         position: absolute;
         top: max(16px, env(safe-area-inset-top));
@@ -4312,6 +4347,15 @@
         }
       }
     </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+          "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js"
+        }
+      }
+    </script>
   </head>
   <body>
     <!-- ==================================================================
@@ -4978,6 +5022,7 @@
       hidden
     >
       <div class="sm-bg" aria-hidden="true"></div>
+      <canvas id="starGlCanvas" class="sm-gl" aria-hidden="true"></canvas>
       <canvas id="starFxCanvas" class="star-fx-canvas" aria-hidden="true"></canvas>
 
       <button type="button" class="star-close" data-close-star-ticket aria-label="ปิดหน้าต่างบัตรสอยดาว">
@@ -5453,6 +5498,7 @@
         }
 
         function openSheet(tabKey, triggerEl) {
+          if (window.StarGL && window.StarGL.preload) window.StarGL.preload();
           window.clearTimeout(sheetCloseTimer);
           lastTriggerEl = triggerEl || document.activeElement;
           selectTab(tabKey, true);
@@ -5810,23 +5856,39 @@
           void starModal.offsetWidth;
           starModal.classList.add('is-open');
 
-          playStarEntrance();
-          startStarFx();
-          starBurstTimer = window.setTimeout(
-            () => {
-              starModal.classList.add('is-flash');
-              starBurst();
-            },
-            starReducedMotion ? 0 : 820
-          );
+          const runCssVisuals = () => {
+            playStarEntrance();
+            startStarFx();
+            starBurstTimer = window.setTimeout(
+              () => {
+                starModal.classList.add('is-flash');
+                starBurst();
+              },
+              starReducedMotion ? 0 : 820
+            );
+            starOpenedAt = performance.now();
+            starLoopLast = 0;
+            if (!starReducedMotion) {
+              if (starLoopRaf) window.cancelAnimationFrame(starLoopRaf);
+              starLoopRaf = window.requestAnimationFrame(starLoop);
+            }
+          };
 
-          starOpenedAt = performance.now();
-          starLoopLast = 0;
-          if (!starReducedMotion) {
-            if (starLoopRaf) window.cancelAnimationFrame(starLoopRaf);
-            starLoopRaf = window.requestAnimationFrame(starLoop);
+          // Real-time WebGL card (Three.js + GSAP); CSS 3D card is the fallback
+          const useGL = !!(window.StarGL && window.StarGL.supported());
+          if (useGL) {
+            starModal.classList.add('gl-on');
+            window.StarGL.open(starModal, () => starModal.classList.add('is-flash')).then((ok) => {
+              if (!ok && starModal.classList.contains('is-open')) {
+                starModal.classList.remove('gl-on');
+                runCssVisuals();
+              }
+            });
+            if (copyInviteBtn) copyInviteBtn.focus({ preventScroll: true });
+          } else {
+            runCssVisuals();
+            if (starCard) starCard.focus({ preventScroll: true });
           }
-          if (starCard) starCard.focus({ preventScroll: true });
         }
 
         function closeStarTicket() {
@@ -5834,6 +5896,7 @@
           starModal.classList.remove('is-open', 'is-flash');
           window.clearTimeout(starBurstTimer);
           stopStarFx();
+          if (window.StarGL) window.StarGL.close();
           if (starLoopRaf) {
             window.cancelAnimationFrame(starLoopRaf);
             starLoopRaf = 0;
@@ -5841,6 +5904,7 @@
           window.clearTimeout(starCloseTimer);
           starCloseTimer = window.setTimeout(() => {
             starModal.hidden = true;
+            starModal.classList.remove('gl-on');
             starAnims.forEach((a) => a.cancel());
             starAnims = [];
           }, 230);
@@ -5930,7 +5994,12 @@
 
         const initialHash = window.location.hash.replace(/^#/, '');
         if (initialHash === 'star-ticket') {
-          openStarTicket();
+          // Wait for the WebGL module script to register window.StarGL
+          if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => openStarTicket(), { once: true });
+          } else {
+            openStarTicket();
+          }
         } else if (VALID_TABS.includes(initialHash)) {
           openSheet(initialHash);
         }
@@ -6465,6 +6534,971 @@
         initDualSnowfall();
         initOrnamentPhysics();
       })();
+    </script>
+    <script type="module">
+      // ======================================================================
+      // StarGL: real-time WebGL Star Pass card (Three.js + GSAP, lazy-loaded)
+      // Gold metal slab with iridescent clearcoat face, official Hamster Hub
+      // art as pop-out depth layers, 3D logo coin, bloom, god-rays, sparks.
+      // ======================================================================
+      const GL_REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let glModules = null;
+      let glEngine = null;
+      let glBuilding = null;
+
+      function glSupported() {
+        try {
+          const c = document.createElement('canvas');
+          return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl')));
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function loadGlModules() {
+        if (!glModules) {
+          glModules = Promise.all([
+            import('three'),
+            import('three/addons/geometries/RoundedBoxGeometry.js'),
+            import('three/addons/environments/RoomEnvironment.js'),
+            import('three/addons/postprocessing/EffectComposer.js'),
+            import('three/addons/postprocessing/RenderPass.js'),
+            import('three/addons/postprocessing/UnrealBloomPass.js'),
+            import('three/addons/postprocessing/OutputPass.js'),
+            import('gsap'),
+          ]);
+          glModules.catch(() => {
+            glModules = null;
+          });
+        }
+        return glModules;
+      }
+
+      function withTimeout(promise, ms) {
+        return Promise.race([
+          promise,
+          new Promise((_, reject) => setTimeout(() => reject(new Error('StarGL timeout')), ms)),
+        ]);
+      }
+
+      // ---------------- 2D canvas painters for textures ----------------
+      function roundRectPath(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+
+      function goldGradient(ctx, x0, y0, x1, y1) {
+        const g = ctx.createLinearGradient(x0, y0, x1, y1);
+        [
+          [0, '#7a520f'],
+          [0.18, '#f7dc87'],
+          [0.34, '#b7852a'],
+          [0.5, '#fff3c4'],
+          [0.66, '#a8761f'],
+          [0.82, '#f3cf72'],
+          [1, '#7a520f'],
+        ].forEach(([o, c]) => g.addColorStop(o, c));
+        return g;
+      }
+
+      function setSpacing(ctx, px) {
+        if ('letterSpacing' in ctx) ctx.letterSpacing = px + 'px';
+      }
+
+      function paintFront() {
+        const W = 1024;
+        const H = 1412;
+        const c = document.createElement('canvas');
+        c.width = W;
+        c.height = H;
+        const x = c.getContext('2d');
+        const inset = 44;
+
+        x.fillStyle = goldGradient(x, 0, 0, W, H);
+        x.fillRect(0, 0, W, H);
+
+        roundRectPath(x, inset, inset, W - inset * 2, H - inset * 2, 54);
+        const sky = x.createLinearGradient(0, inset, 0, H - inset);
+        sky.addColorStop(0, '#0b0820');
+        sky.addColorStop(0.42, '#231550');
+        sky.addColorStop(0.7, '#45285c');
+        sky.addColorStop(1, '#0f0a18');
+        x.fillStyle = sky;
+        x.fill();
+
+        x.save();
+        x.clip();
+
+        // Light rays fanning out behind the logo coin
+        x.translate(W / 2, 282);
+        for (let i = 0; i < 40; i++) {
+          x.rotate((Math.PI * 2) / 40);
+          x.fillStyle = i % 2 ? 'rgba(255, 226, 160, 0.05)' : 'rgba(255, 226, 160, 0.085)';
+          x.beginPath();
+          x.moveTo(0, 0);
+          x.lineTo(1100, -46);
+          x.lineTo(1100, 46);
+          x.closePath();
+          x.fill();
+        }
+        x.setTransform(1, 0, 0, 1, 0, 0);
+
+        const halo = x.createRadialGradient(W / 2, 282, 10, W / 2, 282, 360);
+        halo.addColorStop(0, 'rgba(255, 236, 190, 0.55)');
+        halo.addColorStop(1, 'rgba(255, 236, 190, 0)');
+        x.fillStyle = halo;
+        x.fillRect(0, 0, W, H);
+
+        const warm = x.createRadialGradient(W / 2, 840, 30, W / 2, 840, 560);
+        warm.addColorStop(0, 'rgba(255, 186, 96, 0.5)');
+        warm.addColorStop(1, 'rgba(255, 186, 96, 0)');
+        x.fillStyle = warm;
+        x.fillRect(0, 0, W, H);
+
+        // Deterministic starfield
+        let seed = 11;
+        const rnd = () => {
+          seed = (seed * 16807) % 2147483647;
+          return seed / 2147483647;
+        };
+        for (let i = 0; i < 160; i++) {
+          const px = inset + rnd() * (W - inset * 2);
+          const py = inset + rnd() * 760;
+          const r = rnd() * 2.4 + 0.4;
+          x.fillStyle = 'rgba(255, 248, 225, ' + (0.3 + rnd() * 0.65).toFixed(2) + ')';
+          x.beginPath();
+          x.arc(px, py, r, 0, Math.PI * 2);
+          x.fill();
+        }
+
+        // Snowbank the mascots sit on
+        const snow = x.createLinearGradient(0, 930, 0, 1090);
+        snow.addColorStop(0, '#f4f7ff');
+        snow.addColorStop(1, '#b9c6ea');
+        x.fillStyle = snow;
+        x.beginPath();
+        x.moveTo(inset, 1000);
+        x.bezierCurveTo(240, 930, 420, 980, 520, 960);
+        x.bezierCurveTo(660, 932, 820, 990, W - inset, 950);
+        x.lineTo(W - inset, 1120);
+        x.lineTo(inset, 1120);
+        x.closePath();
+        x.fill();
+
+        // Bottom info panel
+        const panel = x.createLinearGradient(0, 1030, 0, H);
+        panel.addColorStop(0, 'rgba(10, 8, 18, 0)');
+        panel.addColorStop(0.2, 'rgba(10, 8, 18, 0.9)');
+        panel.addColorStop(1, 'rgba(10, 8, 18, 0.97)');
+        x.fillStyle = panel;
+        x.fillRect(0, 1030, W, H - 1030);
+        x.restore();
+
+        // Engraved double inner border
+        roundRectPath(x, inset, inset, W - inset * 2, H - inset * 2, 54);
+        x.lineWidth = 5;
+        x.strokeStyle = 'rgba(255, 240, 196, 0.9)';
+        x.stroke();
+        roundRectPath(x, inset + 16, inset + 16, W - (inset + 16) * 2, H - (inset + 16) * 2, 42);
+        x.lineWidth = 2;
+        x.strokeStyle = 'rgba(255, 220, 140, 0.45)';
+        x.stroke();
+
+        // Header
+        x.textBaseline = 'middle';
+        x.font = '700 38px Prompt, sans-serif';
+        setSpacing(x, 6);
+        x.fillStyle = goldGradient(x, 80, 90, 420, 140);
+        x.textAlign = 'left';
+        x.fillText('HAMSTER HUB', 100, 120);
+        x.textAlign = 'right';
+        x.fillText('N\u00b010', W - 100, 120);
+
+        // Title
+        x.textAlign = 'center';
+        x.font = '800 124px Prompt, sans-serif';
+        setSpacing(x, 16);
+        x.lineWidth = 10;
+        x.strokeStyle = 'rgba(40, 24, 4, 0.9)';
+        x.strokeText('STAR PASS', W / 2 + 8, 1150);
+        const tg = x.createLinearGradient(0, 1090, 0, 1210);
+        tg.addColorStop(0, '#fff7d6');
+        tg.addColorStop(0.5, '#f3cf72');
+        tg.addColorStop(1, '#b07c22');
+        x.fillStyle = tg;
+        x.fillText('STAR PASS', W / 2 + 8, 1150);
+
+        x.font = '600 46px Prompt, sans-serif';
+        setSpacing(x, 0);
+        x.fillStyle = '#fff1cc';
+        x.fillText('\u0e0a\u0e27\u0e19\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e19 10 \u0e04\u0e19 \u0e23\u0e31\u0e1a\u0e1a\u0e31\u0e15\u0e23\u0e2a\u0e2d\u0e22\u0e14\u0e32\u0e27', W / 2, 1238);
+
+        // Tag pills
+        const tags = ['2026', 'AI KICKOFF', 'NEW YEAR'];
+        x.font = '700 30px Prompt, sans-serif';
+        setSpacing(x, 3);
+        const pad = 26;
+        const gap = 18;
+        const widths = tags.map((t) => x.measureText(t).width + pad * 2);
+        let tx = W / 2 - (widths.reduce((a, b) => a + b, 0) + gap * (tags.length - 1)) / 2;
+        tags.forEach((t, i) => {
+          roundRectPath(x, tx, 1290, widths[i], 58, 14);
+          x.fillStyle = 'rgba(20, 16, 28, 0.85)';
+          x.fill();
+          x.lineWidth = 2.5;
+          x.strokeStyle = 'rgba(243, 207, 114, 0.85)';
+          x.stroke();
+          x.fillStyle = '#f6dc94';
+          x.fillText(t, tx + widths[i] / 2 + 1.5, 1320);
+          tx += widths[i] + gap;
+        });
+        return c;
+      }
+
+      function paintBack(logoImg) {
+        const W = 1024;
+        const H = 1412;
+        const c = document.createElement('canvas');
+        c.width = W;
+        c.height = H;
+        const x = c.getContext('2d');
+        const inset = 44;
+        x.fillStyle = goldGradient(x, W, 0, 0, H);
+        x.fillRect(0, 0, W, H);
+        roundRectPath(x, inset, inset, W - inset * 2, H - inset * 2, 54);
+        const bg = x.createRadialGradient(W / 2, H / 2, 40, W / 2, H / 2, 820);
+        bg.addColorStop(0, '#2c2112');
+        bg.addColorStop(0.6, '#0e0b12');
+        bg.addColorStop(1, '#08070b');
+        x.fillStyle = bg;
+        x.fill();
+        x.save();
+        x.clip();
+        x.strokeStyle = 'rgba(255, 220, 140, 0.13)';
+        x.lineWidth = 2;
+        for (let r = 60; r < 900; r += 34) {
+          x.beginPath();
+          x.arc(W / 2, H / 2, r, 0, Math.PI * 2);
+          x.stroke();
+        }
+        x.restore();
+        roundRectPath(x, inset, inset, W - inset * 2, H - inset * 2, 54);
+        x.lineWidth = 5;
+        x.strokeStyle = 'rgba(255, 240, 196, 0.9)';
+        x.stroke();
+
+        const R = 190;
+        x.save();
+        x.beginPath();
+        x.arc(W / 2, H / 2, R + 18, 0, Math.PI * 2);
+        x.fillStyle = goldGradient(x, W / 2 - R, H / 2 - R, W / 2 + R, H / 2 + R);
+        x.fill();
+        x.beginPath();
+        x.arc(W / 2, H / 2, R, 0, Math.PI * 2);
+        x.fillStyle = '#ffffff';
+        x.fill();
+        x.clip();
+        x.drawImage(logoImg, W / 2 - R, H / 2 - R, R * 2, R * 2);
+        x.restore();
+
+        x.textAlign = 'center';
+        x.textBaseline = 'middle';
+        x.font = '700 60px Prompt, sans-serif';
+        setSpacing(x, 14);
+        x.fillStyle = goldGradient(x, 200, 0, 820, 0);
+        x.fillText('HAMSTER HUB', W / 2 + 7, 300);
+        x.fillText('STAR PASS', W / 2 + 7, H - 300);
+        return c;
+      }
+
+      function paintCoinFace(logoImg) {
+        const S = 512;
+        const c = document.createElement('canvas');
+        c.width = S;
+        c.height = S;
+        const x = c.getContext('2d');
+        x.fillStyle = goldGradient(x, 0, 0, S, S);
+        x.fillRect(0, 0, S, S);
+        x.beginPath();
+        x.arc(S / 2, S / 2, S * 0.43, 0, Math.PI * 2);
+        x.lineWidth = 6;
+        x.strokeStyle = 'rgba(90, 60, 10, 0.7)';
+        x.stroke();
+        x.save();
+        x.beginPath();
+        x.arc(S / 2, S / 2, S * 0.4, 0, Math.PI * 2);
+        x.fillStyle = '#ffffff';
+        x.fill();
+        x.clip();
+        x.drawImage(logoImg, S * 0.1, S * 0.1, S * 0.8, S * 0.8);
+        x.restore();
+        return c;
+      }
+
+      function paintRays() {
+        const S = 1024;
+        const c = document.createElement('canvas');
+        c.width = S;
+        c.height = S;
+        const x = c.getContext('2d');
+        x.translate(S / 2, S / 2);
+        for (let i = 0; i < 56; i++) {
+          x.rotate((Math.PI * 2) / 56);
+          const w = i % 3 === 0 ? 16 : 7;
+          x.fillStyle = i % 3 === 0 ? 'rgba(255, 224, 150, 0.55)' : 'rgba(255, 210, 120, 0.28)';
+          x.beginPath();
+          x.moveTo(0, 0);
+          x.lineTo(S * 0.7, -w);
+          x.lineTo(S * 0.7, w);
+          x.closePath();
+          x.fill();
+        }
+        x.setTransform(1, 0, 0, 1, 0, 0);
+        x.globalCompositeOperation = 'destination-in';
+        const m = x.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2);
+        m.addColorStop(0, 'rgba(0,0,0,1)');
+        m.addColorStop(0.15, 'rgba(0,0,0,0.9)');
+        m.addColorStop(1, 'rgba(0,0,0,0)');
+        x.fillStyle = m;
+        x.fillRect(0, 0, S, S);
+        return c;
+      }
+
+      function paintGlow() {
+        const S = 512;
+        const c = document.createElement('canvas');
+        c.width = S;
+        c.height = S;
+        const x = c.getContext('2d');
+        const g = x.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2);
+        g.addColorStop(0, 'rgba(255, 252, 236, 1)');
+        g.addColorStop(0.18, 'rgba(255, 222, 140, 0.75)');
+        g.addColorStop(0.45, 'rgba(255, 170, 60, 0.22)');
+        g.addColorStop(1, 'rgba(255, 170, 60, 0)');
+        x.fillStyle = g;
+        x.fillRect(0, 0, S, S);
+        return c;
+      }
+
+      function paintSpark() {
+        const S = 128;
+        const c = document.createElement('canvas');
+        c.width = S;
+        c.height = S;
+        const x = c.getContext('2d');
+        const g = x.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2);
+        g.addColorStop(0, 'rgba(255,255,255,1)');
+        g.addColorStop(0.25, 'rgba(255,255,255,0.35)');
+        g.addColorStop(1, 'rgba(255,255,255,0)');
+        x.fillStyle = g;
+        x.fillRect(0, 0, S, S);
+        x.fillStyle = 'rgba(255,255,255,0.95)';
+        x.beginPath();
+        x.moveTo(S / 2, 4);
+        x.quadraticCurveTo(S / 2, S / 2, S - 4, S / 2);
+        x.quadraticCurveTo(S / 2, S / 2, S / 2, S - 4);
+        x.quadraticCurveTo(S / 2, S / 2, 4, S / 2);
+        x.quadraticCurveTo(S / 2, S / 2, S / 2, 4);
+        x.fill();
+        return c;
+      }
+
+      function paintBackground() {
+        const c = document.createElement('canvas');
+        c.width = 512;
+        c.height = 1024;
+        const x = c.getContext('2d');
+        x.fillStyle = '#07060b';
+        x.fillRect(0, 0, 512, 1024);
+        const g = x.createRadialGradient(256, 430, 10, 256, 430, 620);
+        g.addColorStop(0, 'rgba(150, 100, 34, 0.55)');
+        g.addColorStop(0.45, 'rgba(70, 44, 20, 0.35)');
+        g.addColorStop(1, 'rgba(7, 6, 11, 0)');
+        x.fillStyle = g;
+        x.fillRect(0, 0, 512, 1024);
+        const v = x.createRadialGradient(470, 40, 0, 470, 40, 420);
+        v.addColorStop(0, 'rgba(110, 70, 200, 0.28)');
+        v.addColorStop(1, 'rgba(110, 70, 200, 0)');
+        x.fillStyle = v;
+        x.fillRect(0, 0, 512, 1024);
+        return c;
+      }
+
+      // ---------------- Engine ----------------
+      async function buildEngine(canvas, anchor) {
+        const [
+          THREE,
+          { RoundedBoxGeometry },
+          { RoomEnvironment },
+          { EffectComposer },
+          { RenderPass },
+          { UnrealBloomPass },
+          { OutputPass },
+          gsapMod,
+        ] = await loadGlModules();
+        const gsap = gsapMod.gsap || gsapMod.default;
+
+        await Promise.all([
+          document.fonts.load('800 124px Prompt'),
+          document.fonts.load('700 38px Prompt'),
+          document.fonts.load('600 46px Prompt'),
+        ]).catch(() => {});
+
+        const loader = new THREE.TextureLoader();
+        const loadTex = (src) => loader.loadAsync(src);
+        const loadImg = (src) =>
+          new Promise((resolve, reject) => {
+            const im = new Image();
+            im.onload = () => resolve(im);
+            im.onerror = reject;
+            im.src = src;
+          });
+
+        const [logoImg, hamsterTex, catTex, treeLTex, treeRTex] = await Promise.all([
+          loadImg('img/logo.png?v=14'),
+          loadTex('img/layer-hamster-left.webp'),
+          loadTex('img/layer-cat-right.webp'),
+          loadTex('img/layer-trees-left.webp'),
+          loadTex('img/layer-trees-right.webp'),
+        ]);
+
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.05;
+        const maxAniso = renderer.capabilities.getMaxAnisotropy();
+
+        const canvasTex = (cv) => {
+          const t = new THREE.CanvasTexture(cv);
+          t.colorSpace = THREE.SRGBColorSpace;
+          t.anisotropy = maxAniso;
+          return t;
+        };
+        [hamsterTex, catTex, treeLTex, treeRTex].forEach((t) => {
+          t.colorSpace = THREE.SRGBColorSpace;
+          t.anisotropy = maxAniso;
+        });
+
+        const scene = new THREE.Scene();
+        scene.background = canvasTex(paintBackground());
+        const pmrem = new THREE.PMREMGenerator(renderer);
+        scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+        const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 200);
+        const camBase = new THREE.Vector3(0, 0, 12);
+
+        const key = new THREE.DirectionalLight(0xfff0d6, 2.2);
+        key.position.set(3, 5, 6);
+        scene.add(key);
+        const rim = new THREE.PointLight(0x9a6bff, 40, 30);
+        rim.position.set(-4, 3, -2);
+        scene.add(rim);
+        const shine = new THREE.PointLight(0xffffff, 0, 14);
+        shine.position.set(-5, 1, 2.6);
+        scene.add(shine);
+
+        // Hierarchy: root (layout) > bob (idle) > fly (entrance) > tilt (pointer)
+        const root = new THREE.Group();
+        const bob = new THREE.Group();
+        const fly = new THREE.Group();
+        const tilt = new THREE.Group();
+        root.add(bob);
+        bob.add(fly);
+        fly.add(tilt);
+        scene.add(root);
+
+        const CW = 2.9;
+        const CH = 4.0;
+        const CD = 0.08;
+
+        const goldMat = new THREE.MeshPhysicalMaterial({
+          color: 0xe0ac4a,
+          metalness: 1,
+          roughness: 0.26,
+          clearcoat: 0.7,
+          clearcoatRoughness: 0.2,
+        });
+        const body = new THREE.Mesh(new RoundedBoxGeometry(CW, CH, CD, 6, 0.2), goldMat);
+        tilt.add(body);
+
+        const shape = new THREE.Shape();
+        const r = 0.19;
+        const hw = CW / 2 - 0.004;
+        const hh = CH / 2 - 0.004;
+        shape.moveTo(-hw + r, -hh);
+        shape.lineTo(hw - r, -hh);
+        shape.quadraticCurveTo(hw, -hh, hw, -hh + r);
+        shape.lineTo(hw, hh - r);
+        shape.quadraticCurveTo(hw, hh, hw - r, hh);
+        shape.lineTo(-hw + r, hh);
+        shape.quadraticCurveTo(-hw, hh, -hw, hh - r);
+        shape.lineTo(-hw, -hh + r);
+        shape.quadraticCurveTo(-hw, -hh, -hw + r, -hh);
+        const faceGeo = new THREE.ShapeGeometry(shape, 10);
+        const uv = faceGeo.attributes.uv;
+        const pos = faceGeo.attributes.position;
+        for (let i = 0; i < uv.count; i++) {
+          uv.setXY(i, (pos.getX(i) + hw) / (hw * 2), (pos.getY(i) + hh) / (hh * 2));
+        }
+
+        const frontTex = canvasTex(paintFront());
+        const frontMat = new THREE.MeshPhysicalMaterial({
+          map: frontTex,
+          emissive: 0xffffff,
+          emissiveMap: frontTex,
+          emissiveIntensity: 0.32,
+          metalness: 0.25,
+          roughness: 0.34,
+          clearcoat: 1,
+          clearcoatRoughness: 0.12,
+          iridescence: 0.75,
+          iridescenceIOR: 1.45,
+          iridescenceThicknessRange: [160, 640],
+        });
+        const front = new THREE.Mesh(faceGeo, frontMat);
+        front.position.z = CD / 2 + 0.003;
+        tilt.add(front);
+
+        const backTex = canvasTex(paintBack(logoImg));
+        const backMat = new THREE.MeshPhysicalMaterial({
+          map: backTex,
+          emissive: 0xffffff,
+          emissiveMap: backTex,
+          emissiveIntensity: 0.28,
+          metalness: 0.3,
+          roughness: 0.32,
+          clearcoat: 1,
+          iridescence: 0.6,
+          iridescenceIOR: 1.4,
+        });
+        const back = new THREE.Mesh(faceGeo, backMat);
+        back.position.z = -(CD / 2 + 0.003);
+        back.rotation.y = Math.PI;
+        tilt.add(back);
+
+        // Pop-out depth layers built from the official Hamster Hub art
+        const layers = [];
+        const addLayer = (tex, w, h, x, y, z, opacity) => {
+          const m = new THREE.Mesh(
+            new THREE.PlaneGeometry(w, h),
+            new THREE.MeshBasicMaterial({
+              map: tex,
+              color: 0xeeeeee,
+              transparent: true,
+              depthWrite: false,
+              toneMapped: false,
+              opacity: 0,
+            })
+          );
+          m.position.set(x, y, z);
+          m.renderOrder = 2 + layers.length;
+          m.userData = { z, opacity };
+          tilt.add(m);
+          layers.push(m);
+          return m;
+        };
+        addLayer(treeLTex, 1.5, 1.64, -0.98, -0.12, 0.12, 0.92);
+        addLayer(treeRTex, 1.45, 1.62, 0.98, -0.12, 0.12, 0.92);
+        addLayer(hamsterTex, 1.62, 1.46, -0.6, -0.3, 0.26, 1);
+        addLayer(catTex, 1.62, 1.46, 0.62, -0.28, 0.32, 1);
+
+        // 3D logo coin floating above the card face
+        const coinTex = canvasTex(paintCoinFace(logoImg));
+        const coinFaceMat = new THREE.MeshPhysicalMaterial({
+          map: coinTex,
+          emissive: 0xffffff,
+          emissiveMap: coinTex,
+          emissiveIntensity: 0.25,
+          metalness: 0.45,
+          roughness: 0.3,
+          clearcoat: 1,
+        });
+        const coin = new THREE.Mesh(new THREE.CylinderGeometry(0.44, 0.44, 0.09, 72), goldMat);
+        const coinPivot = new THREE.Group();
+        coin.rotation.x = Math.PI / 2;
+        const coinFace = new THREE.Mesh(new THREE.CircleGeometry(0.44, 72), coinFaceMat);
+        coinFace.position.z = 0.0465;
+        const coinBack = new THREE.Mesh(new THREE.CircleGeometry(0.44, 72), coinFaceMat);
+        coinBack.position.z = -0.0465;
+        coinBack.rotation.y = Math.PI;
+        const coinSpin = new THREE.Group();
+        coinSpin.add(coin, coinFace, coinBack);
+        coinPivot.add(coinSpin);
+        coinPivot.position.set(0, 1.2, 0.44);
+        tilt.add(coinPivot);
+
+        // God-rays + flash glow behind the card
+        const rays = new THREE.Mesh(
+          new THREE.PlaneGeometry(11, 11),
+          new THREE.MeshBasicMaterial({
+            map: canvasTex(paintRays()),
+            transparent: true,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending,
+            toneMapped: false,
+            opacity: 0,
+          })
+        );
+        rays.position.z = -1.6;
+        bob.add(rays);
+
+        const glow = new THREE.Mesh(
+          new THREE.PlaneGeometry(9, 9),
+          new THREE.MeshBasicMaterial({
+            map: canvasTex(paintGlow()),
+            transparent: true,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending,
+            toneMapped: false,
+            opacity: 0,
+          })
+        );
+        glow.position.z = -0.8;
+        bob.add(glow);
+
+        // Sparks: ambient drift + landing burst
+        const N_AMB = 110;
+        const N_BURST = 260;
+        const N = N_AMB + N_BURST;
+        const pPos = new Float32Array(N * 3);
+        const pCol = new Float32Array(N * 3);
+        const pVel = new Float32Array(N * 3);
+        const pLife = new Float32Array(N);
+        const pBase = new Float32Array(N * 3);
+        const palette = [
+          [1, 0.96, 0.84],
+          [1, 0.86, 0.5],
+          [0.96, 0.76, 0.32],
+          [1, 1, 1],
+        ];
+        for (let i = 0; i < N; i++) {
+          const col = palette[i % palette.length];
+          pBase.set(col, i * 3);
+          if (i < N_AMB) {
+            pPos[i * 3] = (Math.random() - 0.5) * 7;
+            pPos[i * 3 + 1] = (Math.random() - 0.5) * 9;
+            pPos[i * 3 + 2] = -1 + Math.random() * 2.5;
+            pVel[i * 3] = (Math.random() - 0.5) * 0.05;
+            pVel[i * 3 + 1] = 0.08 + Math.random() * 0.22;
+            pLife[i] = Math.random();
+          } else {
+            pLife[i] = 0;
+          }
+        }
+        const pGeo = new THREE.BufferGeometry();
+        pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+        pGeo.setAttribute('color', new THREE.BufferAttribute(pCol, 3));
+        const sparks = new THREE.Points(
+          pGeo,
+          new THREE.PointsMaterial({
+            size: 0.13,
+            map: canvasTex(paintSpark()),
+            vertexColors: true,
+            transparent: true,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending,
+            toneMapped: false,
+          })
+        );
+        bob.add(sparks);
+
+        function burstSparks() {
+          for (let i = N_AMB; i < N; i++) {
+            const th = Math.random() * Math.PI * 2;
+            const ph = Math.acos(2 * Math.random() - 1);
+            const sp = 2.5 + Math.random() * 6;
+            pPos[i * 3] = (Math.random() - 0.5) * 0.6;
+            pPos[i * 3 + 1] = (Math.random() - 0.5) * 0.8;
+            pPos[i * 3 + 2] = 0.3;
+            pVel[i * 3] = Math.sin(ph) * Math.cos(th) * sp;
+            pVel[i * 3 + 1] = Math.sin(ph) * Math.sin(th) * sp;
+            pVel[i * 3 + 2] = Math.abs(Math.cos(ph)) * sp * 0.6;
+            pLife[i] = 0.8 + Math.random() * 0.5;
+          }
+        }
+
+        // Post-processing
+        const composer = new EffectComposer(renderer);
+        composer.addPass(new RenderPass(scene, camera));
+        const bloom = new UnrealBloomPass(new THREE.Vector2(512, 512), 0.45, 0.5, 0.93);
+        composer.addPass(bloom);
+        composer.addPass(new OutputPass());
+
+        let visH = 10;
+        function layout() {
+          const w = window.innerWidth;
+          const h = window.innerHeight;
+          renderer.setSize(w, h, false);
+          composer.setSize(w, h);
+          bloom.resolution.set(Math.round(w / 2), Math.round(h / 2));
+          camera.aspect = w / h;
+          const rect = anchor.getBoundingClientRect();
+          const cardPx = rect.height > 40 ? rect.height : h * 0.5;
+          visH = CH * (h / cardPx);
+          const dist = visH / 2 / Math.tan((camera.fov * Math.PI) / 360);
+          camBase.set(0, 0, dist);
+          camera.position.copy(camBase);
+          camera.lookAt(0, 0, 0);
+          camera.updateProjectionMatrix();
+          const cy = rect.height > 40 ? rect.top + rect.height / 2 : h * 0.44;
+          const cx = rect.width > 40 ? rect.left + rect.width / 2 : w / 2;
+          root.position.set(((cx - w / 2) / w) * visH * camera.aspect, -((cy - h / 2) / h) * visH, 0);
+        }
+
+        // Pointer: hover tilts, drag spins further
+        const pointer = { active: false, dragging: false, tx: 0, ty: 0 };
+        const setPointer = (e) => {
+          const nx = (e.clientX / window.innerWidth) * 2 - 1;
+          const ny = (e.clientY / window.innerHeight) * 2 - 1;
+          const k = pointer.dragging ? 1.6 : 1;
+          pointer.ty = nx * 0.55 * k;
+          pointer.tx = ny * 0.32 * k;
+          pointer.active = true;
+        };
+        canvas.addEventListener('pointermove', (e) => {
+          if (e.pointerType === 'mouse' || pointer.dragging) setPointer(e);
+        });
+        canvas.addEventListener('pointerdown', (e) => {
+          pointer.dragging = true;
+          try {
+            canvas.setPointerCapture(e.pointerId);
+          } catch (err) {
+            // ignore
+          }
+          setPointer(e);
+        });
+        const release = () => {
+          pointer.dragging = false;
+          pointer.active = false;
+        };
+        canvas.addEventListener('pointerup', release);
+        canvas.addEventListener('pointercancel', release);
+        canvas.addEventListener('pointerleave', (e) => {
+          if (e.pointerType === 'mouse') release();
+        });
+
+        const fx = { shake: 0, landed: false, t: 0 };
+        let raf = 0;
+        let last = 0;
+        let tl = null;
+
+        function frame(now) {
+          raf = requestAnimationFrame(frame);
+          const dt = Math.min((now - (last || now)) / 1000, 0.05);
+          last = now;
+          fx.t += dt;
+
+          if (fx.landed && !GL_REDUCED) {
+            let tx;
+            let ty;
+            if (pointer.active) {
+              tx = pointer.tx;
+              ty = pointer.ty;
+            } else {
+              ty = Math.sin(fx.t * 0.7) * 0.32;
+              tx = Math.sin(fx.t * 0.5 + 0.8) * 0.1;
+            }
+            const a = 1 - Math.exp(-dt * 6);
+            tilt.rotation.x += (tx - tilt.rotation.x) * a;
+            tilt.rotation.y += (ty - tilt.rotation.y) * a;
+            bob.position.y = Math.sin(fx.t * 1.25) * 0.06;
+            coinPivot.position.z = 0.44 + Math.sin(fx.t * 2.1) * 0.04;
+          } else if (fx.landed && pointer.active) {
+            tilt.rotation.x = pointer.tx;
+            tilt.rotation.y = pointer.ty;
+          }
+
+          rays.rotation.z += dt * 0.07;
+
+          for (let i = 0; i < N; i++) {
+            const i3 = i * 3;
+            if (i < N_AMB) {
+              pPos[i3] += pVel[i3] * dt;
+              pPos[i3 + 1] += pVel[i3 + 1] * dt;
+              if (pPos[i3 + 1] > 4.6) {
+                pPos[i3 + 1] = -4.6;
+                pPos[i3] = (Math.random() - 0.5) * 7;
+              }
+              const tw = 0.35 + 0.65 * Math.abs(Math.sin(fx.t * 1.6 + i));
+              pCol[i3] = pBase[i3] * tw * 0.8;
+              pCol[i3 + 1] = pBase[i3 + 1] * tw * 0.8;
+              pCol[i3 + 2] = pBase[i3 + 2] * tw * 0.8;
+            } else if (pLife[i] > 0) {
+              const drag = Math.pow(0.9, dt * 60);
+              pVel[i3] *= drag;
+              pVel[i3 + 1] = pVel[i3 + 1] * drag - dt * 1.2;
+              pVel[i3 + 2] *= drag;
+              pPos[i3] += pVel[i3] * dt;
+              pPos[i3 + 1] += pVel[i3 + 1] * dt;
+              pPos[i3 + 2] += pVel[i3 + 2] * dt;
+              pLife[i] -= dt * 0.75;
+              const l = Math.max(0, Math.min(1, pLife[i])) * 1.6;
+              pCol[i3] = pBase[i3] * l;
+              pCol[i3 + 1] = pBase[i3 + 1] * l;
+              pCol[i3 + 2] = pBase[i3 + 2] * l;
+            } else {
+              pCol[i3] = pCol[i3 + 1] = pCol[i3 + 2] = 0;
+            }
+          }
+          pGeo.attributes.position.needsUpdate = true;
+          pGeo.attributes.color.needsUpdate = true;
+
+          camera.position.set(
+            camBase.x + (Math.random() - 0.5) * fx.shake,
+            camBase.y + (Math.random() - 0.5) * fx.shake,
+            camBase.z
+          );
+          composer.render();
+        }
+
+        function resetState() {
+          fx.landed = false;
+          fx.shake = 0;
+          tilt.rotation.set(0, 0, 0);
+          bob.position.set(0, 0, 0);
+          rays.material.opacity = 0;
+          rays.scale.setScalar(0.3);
+          glow.material.opacity = 0;
+          glow.scale.setScalar(0.4);
+          bloom.strength = 0.45;
+          shine.intensity = 0;
+          layers.forEach((m) => {
+            m.material.opacity = 0;
+            m.position.z = 0.02;
+            m.scale.setScalar(0.7);
+          });
+          coinPivot.position.z = 0.02;
+          coinPivot.scale.setScalar(0.2);
+          coinSpin.rotation.y = 0;
+          for (let i = N_AMB; i < N; i++) pLife[i] = 0;
+        }
+
+        function finalState() {
+          fly.position.set(0, 0, 0);
+          fly.rotation.set(0, 0, 0);
+          rays.material.opacity = 0.28;
+          rays.scale.setScalar(1.1);
+          glow.material.opacity = 0.45;
+          glow.scale.setScalar(1);
+          layers.forEach((m) => {
+            m.material.opacity = m.userData.opacity;
+            m.position.z = m.userData.z;
+            m.scale.setScalar(1);
+          });
+          coinPivot.position.z = 0.44;
+          coinPivot.scale.setScalar(1);
+          fx.landed = true;
+        }
+
+        function play(onLand) {
+          if (tl) tl.kill();
+          gsap.killTweensOf([fly.position, fly.rotation, fx, rays.scale, rays.material, glow.scale, glow.material, bloom, shine, shine.position, coinPivot.position, coinPivot.scale, coinSpin.rotation]);
+          layers.forEach((m) => gsap.killTweensOf([m.position, m.scale, m.material]));
+          layout();
+          resetState();
+          last = 0;
+          cancelAnimationFrame(raf);
+          raf = requestAnimationFrame(frame);
+
+          if (GL_REDUCED) {
+            finalState();
+            onLand();
+            return;
+          }
+
+          fly.position.set(0.6, -2.2, -34);
+          fly.rotation.set(0.7, -Math.PI * 3, -0.5);
+
+          const land = () => {
+            onLand();
+            burstSparks();
+            fx.shake = 0.22;
+            gsap.to(fx, { shake: 0, duration: 0.45, ease: 'power2.out' });
+            gsap.fromTo(glow.material, { opacity: 0 }, { opacity: 1, duration: 0.08, ease: 'power1.out' });
+            gsap.to(glow.material, { opacity: 0.38, duration: 1.3, delay: 0.08, ease: 'power2.out' });
+            gsap.fromTo(glow.scale, { x: 0.4, y: 0.4, z: 0.4 }, { x: 1.15, y: 1.15, z: 1.15, duration: 0.9, ease: 'expo.out' });
+            gsap.to(glow.scale, { x: 1, y: 1, z: 1, duration: 0.8, delay: 0.9, ease: 'power2.inOut' });
+            gsap.fromTo(rays.scale, { x: 0.3, y: 0.3, z: 0.3 }, { x: 1.1, y: 1.1, z: 1.1, duration: 1.1, ease: 'expo.out' });
+            gsap.fromTo(rays.material, { opacity: 0 }, { opacity: 0.6, duration: 0.25, ease: 'power2.out' });
+            gsap.to(rays.material, { opacity: 0.28, duration: 1.4, delay: 0.25, ease: 'power2.out' });
+            gsap.fromTo(bloom, { strength: 1.6 }, { strength: 0.45, duration: 1.3, ease: 'power3.out' });
+            shine.position.x = -5;
+            gsap.fromTo(shine, { intensity: 90 }, { intensity: 0, duration: 1.0, ease: 'power2.in' });
+            gsap.to(shine.position, { x: 5, duration: 1.0, ease: 'power2.inOut' });
+            layers.forEach((m, i) => {
+              const d = 0.06 + i * 0.07;
+              gsap.to(m.material, { opacity: m.userData.opacity, duration: 0.3, delay: d, ease: 'power1.out' });
+              gsap.to(m.position, { z: m.userData.z, duration: 0.75, delay: d, ease: 'back.out(2.2)' });
+              gsap.to(m.scale, { x: 1, y: 1, z: 1, duration: 0.75, delay: d, ease: 'back.out(2.2)' });
+            });
+            gsap.to(coinPivot.position, { z: 0.44, duration: 0.9, delay: 0.32, ease: 'back.out(2)' });
+            gsap.to(coinPivot.scale, { x: 1, y: 1, z: 1, duration: 0.9, delay: 0.32, ease: 'back.out(2)' });
+            gsap.fromTo(coinSpin.rotation, { y: -Math.PI * 4 }, { y: 0, duration: 1.2, delay: 0.32, ease: 'power3.out' });
+          };
+
+          tl = gsap.timeline();
+          tl.to(fly.position, { x: 0, y: 0.12, z: 1.1, duration: 0.82, ease: 'power3.out' }, 0)
+            .to(fly.rotation, { x: -0.1, y: -0.3, z: 0.05, duration: 0.82, ease: 'power2.out' }, 0)
+            .call(() => {
+              land();
+            }, null, 0.62)
+            .to(fly.position, { y: 0, z: 0, duration: 1.1, ease: 'elastic.out(1, 0.45)' }, 0.82)
+            .to(fly.rotation, { x: 0, y: 0, z: 0, duration: 1.1, ease: 'elastic.out(1, 0.45)' }, 0.82)
+            .call(() => {
+              fx.landed = true;
+              fx.t = 0;
+            }, null, 1.5);
+        }
+
+        function stop() {
+          if (tl) tl.kill();
+          cancelAnimationFrame(raf);
+          raf = 0;
+        }
+
+        window.addEventListener(
+          'resize',
+          () => {
+            if (raf) layout();
+          },
+          { passive: true }
+        );
+
+        return { play, stop, layout };
+      }
+
+      window.StarGL = {
+        supported: glSupported,
+        preload() {
+          if (glSupported()) loadGlModules().catch(() => {});
+        },
+        async open(modal, onLand) {
+          try {
+            const canvas = document.getElementById('starGlCanvas');
+            const anchor = document.getElementById('starCard');
+            if (!glEngine) {
+              glBuilding = glBuilding || buildEngine(canvas, anchor);
+              glEngine = await withTimeout(glBuilding, 12000);
+            }
+            if (!modal.classList.contains('is-open')) return true;
+            glEngine.play(onLand);
+            return true;
+          } catch (err) {
+            console.warn('[StarGL] falling back to CSS card:', err);
+            glBuilding = null;
+            return false;
+          }
+        },
+        close() {
+          if (glEngine) glEngine.stop();
+        },
+      };
     </script>
   </body>
 </html>

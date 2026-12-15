@@ -49,7 +49,7 @@
 
     <style>
       /* ======================================================================
-         AI Kickoff — Official Hamster Hub Holiday Landing Page (v35)
+         AI Kickoff — Official Hamster Hub Holiday Landing Page (v36)
          - Star Pass card rendered in real-time WebGL (Three.js + GSAP, lazy CDN):
            metal slab, iridescent face, custom soidao & friends sprites, 3D logo coin,
            Hamster Hub orange matte-grain backdrop, bloom, spark burst; CSS 3D fallback
@@ -7239,7 +7239,7 @@
         const [logoImg, hamsterTex, catTex, treeLTex, treeRTex] = await Promise.all([
           loadImg('img/logo.png?v=14'),
           loadTex('img/star-hamster-pole.webp'),
-          loadTex('img/star-cat-friends.webp'),
+          loadTex('img/star-cat-friends.webp?v=36'),
           loadTex('img/layer-trees-left.webp'),
           loadTex('img/layer-trees-right.webp'),
         ]);
@@ -7403,7 +7403,7 @@
         addLayer(treeLTex, 1.44, 1.58, -1.0, -0.14, 0.11, 0.86);
         addLayer(treeRTex, 1.4, 1.56, 1.0, -0.14, 0.11, 0.86);
         addLayer(hamsterTex, 1.55, 1.98, -0.68, -0.06, 0.26, 1);
-        addLayer(catTex, 1.55, 1.72, 0.64, -0.2, 0.32, 1);
+        addLayer(catTex, 1.59, 1.68, 0.62, -0.22, 0.32, 1);
 
         // 3D logo coin floating above the card face
         const coinTex = canvasTex(paintCoinFace(logoImg));

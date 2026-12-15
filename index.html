@@ -49,7 +49,7 @@
 
     <style>
       /* ======================================================================
-         AI Kickoff — Official Hamster Hub Holiday Landing Page (v37)
+         AI Kickoff — Official Hamster Hub Holiday Landing Page (v38)
          - Star Pass card rendered in real-time WebGL (Three.js + GSAP, lazy CDN):
            metal slab, iridescent face, custom soidao & friends sprites, 3D logo coin,
            Hamster Hub orange matte-grain backdrop, bloom, spark burst; CSS 3D fallback
@@ -1706,22 +1706,56 @@
         color: var(--ink-primary);
       }
 
-      /* Bottom Star Pass Ticket Banner (Dark Obsidian + Hamster Hub Orange Glow) */
+      /* Bottom Star Pass Relic Banner (Sacred Obsidian + Radiant Hamster Hub Orange/Gold Aura) */
+      @keyframes prizeAuraSweep {
+        0%,
+        18% {
+          transform: translate3d(-135%, 0, 0) skewX(-22deg);
+          opacity: 0;
+        }
+        38% {
+          opacity: 0.72;
+        }
+        62% {
+          transform: translate3d(260%, 0, 0) skewX(-22deg);
+          opacity: 0;
+        }
+        100% {
+          transform: translate3d(260%, 0, 0) skewX(-22deg);
+          opacity: 0;
+        }
+      }
+
+      @keyframes prizeRelicFloat {
+        0%,
+        100% {
+          transform: rotate(-5deg) translate3d(0, 0, 0);
+        }
+        50% {
+          transform: rotate(-3deg) translate3d(0, -3px, 0);
+        }
+      }
+
       .bento-tile--prize {
         position: relative;
+        overflow: hidden;
         flex-direction: row;
         align-items: center;
         justify-content: space-between;
         gap: 18px;
-        padding: 14px 22px;
+        padding: 15px 24px;
         border-radius: 20px;
-        border: 1px solid rgba(246, 189, 78, 0.44);
+        border: 1.5px solid rgba(255, 212, 112, 0.58);
         background:
-          radial-gradient(ellipse 56% 145% at 8% 55%, rgba(245, 130, 32, 0.44) 0%, rgba(196, 84, 16, 0.18) 46%, rgba(16, 13, 20, 0) 76%),
-          linear-gradient(108deg, #211510 0%, #15121a 54%, #100e15 100%);
+          radial-gradient(circle 92px at 46px 50%, rgba(255, 198, 86, 0.42) 0%, rgba(245, 128, 28, 0.22) 48%, rgba(14, 11, 18, 0) 78%),
+          radial-gradient(ellipse 64% 160% at 14% 50%, rgba(245, 130, 32, 0.46) 0%, rgba(176, 72, 14, 0.18) 46%, rgba(12, 10, 17, 0) 76%),
+          radial-gradient(ellipse 38% 120% at 88% 50%, rgba(255, 186, 68, 0.24) 0%, rgba(12, 10, 17, 0) 72%),
+          linear-gradient(108deg, #1d120c 0%, #120f17 52%, #0c0a12 100%);
         box-shadow:
-          0 12px 28px rgba(14, 10, 22, 0.24),
-          inset 0 1px 0 rgba(255, 224, 150, 0.22);
+          0 14px 32px rgba(12, 8, 20, 0.34),
+          0 0 26px rgba(245, 140, 36, 0.24),
+          inset 0 1px 0 rgba(255, 236, 178, 0.38),
+          inset 0 -1px 0 rgba(245, 130, 32, 0.24);
         -webkit-mask-image:
           radial-gradient(circle 9px at 0% 50%, transparent 0, transparent 9px, #000 9.5px),
           radial-gradient(circle 9px at 100% 50%, transparent 0, transparent 9px, #000 9.5px);
@@ -1732,43 +1766,68 @@
         mask-composite: intersect;
       }
 
+      /* Celestial twinkling star dust inside the dark sacred backdrop */
       .bento-tile--prize::before {
         content: '';
         position: absolute;
-        inset: 5px 12px;
-        border-radius: 15px;
-        border: 1px solid rgba(246, 189, 78, 0.18);
+        inset: 0;
         pointer-events: none;
+        background:
+          radial-gradient(circle 1.5px at 22% 24%, rgba(255, 240, 200, 0.85), transparent 100%),
+          radial-gradient(circle 1.2px at 36% 76%, rgba(255, 214, 128, 0.72), transparent 100%),
+          radial-gradient(circle 1.6px at 58% 22%, rgba(255, 244, 214, 0.8), transparent 100%),
+          radial-gradient(circle 1.2px at 66% 72%, rgba(255, 204, 112, 0.7), transparent 100%),
+          radial-gradient(circle 1.5px at 74% 30%, rgba(255, 240, 204, 0.82), transparent 100%);
+      }
+
+      /* Sacred golden light beam gliding slowly across the banner */
+      .bento-tile--prize::after {
+        content: '';
+        position: absolute;
+        top: -20%;
+        bottom: -20%;
+        left: 0;
+        width: 34%;
+        pointer-events: none;
+        background: linear-gradient(
+          90deg,
+          rgba(255, 224, 140, 0) 0%,
+          rgba(255, 232, 166, 0.24) 50%,
+          rgba(255, 224, 140, 0) 100%
+        );
+        animation: prizeAuraSweep 5.2s var(--ease-out) infinite;
       }
 
       .prize-mini-pass {
         position: relative;
+        z-index: 1;
         width: 48px;
         height: 60px;
         border-radius: 10px;
         flex-shrink: 0;
-        padding: 3px;
-        background: linear-gradient(145deg, #ffe7a3 0%, #d8962e 52%, #fff2c6 100%);
+        padding: 2.5px;
+        background: linear-gradient(145deg, #fff5cf 0%, #f6bc48 48%, #fff1bf 100%);
         box-shadow:
-          0 8px 18px rgba(0, 0, 0, 0.42),
-          0 0 18px rgba(245, 130, 32, 0.28);
-        transform: rotate(-5deg);
-        transition: transform 220ms var(--ease-out);
+          0 8px 18px rgba(0, 0, 0, 0.5),
+          0 0 22px rgba(255, 192, 72, 0.55),
+          0 0 38px rgba(245, 130, 32, 0.34);
+        animation: prizeRelicFloat 3.6s ease-in-out infinite;
+        transition: transform 220ms var(--ease-out), box-shadow 220ms ease;
       }
 
       .prize-mini-pass__inner {
         width: 100%;
         height: 100%;
-        border-radius: 7px;
+        border-radius: 7.5px;
         overflow: hidden;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: space-between;
-        padding: 5px 3px 0;
+        padding: 6px 3px 0;
         background:
-          radial-gradient(circle at 50% 34%, rgba(255, 178, 72, 0.34), rgba(20, 22, 54, 0) 70%),
-          linear-gradient(180deg, #1a2154 0%, #101433 100%);
+          radial-gradient(circle at 50% 36%, rgba(255, 206, 98, 0.45), rgba(20, 22, 54, 0) 72%),
+          linear-gradient(180deg, #1b2258 0%, #0e1230 100%);
       }
 
       .prize-mini-pass__logo {
@@ -1776,28 +1835,31 @@
         height: 28px;
         border-radius: 50%;
         object-fit: cover;
-        border: 1.5px solid #ffd978;
-        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+        border: 1.5px solid #ffe494;
+        box-shadow:
+          0 0 10px rgba(255, 212, 108, 0.6),
+          0 2px 6px rgba(0, 0, 0, 0.45);
       }
 
       .prize-mini-pass__stub {
         width: 100%;
         height: 14px;
-        background: linear-gradient(180deg, #c92434 0%, #981322 100%);
-        border-top: 1.5px dotted rgba(255, 224, 152, 0.85);
+        background: linear-gradient(180deg, #cf2434 0%, #8f1020 100%);
         display: grid;
         place-items: center;
       }
 
       .prize-mini-pass__stub::after {
-        content: '';
-        width: 18px;
-        height: 3px;
-        border-radius: 999px;
-        background: rgba(255, 236, 178, 0.9);
+        content: '✦';
+        font-size: 9px;
+        line-height: 1;
+        color: #ffeaad;
+        text-shadow: 0 0 6px rgba(255, 224, 130, 0.85);
       }
 
       .prize-tile__copy {
+        position: relative;
+        z-index: 1;
         flex: 1;
         min-width: 0;
         display: flex;
@@ -1835,10 +1897,14 @@
       .bento-title {
         margin: 0;
         font-family: var(--font-heading);
-        font-size: 1.06rem;
+        font-size: 1.08rem;
         font-weight: 700;
         line-height: 1.32;
-        color: #fffaf0;
+        background: linear-gradient(180deg, #ffffff 0%, #fff0c7 62%, #ffd37d 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        filter: drop-shadow(0 0 14px rgba(255, 178, 66, 0.36));
       }
 
       .prize-tile__sub {
@@ -3519,10 +3585,10 @@
       }
 
       .prize-tile__right {
+        position: relative;
+        z-index: 1;
         display: flex;
         align-items: center;
-        padding-left: 18px;
-        border-left: 1.5px dashed rgba(246, 189, 78, 0.34);
         flex-shrink: 0;
       }
 
@@ -3530,18 +3596,19 @@
         display: inline-flex;
         align-items: center;
         gap: 5px;
-        padding: 9px 16px;
+        padding: 9px 18px;
         border-radius: var(--radius-pill);
-        background: linear-gradient(135deg, #ffe394 0%, #f59b2a 100%);
-        color: #1e0f04;
+        background: linear-gradient(135deg, #fff0ba 0%, #ffbe4a 45%, #f28c1c 100%);
+        color: #1e0e03;
         font-family: var(--font-heading);
-        font-size: 0.82rem;
+        font-size: 0.84rem;
         font-weight: 700;
         white-space: nowrap;
         box-shadow:
-          0 3px 0 #b35c0a,
-          0 8px 18px rgba(245, 130, 32, 0.32);
-        transition: transform 160ms var(--ease-out), filter 160ms ease;
+          0 3px 0 #a85206,
+          0 0 22px rgba(255, 184, 64, 0.52),
+          inset 0 1px 0 rgba(255, 255, 255, 0.75);
+        transition: transform 160ms var(--ease-out), box-shadow 180ms ease, filter 160ms ease;
       }
 
       .point-chip--interactive {
@@ -4473,7 +4540,7 @@
         }
 
         .prize-tile__right {
-          padding-left: 9px;
+          padding-left: 0;
         }
 
         .prize-cta-pill {

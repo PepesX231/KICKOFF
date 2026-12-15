@@ -47,7 +47,7 @@
          AI Kickoff — Official Hamster Hub Holiday Landing Page (v31)
          - Star Pass card rendered in real-time WebGL (Three.js + GSAP, lazy CDN):
            metal slab, iridescent face, pop-out official art layers, 3D logo coin,
-           bloom, god-rays, spark burst; CSS 3D card below is the fallback
+           bloom, spark burst; CSS 3D card below is the fallback
          - CSS fallback card: solid gold slab (front, back, edge), spins in from
            deep space, gold light burst, layered depth portal, holo foil,
            idle orbit + spring tilt, Hamster Hub logo medallion
@@ -3776,19 +3776,6 @@
           inset 0 0 34px rgba(0, 0, 0, 0.85);
       }
 
-      .sm-window::before {
-        content: '';
-        position: absolute;
-        inset: -20%;
-        background: repeating-conic-gradient(
-          from 0deg at 50% 47%,
-          rgba(255, 220, 140, 0.09) 0deg 4deg,
-          rgba(255, 220, 140, 0) 4deg 14deg
-        );
-        -webkit-mask-image: radial-gradient(circle at 50% 47%, #000 10%, transparent 58%);
-        mask-image: radial-gradient(circle at 50% 47%, #000 10%, transparent 58%);
-      }
-
       .sm-window::after {
         content: '';
         position: absolute;
@@ -5030,7 +5017,6 @@
       </button>
 
       <div class="star-stage">
-        <div class="sm-rays" aria-hidden="true"></div>
         <div class="sm-flash" aria-hidden="true"></div>
         <div class="sm-ring" aria-hidden="true"></div>
 
@@ -5085,23 +5071,15 @@
               <div class="sm-foot" aria-hidden="true">
                 <span class="sm-title sm-gold-text">STAR PASS</span>
                 <span class="sm-sub">ชวนเพื่อน 10 คน รับบัตรสอยดาว</span>
-                <span class="sm-row">
-                  <span class="sm-tag">2026</span>
-                  <span class="sm-tag">AI KICKOFF</span>
-                  <span class="sm-tag sm-tag--fill">NEW YEAR</span>
-                </span>
               </div>
             </div>
           </div>
           </div>
         </div>
-
-        <div class="star-ribbon" aria-hidden="true">✦ NEW YEAR STAR PASS 2026 ✦</div>
       </div>
 
       <div class="star-meta">
         <h3 id="starModalTitle" class="star-meta__title" data-course="starMission"></h3>
-        <p class="star-meta__hint">ลากหรือขยับเมาส์บนบัตรเพื่อหมุนดูมุม 3 มิติ</p>
         <div class="star-actions">
           <button type="button" class="star-btn star-btn--primary" id="copyInviteBtn">
             <span id="copyInviteLabel">คัดลอกลิงก์ชวนเพื่อน</span>
@@ -6539,7 +6517,7 @@
       // ======================================================================
       // StarGL: real-time WebGL Star Pass card (Three.js + GSAP, lazy-loaded)
       // Gold metal slab with iridescent clearcoat face, official Hamster Hub
-      // art as pop-out depth layers, 3D logo coin, bloom, god-rays, sparks.
+      // art as pop-out depth layers, 3D logo coin, bloom, sparks.
       // ======================================================================
       const GL_REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       let glModules = null;
@@ -6634,20 +6612,6 @@
         x.save();
         x.clip();
 
-        // Light rays fanning out behind the logo coin
-        x.translate(W / 2, 282);
-        for (let i = 0; i < 40; i++) {
-          x.rotate((Math.PI * 2) / 40);
-          x.fillStyle = i % 2 ? 'rgba(255, 226, 160, 0.05)' : 'rgba(255, 226, 160, 0.085)';
-          x.beginPath();
-          x.moveTo(0, 0);
-          x.lineTo(1100, -46);
-          x.lineTo(1100, 46);
-          x.closePath();
-          x.fill();
-        }
-        x.setTransform(1, 0, 0, 1, 0, 0);
-
         const halo = x.createRadialGradient(W / 2, 282, 10, W / 2, 282, 360);
         halo.addColorStop(0, 'rgba(255, 236, 190, 0.55)');
         halo.addColorStop(1, 'rgba(255, 236, 190, 0)');
@@ -6725,38 +6689,18 @@
         setSpacing(x, 16);
         x.lineWidth = 10;
         x.strokeStyle = 'rgba(40, 24, 4, 0.9)';
-        x.strokeText('STAR PASS', W / 2 + 8, 1150);
-        const tg = x.createLinearGradient(0, 1090, 0, 1210);
+        x.strokeText('STAR PASS', W / 2 + 8, 1180);
+        const tg = x.createLinearGradient(0, 1120, 0, 1240);
         tg.addColorStop(0, '#fff7d6');
         tg.addColorStop(0.5, '#f3cf72');
         tg.addColorStop(1, '#b07c22');
         x.fillStyle = tg;
-        x.fillText('STAR PASS', W / 2 + 8, 1150);
+        x.fillText('STAR PASS', W / 2 + 8, 1180);
 
         x.font = '600 46px Prompt, sans-serif';
         setSpacing(x, 0);
         x.fillStyle = '#fff1cc';
-        x.fillText('\u0e0a\u0e27\u0e19\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e19 10 \u0e04\u0e19 \u0e23\u0e31\u0e1a\u0e1a\u0e31\u0e15\u0e23\u0e2a\u0e2d\u0e22\u0e14\u0e32\u0e27', W / 2, 1238);
-
-        // Tag pills
-        const tags = ['2026', 'AI KICKOFF', 'NEW YEAR'];
-        x.font = '700 30px Prompt, sans-serif';
-        setSpacing(x, 3);
-        const pad = 26;
-        const gap = 18;
-        const widths = tags.map((t) => x.measureText(t).width + pad * 2);
-        let tx = W / 2 - (widths.reduce((a, b) => a + b, 0) + gap * (tags.length - 1)) / 2;
-        tags.forEach((t, i) => {
-          roundRectPath(x, tx, 1290, widths[i], 58, 14);
-          x.fillStyle = 'rgba(20, 16, 28, 0.85)';
-          x.fill();
-          x.lineWidth = 2.5;
-          x.strokeStyle = 'rgba(243, 207, 114, 0.85)';
-          x.stroke();
-          x.fillStyle = '#f6dc94';
-          x.fillText(t, tx + widths[i] / 2 + 1.5, 1320);
-          tx += widths[i] + gap;
-        });
+        x.fillText('\u0e0a\u0e27\u0e19\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e19 10 \u0e04\u0e19 \u0e23\u0e31\u0e1a\u0e1a\u0e31\u0e15\u0e23\u0e2a\u0e2d\u0e22\u0e14\u0e32\u0e27', W / 2, 1275);
         return c;
       }
 
@@ -6837,35 +6781,6 @@
         x.clip();
         x.drawImage(logoImg, S * 0.1, S * 0.1, S * 0.8, S * 0.8);
         x.restore();
-        return c;
-      }
-
-      function paintRays() {
-        const S = 1024;
-        const c = document.createElement('canvas');
-        c.width = S;
-        c.height = S;
-        const x = c.getContext('2d');
-        x.translate(S / 2, S / 2);
-        for (let i = 0; i < 56; i++) {
-          x.rotate((Math.PI * 2) / 56);
-          const w = i % 3 === 0 ? 16 : 7;
-          x.fillStyle = i % 3 === 0 ? 'rgba(255, 224, 150, 0.55)' : 'rgba(255, 210, 120, 0.28)';
-          x.beginPath();
-          x.moveTo(0, 0);
-          x.lineTo(S * 0.7, -w);
-          x.lineTo(S * 0.7, w);
-          x.closePath();
-          x.fill();
-        }
-        x.setTransform(1, 0, 0, 1, 0, 0);
-        x.globalCompositeOperation = 'destination-in';
-        const m = x.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2);
-        m.addColorStop(0, 'rgba(0,0,0,1)');
-        m.addColorStop(0.15, 'rgba(0,0,0,0.9)');
-        m.addColorStop(1, 'rgba(0,0,0,0)');
-        x.fillStyle = m;
-        x.fillRect(0, 0, S, S);
         return c;
       }
 
@@ -7133,21 +7048,6 @@
         coinPivot.position.set(0, 1.2, 0.44);
         tilt.add(coinPivot);
 
-        // God-rays + flash glow behind the card
-        const rays = new THREE.Mesh(
-          new THREE.PlaneGeometry(11, 11),
-          new THREE.MeshBasicMaterial({
-            map: canvasTex(paintRays()),
-            transparent: true,
-            depthWrite: false,
-            blending: THREE.AdditiveBlending,
-            toneMapped: false,
-            opacity: 0,
-          })
-        );
-        rays.position.z = -1.6;
-        bob.add(rays);
-
         const glow = new THREE.Mesh(
           new THREE.PlaneGeometry(9, 9),
           new THREE.MeshBasicMaterial({
@@ -7314,7 +7214,6 @@
             tilt.rotation.y = pointer.ty;
           }
 
-          rays.rotation.z += dt * 0.07;
 
           for (let i = 0; i < N; i++) {
             const i3 = i * 3;
@@ -7362,8 +7261,6 @@
           fx.shake = 0;
           tilt.rotation.set(0, 0, 0);
           bob.position.set(0, 0, 0);
-          rays.material.opacity = 0;
-          rays.scale.setScalar(0.3);
           glow.material.opacity = 0;
           glow.scale.setScalar(0.4);
           bloom.strength = 0.45;
@@ -7382,8 +7279,6 @@
         function finalState() {
           fly.position.set(0, 0, 0);
           fly.rotation.set(0, 0, 0);
-          rays.material.opacity = 0.28;
-          rays.scale.setScalar(1.1);
           glow.material.opacity = 0.45;
           glow.scale.setScalar(1);
           layers.forEach((m) => {
@@ -7398,7 +7293,7 @@
 
         function play(onLand) {
           if (tl) tl.kill();
-          gsap.killTweensOf([fly.position, fly.rotation, fx, rays.scale, rays.material, glow.scale, glow.material, bloom, shine, shine.position, coinPivot.position, coinPivot.scale, coinSpin.rotation]);
+          gsap.killTweensOf([fly.position, fly.rotation, fx, glow.scale, glow.material, bloom, shine, shine.position, coinPivot.position, coinPivot.scale, coinSpin.rotation]);
           layers.forEach((m) => gsap.killTweensOf([m.position, m.scale, m.material]));
           layout();
           resetState();
@@ -7424,9 +7319,6 @@
             gsap.to(glow.material, { opacity: 0.38, duration: 1.3, delay: 0.08, ease: 'power2.out' });
             gsap.fromTo(glow.scale, { x: 0.4, y: 0.4, z: 0.4 }, { x: 1.15, y: 1.15, z: 1.15, duration: 0.9, ease: 'expo.out' });
             gsap.to(glow.scale, { x: 1, y: 1, z: 1, duration: 0.8, delay: 0.9, ease: 'power2.inOut' });
-            gsap.fromTo(rays.scale, { x: 0.3, y: 0.3, z: 0.3 }, { x: 1.1, y: 1.1, z: 1.1, duration: 1.1, ease: 'expo.out' });
-            gsap.fromTo(rays.material, { opacity: 0 }, { opacity: 0.6, duration: 0.25, ease: 'power2.out' });
-            gsap.to(rays.material, { opacity: 0.28, duration: 1.4, delay: 0.25, ease: 'power2.out' });
             gsap.fromTo(bloom, { strength: 1.6 }, { strength: 0.45, duration: 1.3, ease: 'power3.out' });
             shine.position.x = -5;
             gsap.fromTo(shine, { intensity: 90 }, { intensity: 0, duration: 1.0, ease: 'power2.in' });

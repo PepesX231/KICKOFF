@@ -44,7 +44,9 @@
 
     <style>
       /* ======================================================================
-         AI Kickoff — Official Hamster Hub Holiday Landing Page (v27)
+         AI Kickoff — Official Hamster Hub Holiday Landing Page (v28)
+         - Interactive Holographic 3D Lucky Star Ticket modal (invite 10 friends
+           mission) with damped spring tilt & official Hamster Hub badge
          - Dedicated mobile layout (max-width 760px): one screen, no scroll,
            round logo, snow scene with mascots, snow-capped ticket, 2x2 topic
            tiles + CTA in the thumb zone; topics open the detail bottom sheet
@@ -3366,6 +3368,609 @@
           transition: none;
         }
       }
+
+      /* ======================================================================
+         Interactive Star Ticket Triggers & Holographic 3D Card Modal (v28)
+         ====================================================================== */
+      .bento-tile--interactive {
+        width: 100%;
+        border: 1.5px solid rgba(235, 192, 92, 0.72);
+        font-family: inherit;
+        text-align: left;
+        cursor: pointer;
+        touch-action: manipulation;
+        transition:
+          transform 160ms var(--ease-out),
+          box-shadow 180ms ease;
+      }
+
+      .bento-tile--interactive:active {
+        transform: scale(0.985);
+      }
+
+      .bento-tile--interactive:focus-visible {
+        outline: 3px solid var(--accent-blue);
+        outline-offset: 2px;
+      }
+
+      .prize-tile__right {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-shrink: 0;
+      }
+
+      .prize-cta-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 6px 13px;
+        border-radius: var(--radius-pill);
+        background: linear-gradient(135deg, #6858f0 0%, #c84ee0 100%);
+        color: #ffffff;
+        font-family: var(--font-heading);
+        font-size: 0.76rem;
+        font-weight: 700;
+        white-space: nowrap;
+        box-shadow:
+          0 3px 0 #4732a8,
+          0 8px 16px rgba(104, 88, 240, 0.28);
+        transition: transform 160ms var(--ease-out);
+      }
+
+      .point-chip--interactive {
+        width: 100%;
+        font-family: inherit;
+        text-align: left;
+        cursor: pointer;
+        touch-action: manipulation;
+        transition:
+          transform 160ms var(--ease-out),
+          box-shadow 180ms ease,
+          border-color 180ms ease;
+      }
+
+      .point-chip--interactive:active {
+        transform: scale(0.975);
+      }
+
+      .point-chip--interactive:focus-visible {
+        outline: 3px solid var(--accent-blue);
+        outline-offset: 2px;
+      }
+
+      .point-chip__body {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 3px;
+        min-width: 0;
+        flex: 1;
+      }
+
+      .point-chip__cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 3px;
+        padding: 2px 9px;
+        border-radius: var(--radius-pill);
+        background: linear-gradient(135deg, #6858f0 0%, #c84ee0 100%);
+        color: #ffffff;
+        font-family: var(--font-heading);
+        font-size: 0.68rem;
+        font-weight: 700;
+        line-height: 1.35;
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        .bento-tile--interactive:hover {
+          transform: translate3d(0, -2px, 0);
+          box-shadow: 0 12px 24px rgba(196, 134, 24, 0.2);
+        }
+
+        .bento-tile--interactive:hover .prize-cta-pill {
+          transform: translate3d(2px, 0, 0);
+        }
+
+        .point-chip--interactive:hover {
+          transform: translate3d(0, -1px, 0);
+          border-color: #d9a84e;
+          box-shadow: 0 8px 18px rgba(196, 134, 24, 0.16);
+        }
+      }
+
+      /* Holographic 3D Lucky Star Ticket Spotlight Modal */
+      .star-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        padding: max(20px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+        background:
+          radial-gradient(circle at 72% 22%, rgba(126, 74, 242, 0.44) 0%, rgba(126, 74, 242, 0) 46%),
+          radial-gradient(circle at 24% 82%, rgba(112, 54, 218, 0.42) 0%, rgba(112, 54, 218, 0) 48%),
+          rgba(10, 7, 20, 0.9);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        opacity: 0;
+        transition: opacity 220ms var(--ease-out);
+      }
+
+      .star-modal[hidden] {
+        display: none;
+      }
+
+      .star-modal.is-open {
+        opacity: 1;
+        transition: opacity 260ms var(--ease-out);
+      }
+
+      .star-close {
+        position: absolute;
+        top: max(18px, env(safe-area-inset-top));
+        right: 18px;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        background: rgba(255, 255, 255, 0.1);
+        color: #ffffff;
+        font-size: 1.45rem;
+        line-height: 1;
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        touch-action: manipulation;
+        transition:
+          transform 150ms var(--ease-out),
+          background-color 160ms ease;
+      }
+
+      .star-close:active {
+        transform: scale(0.94);
+      }
+
+      .star-close:focus-visible {
+        outline: 3px solid #c4b5fd;
+        outline-offset: 2px;
+      }
+
+      .star-stage {
+        perspective: 1100px;
+        display: grid;
+        place-items: center;
+        opacity: 0;
+        transform: translate3d(0, 22px, 0) scale(0.92) rotateY(-12deg);
+        transition:
+          transform 220ms var(--ease-out),
+          opacity 200ms var(--ease-out);
+      }
+
+      .star-modal.is-open .star-stage {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1) rotateY(0deg);
+        transition:
+          transform 440ms var(--ease-out),
+          opacity 320ms var(--ease-out);
+      }
+
+      .star-card {
+        position: relative;
+        width: min(82vw, 310px);
+        aspect-ratio: 3 / 4;
+        border-radius: 26px;
+        transform-style: preserve-3d;
+        cursor: grab;
+        user-select: none;
+        touch-action: none;
+        box-shadow:
+          0 28px 64px rgba(0, 0, 0, 0.58),
+          0 0 42px rgba(154, 108, 255, 0.34),
+          inset 0 0 0 1.5px rgba(255, 255, 255, 0.72);
+      }
+
+      .star-card:active {
+        cursor: grabbing;
+      }
+
+      .star-card__surface {
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 22% 18%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0) 44%),
+          radial-gradient(circle at 82% 24%, rgba(255, 168, 232, 0.92) 0%, rgba(255, 168, 232, 0) 52%),
+          radial-gradient(circle at 18% 76%, rgba(124, 234, 255, 0.92) 0%, rgba(124, 234, 255, 0) 52%),
+          radial-gradient(circle at 80% 78%, rgba(152, 148, 255, 0.9) 0%, rgba(152, 148, 255, 0) 54%),
+          conic-gradient(
+            from 210deg at 52% 48%,
+            #8ca6ff 0deg,
+            #f7a4ea 68deg,
+            #fff7e6 135deg,
+            #9bf4ff 210deg,
+            #b89cff 285deg,
+            #8ca6ff 360deg
+          );
+      }
+
+      .star-card__foil {
+        position: absolute;
+        inset: -35%;
+        background: conic-gradient(
+          from 0deg,
+          rgba(255, 120, 220, 0.35),
+          rgba(110, 235, 255, 0.4),
+          rgba(255, 240, 160, 0.36),
+          rgba(148, 122, 255, 0.42),
+          rgba(255, 120, 220, 0.35)
+        );
+        mix-blend-mode: color-dodge;
+        opacity: 0.42;
+        pointer-events: none;
+        will-change: transform;
+      }
+
+      .star-card__glare {
+        position: absolute;
+        inset: -20%;
+        background: radial-gradient(
+          circle at 50% 50%,
+          rgba(255, 255, 255, 0.78) 0%,
+          rgba(255, 255, 255, 0.24) 26%,
+          rgba(255, 255, 255, 0) 60%
+        );
+        mix-blend-mode: overlay;
+        opacity: 0.55;
+        pointer-events: none;
+        will-change: transform;
+      }
+
+      .star-card__sweep {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          115deg,
+          rgba(255, 255, 255, 0) 24%,
+          rgba(255, 255, 255, 0.65) 48%,
+          rgba(255, 255, 255, 0) 70%
+        );
+        transform: translate3d(-120%, 0, 0);
+        pointer-events: none;
+      }
+
+      .star-modal.is-open .star-card__sweep {
+        animation: starFoilSweep 920ms var(--ease-in-out) 160ms both;
+      }
+
+      .star-card__grain {
+        position: absolute;
+        inset: 0;
+        opacity: 0.14;
+        mix-blend-mode: soft-light;
+        pointer-events: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      }
+
+      /* 3D layered card content */
+      .star-card__content {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        height: 100%;
+        padding: 16px 16px 15px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+        transform-style: preserve-3d;
+      }
+
+      .star-card__brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 4px 12px 4px 5px;
+        border-radius: var(--radius-pill);
+        background: rgba(34, 46, 76, 0.8);
+        border: 1px solid rgba(255, 255, 255, 0.42);
+        color: #ffffff;
+        font-family: var(--font-heading);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        transform: translateZ(20px);
+        box-shadow: 0 6px 14px rgba(24, 34, 68, 0.24);
+      }
+
+      .star-card__brand img {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        display: block;
+        border: 1.5px solid rgba(255, 255, 255, 0.85);
+      }
+
+      .star-card__center {
+        position: relative;
+        width: 224px;
+        height: 224px;
+        display: grid;
+        place-items: center;
+        transform-style: preserve-3d;
+        margin: -6px 0;
+      }
+
+      .star-card__ring {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        transform: translateZ(16px);
+        animation: starRingSpin 34s linear infinite;
+      }
+
+      .star-card__ring text {
+        font-family: var(--font-heading);
+        font-size: 13.5px;
+        font-weight: 700;
+        letter-spacing: 3.2px;
+        fill: #2c3558;
+      }
+
+      .star-card__emblem {
+        position: relative;
+        width: 136px;
+        height: 136px;
+        transform: translateZ(38px);
+        filter: drop-shadow(0 14px 20px rgba(62, 46, 138, 0.34));
+      }
+
+      .star-card__specs {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        transform: translateZ(18px);
+      }
+
+      .star-spec-row {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .star-pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 28px;
+        padding: 0 11px;
+        border-radius: 999px;
+        background: rgba(44, 58, 86, 0.82);
+        border: 1px solid rgba(255, 255, 255, 0.32);
+        color: #f4f7ff;
+        font-family: var(--font-heading);
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        white-space: nowrap;
+      }
+
+      .star-pill--line {
+        flex: 1;
+        padding: 0 12px;
+      }
+
+      .star-pill--line span {
+        display: block;
+        width: 100%;
+        height: 1.5px;
+        border-radius: 99px;
+        background: rgba(255, 255, 255, 0.52);
+      }
+
+      .star-pill--wide {
+        width: 100%;
+        justify-content: space-between;
+        height: 30px;
+        padding: 0 13px;
+        font-size: 0.66rem;
+        letter-spacing: 0.03em;
+      }
+
+      .star-pill--wide em {
+        font-style: normal;
+        color: #fde68a;
+      }
+
+      /* Mission info & actions below card */
+      .star-meta {
+        width: min(92vw, 390px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 8px;
+        opacity: 0;
+        transform: translate3d(0, 12px, 0);
+        transition:
+          transform 200ms var(--ease-out),
+          opacity 180ms var(--ease-out);
+      }
+
+      .star-modal.is-open .star-meta {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+        transition:
+          transform 360ms var(--ease-out) 70ms,
+          opacity 280ms var(--ease-out) 70ms;
+      }
+
+      .star-meta__title {
+        margin: 0;
+        font-family: var(--font-heading);
+        font-size: clamp(1.04rem, 3.8vw, 1.24rem);
+        font-weight: 700;
+        line-height: 1.35;
+        color: #ffffff;
+      }
+
+      .star-meta__hint {
+        margin: 0;
+        font-size: 0.82rem;
+        color: rgba(226, 218, 255, 0.78);
+      }
+
+      .star-actions {
+        margin-top: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .star-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        min-height: 44px;
+        padding: 0 20px;
+        border-radius: var(--radius-pill);
+        border: 0;
+        font-family: var(--font-heading);
+        font-size: 0.9rem;
+        font-weight: 700;
+        cursor: pointer;
+        touch-action: manipulation;
+        transition:
+          transform 150ms var(--ease-out),
+          background-color 180ms ease,
+          box-shadow 180ms ease;
+      }
+
+      .star-btn:active {
+        transform: scale(0.97);
+      }
+
+      .star-btn:focus-visible {
+        outline: 3px solid #c4b5fd;
+        outline-offset: 2px;
+      }
+
+      .star-btn--primary {
+        background: linear-gradient(135deg, #7c68ff 0%, #c852e8 100%);
+        color: #ffffff;
+        box-shadow:
+          0 4px 0 #4a2fa6,
+          0 12px 24px rgba(132, 92, 255, 0.4);
+      }
+
+      .star-btn--primary.is-copied {
+        background: linear-gradient(135deg, #16a34a 0%, #0d9488 100%);
+        box-shadow:
+          0 4px 0 #0f6b47,
+          0 12px 24px rgba(16, 163, 98, 0.36);
+      }
+
+      .star-btn--ghost {
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        color: #f3efff;
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        .star-close:hover {
+          background: rgba(255, 255, 255, 0.2);
+        }
+
+        .star-btn--primary:hover {
+          transform: translate3d(0, -1px, 0);
+        }
+
+        .star-btn--ghost:hover {
+          background: rgba(255, 255, 255, 0.2);
+        }
+      }
+
+      @keyframes starFoilSweep {
+        from {
+          transform: translate3d(-120%, 0, 0);
+        }
+        to {
+          transform: translate3d(120%, 0, 0);
+        }
+      }
+
+      @keyframes starRingSpin {
+        from {
+          transform: translateZ(16px) rotate(0deg);
+        }
+        to {
+          transform: translateZ(16px) rotate(360deg);
+        }
+      }
+
+      @media (max-width: 760px) {
+        .bento-tile--prize {
+          padding: 11px 14px;
+          gap: 10px;
+        }
+
+        .bento-tile--prize .bento-title {
+          font-size: 0.86rem;
+          line-height: 1.32;
+        }
+
+        .bento-tile--prize .chibi-prop-img {
+          width: 44px;
+          height: 44px;
+        }
+
+        .prize-tile__right {
+          flex-direction: column-reverse;
+          gap: 5px;
+        }
+
+        .prize-cta-pill {
+          padding: 4px 10px;
+          font-size: 0.68rem;
+        }
+
+        .star-card {
+          width: min(76vw, 286px);
+        }
+
+        .star-card__center {
+          width: 196px;
+          height: 196px;
+        }
+
+        .star-card__emblem {
+          width: 118px;
+          height: 118px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .star-modal,
+        .star-stage,
+        .star-meta {
+          transition: opacity 200ms ease;
+          transform: none;
+        }
+
+        .star-modal.is-open .star-card__sweep,
+        .star-card__ring {
+          animation: none;
+        }
+      }
     </style>
   </head>
   <body>
@@ -4021,6 +4626,105 @@
       </div>
     </div>
 
+    <!-- ==================================================================
+         Holographic 3D Lucky Star Ticket Modal (Invite 10 Friends Mission)
+         ================================================================== -->
+    <div
+      id="starModal"
+      class="star-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="starModalTitle"
+      hidden
+    >
+      <button type="button" class="star-close" data-close-star-ticket aria-label="ปิดหน้าต่างบัตรสอยดาว">
+        &times;
+      </button>
+
+      <div class="star-stage">
+        <div class="star-card" id="starCard" tabindex="0" aria-label="บัตรสอยดาวกิจกรรมวันปีใหม่ Hamster Hub โฮโลแกรม 3 มิติ">
+          <div class="star-card__surface" aria-hidden="true">
+            <div class="star-card__foil" id="starFoil"></div>
+            <div class="star-card__glare" id="starGlare"></div>
+            <div class="star-card__sweep"></div>
+            <div class="star-card__grain"></div>
+          </div>
+
+          <div class="star-card__content">
+            <div class="star-card__brand">
+              <img src="img/logo.png?v=14" alt="Hamster Hub" width="24" height="24" />
+              <span>HAMSTER HUB</span>
+            </div>
+
+            <div class="star-card__center">
+              <svg class="star-card__ring" viewBox="0 0 240 240" aria-hidden="true">
+                <defs>
+                  <path id="starTextCircle" d="M 120,120 m -92,0 a 92,92 0 1,1 184,0 a 92,92 0 1,1 -184,0" />
+                </defs>
+                <text>
+                  <textPath href="#starTextCircle" startOffset="0%" textLength="562">HAMSTER HUB ✦ NEW YEAR LUCKY STAR ✦ AI KICKOFF ✦</textPath>
+                </text>
+              </svg>
+
+              <svg class="star-card__emblem" viewBox="0 0 160 160" aria-hidden="true">
+                <defs>
+                  <linearGradient id="starFaceGrad" x1="15%" y1="10%" x2="85%" y2="90%">
+                    <stop offset="0%" stop-color="#FFFFFF" />
+                    <stop offset="45%" stop-color="#F6EEFF" />
+                    <stop offset="100%" stop-color="#D7EEFF" />
+                  </linearGradient>
+                  <linearGradient id="starSideGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#B6C6FF" />
+                    <stop offset="55%" stop-color="#DDA2FA" />
+                    <stop offset="100%" stop-color="#87DCFF" />
+                  </linearGradient>
+                </defs>
+                <!-- 3D extruded bevel depth -->
+                <path
+                  d="M88 18 C92 58 106 72 146 76 C106 80 92 94 88 134 C84 94 70 80 30 76 C70 72 84 58 88 18 Z"
+                  fill="url(#starSideGrad)"
+                  opacity="0.92"
+                />
+                <!-- Front pearlescent 4-point star -->
+                <path
+                  d="M78 14 C82 56 96 70 138 74 C96 78 82 92 78 134 C74 92 60 78 18 74 C60 70 74 56 78 14 Z"
+                  fill="url(#starFaceGrad)"
+                  stroke="rgba(255,255,255,0.95)"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+
+            <div class="star-card__specs">
+              <div class="star-spec-row">
+                <span class="star-pill">2026</span>
+                <span class="star-pill star-pill--line" aria-hidden="true"><span></span></span>
+                <span class="star-pill">STAR PASS</span>
+              </div>
+              <div class="star-spec-row">
+                <span class="star-pill star-pill--wide">
+                  <span>บัตรสอยดาววันปีใหม่</span>
+                  <em>ชวนเพื่อน 10 คน</em>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="star-meta">
+        <h3 id="starModalTitle" class="star-meta__title" data-course="starMission"></h3>
+        <p class="star-meta__hint">ขยับเมาส์หรือแตะลากบนบัตรเพื่อหมุนดูแสงโฮโลแกรม 3 มิติ</p>
+        <div class="star-actions">
+          <button type="button" class="star-btn star-btn--primary" id="copyInviteBtn">
+            <span id="copyInviteLabel">คัดลอกลิงก์ชวนเพื่อน</span>
+          </button>
+          <button type="button" class="star-btn star-btn--ghost" data-close-star-ticket>ปิดหน้าต่าง</button>
+        </div>
+      </div>
+    </div>
+
     <script>
       // ข้อมูลที่ต้องตรงกับ record คอร์สใน Hamster Hub: แก้ที่นี่ที่เดียว
       const COURSE = {
@@ -4038,6 +4742,7 @@
         seats: null, // จำนวนที่นั่ง หรือ null
         coreMessageMain: 'ใช้ AI เป็นใน 2 ชั่วโมง',
         coreMessageGift: 'ของขวัญวันปีใหม่ ให้เด็กไทยทุกคน',
+        starMission: 'ชวนเพื่อน 10 คน รับบัตรสอยดาวกิจกรรมวันปีใหม่',
       };
 
       (function () {
@@ -4147,13 +4852,18 @@
             '<div class="step-card__foot"><h4 class="step-card__title">ได้นิทานของตัวเอง 1 เรื่อง</h4></div>' +
             '</article>' +
             '</div>' +
-            '<div class="bento-tile bento-tile--prize">' +
+            '<button type="button" class="bento-tile bento-tile--prize bento-tile--interactive" data-open-star-ticket>' +
             '<div>' +
-            '<span class="bento-kicker bento-kicker--gold">Lucky Prize</span>' +
-            '<h4 class="bento-title">ลุ้นรับบัตรสอยดาว กิจกรรมวันปีใหม่</h4>' +
+            '<span class="bento-kicker bento-kicker--gold">ภารกิจพิเศษ วันปีใหม่</span>' +
+            '<h4 class="bento-title">' +
+            escapeHtml(COURSE.starMission) +
+            '</h4>' +
             '</div>' +
+            '<div class="prize-tile__right">' +
+            '<span class="prize-cta-pill">ดูบัตรสอยดาว →</span>' +
             '<img class="chibi-prop-img" src="img/art-gift.webp" alt="" aria-hidden="true" />' +
             '</div>' +
+            '</button>' +
             '</div>'
           );
         }
@@ -4236,10 +4946,15 @@
             '<span class="point-chip__icon" aria-hidden="true"><img class="point-chip__art" src="img/chip-portfolio.webp" alt="" width="38" height="38" /></span>' +
             '<span class="point-chip__title">ได้ผลงานจริง นำไปใส่พอร์ตได้</span>' +
             '</div>' +
-            '<div class="point-chip point-chip--gold">' +
+            '<button type="button" class="point-chip point-chip--gold point-chip--interactive" data-open-star-ticket>' +
             '<span class="point-chip__icon" aria-hidden="true"><img class="point-chip__art" src="img/icon-benefits.webp" alt="" width="38" height="38" /></span>' +
-            '<span class="point-chip__title">ลุ้นรับบัตรสอยดาว กิจกรรมวันปีใหม่</span>' +
-            '</div>' +
+            '<span class="point-chip__body">' +
+            '<span class="point-chip__title">' +
+            escapeHtml(COURSE.starMission) +
+            '</span>' +
+            '<span class="point-chip__cta">ดูบัตรสอยดาว ›</span>' +
+            '</span>' +
+            '</button>' +
             '</div>' +
             '</div>' +
             '</div>'
@@ -4455,15 +5170,237 @@
         });
 
         document.addEventListener('keydown', (event) => {
-          if (event.key === 'Escape' && !detailSheet.hidden) {
-            closeSheet();
+          if (event.key === 'Escape') {
+            if (starModal && !starModal.hidden) {
+              closeStarTicket();
+            } else if (!detailSheet.hidden) {
+              closeSheet();
+            }
           }
         });
+
+        // ====================================================================
+        // Holographic 3D Lucky Star Ticket Modal (Damped Spring Tilt + Copy)
+        // ====================================================================
+        const starModal = document.getElementById('starModal');
+        const starCard = document.getElementById('starCard');
+        const starFoil = document.getElementById('starFoil');
+        const starGlare = document.getElementById('starGlare');
+        const copyInviteBtn = document.getElementById('copyInviteBtn');
+        const copyInviteLabel = document.getElementById('copyInviteLabel');
+        let starCloseTimer = 0;
+        let starLastTrigger = null;
+        let copyResetTimer = 0;
+
+        const starReducedMotion =
+          window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let starRx = 0;
+        let starRy = 0;
+        let starVx = 0;
+        let starVy = 0;
+        let starTargetRx = 0;
+        let starTargetRy = 0;
+        let starRaf = 0;
+        let starLastTime = 0;
+        let starDragging = false;
+
+        function applyStarTransform() {
+          if (!starCard) return;
+          starCard.style.transform =
+            'rotateX(' + starRx.toFixed(2) + 'deg) rotateY(' + starRy.toFixed(2) + 'deg)';
+          if (starFoil) {
+            starFoil.style.transform =
+              'translate3d(' +
+              (-starRy * 1.4).toFixed(1) +
+              'px, ' +
+              (starRx * 1.4).toFixed(1) +
+              'px, 0) rotate(' +
+              (starRy * 1.8).toFixed(1) +
+              'deg)';
+          }
+          if (starGlare) {
+            starGlare.style.transform =
+              'translate3d(' +
+              (starRy * 3.2).toFixed(1) +
+              'px, ' +
+              (-starRx * 3.2).toFixed(1) +
+              'px, 0)';
+          }
+        }
+
+        function stepStarSpring(now) {
+          if (!starLastTime) starLastTime = now;
+          const dt = Math.min((now - starLastTime) / 1000, 0.05);
+          starLastTime = now;
+
+          const stiffness = 170;
+          const damping = 18;
+          const ax = (starTargetRx - starRx) * stiffness - starVx * damping;
+          const ay = (starTargetRy - starRy) * stiffness - starVy * damping;
+          starVx += ax * dt;
+          starVy += ay * dt;
+          starRx += starVx * dt;
+          starRy += starVy * dt;
+
+          applyStarTransform();
+
+          const settled =
+            Math.abs(starTargetRx - starRx) < 0.03 &&
+            Math.abs(starTargetRy - starRy) < 0.03 &&
+            Math.abs(starVx) < 0.03 &&
+            Math.abs(starVy) < 0.03;
+
+          if (settled) {
+            starRx = starTargetRx;
+            starRy = starTargetRy;
+            starVx = 0;
+            starVy = 0;
+            applyStarTransform();
+            starRaf = 0;
+            starLastTime = 0;
+            return;
+          }
+
+          starRaf = window.requestAnimationFrame(stepStarSpring);
+        }
+
+        function wakeStarSpring() {
+          if (starReducedMotion || starRaf) return;
+          starLastTime = 0;
+          starRaf = window.requestAnimationFrame(stepStarSpring);
+        }
+
+        function setStarTargetFromPointer(clientX, clientY) {
+          if (!starCard || starReducedMotion) return;
+          const rect = starCard.getBoundingClientRect();
+          const nx = Math.max(-1, Math.min(1, ((clientX - rect.left) / rect.width) * 2 - 1));
+          const ny = Math.max(-1, Math.min(1, ((clientY - rect.top) / rect.height) * 2 - 1));
+          starTargetRy = nx * 16;
+          starTargetRx = -ny * 14;
+          wakeStarSpring();
+        }
+
+        function openStarTicket(triggerEl) {
+          if (!starModal) return;
+          window.clearTimeout(starCloseTimer);
+          starLastTrigger = triggerEl || document.activeElement;
+          pauseSheetMedia();
+          starTargetRx = 0;
+          starTargetRy = 0;
+          starRx = 0;
+          starRy = 0;
+          starVx = 0;
+          starVy = 0;
+          applyStarTransform();
+          starModal.hidden = false;
+          void starModal.offsetWidth;
+          starModal.classList.add('is-open');
+          if (starCard) starCard.focus({ preventScroll: true });
+        }
+
+        function closeStarTicket() {
+          if (!starModal || starModal.hidden) return;
+          starModal.classList.remove('is-open');
+          starTargetRx = 0;
+          starTargetRy = 0;
+          if (starRaf) {
+            window.cancelAnimationFrame(starRaf);
+            starRaf = 0;
+          }
+          window.clearTimeout(starCloseTimer);
+          starCloseTimer = window.setTimeout(() => {
+            starModal.hidden = true;
+          }, 230);
+          if (starLastTrigger && typeof starLastTrigger.focus === 'function') {
+            starLastTrigger.focus();
+          }
+        }
+
+        document.addEventListener('click', (event) => {
+          const trigger = event.target.closest('[data-open-star-ticket]');
+          if (trigger) {
+            event.preventDefault();
+            openStarTicket(trigger);
+            return;
+          }
+          if (event.target.closest('[data-close-star-ticket]') || event.target === starModal) {
+            closeStarTicket();
+          }
+        });
+
+        if (starCard && !starReducedMotion) {
+          starCard.addEventListener('pointermove', (event) => {
+            if (event.pointerType === 'mouse' || starDragging) {
+              setStarTargetFromPointer(event.clientX, event.clientY);
+            }
+          });
+
+          starCard.addEventListener('pointerdown', (event) => {
+            starDragging = true;
+            try {
+              starCard.setPointerCapture(event.pointerId);
+            } catch (err) {
+              // ignore capture errors
+            }
+            setStarTargetFromPointer(event.clientX, event.clientY);
+          });
+
+          const resetTilt = () => {
+            starDragging = false;
+            starTargetRx = 0;
+            starTargetRy = 0;
+            wakeStarSpring();
+          };
+
+          starCard.addEventListener('pointerup', resetTilt);
+          starCard.addEventListener('pointercancel', resetTilt);
+          starCard.addEventListener('pointerleave', (event) => {
+            if (event.pointerType === 'mouse') resetTilt();
+          });
+        }
+
+        if (copyInviteBtn && copyInviteLabel) {
+          copyInviteBtn.addEventListener('click', async () => {
+            const inviteUrl = 'https://www.hamsterhub.co/kickoff';
+            let ok = false;
+            try {
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                await navigator.clipboard.writeText(inviteUrl);
+                ok = true;
+              }
+            } catch (err) {
+              ok = false;
+            }
+            if (!ok) {
+              const ta = document.createElement('textarea');
+              ta.value = inviteUrl;
+              ta.style.position = 'fixed';
+              ta.style.opacity = '0';
+              document.body.appendChild(ta);
+              ta.select();
+              try {
+                document.execCommand('copy');
+              } catch (e) {
+                // ignore fallback errors
+              }
+              document.body.removeChild(ta);
+            }
+            copyInviteBtn.classList.add('is-copied');
+            copyInviteLabel.textContent = 'คัดลอกลิงก์ชวนเพื่อนแล้ว ✓';
+            window.clearTimeout(copyResetTimer);
+            copyResetTimer = window.setTimeout(() => {
+              copyInviteBtn.classList.remove('is-copied');
+              copyInviteLabel.textContent = 'คัดลอกลิงก์ชวนเพื่อน';
+            }, 2200);
+          });
+        }
 
         const MOBILE_MQ = window.matchMedia('(max-width: 760px)');
 
         const initialHash = window.location.hash.replace(/^#/, '');
-        if (VALID_TABS.includes(initialHash)) {
+        if (initialHash === 'star-ticket') {
+          openStarTicket();
+        } else if (VALID_TABS.includes(initialHash)) {
           openSheet(initialHash);
         }
 

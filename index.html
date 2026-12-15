@@ -41,10 +41,15 @@
       href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
+    <!-- Christmas display font, subset to only the glyphs used (a few KB) -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pattaya&display=swap&text=%E0%B8%8A%E0%B8%A7%E0%B8%99%E0%B9%80%E0%B8%9E%E0%B8%B7%E0%B9%88%E0%B8%AD%2010%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%95%E0%B8%AA%E0%B8%A2%E0%B8%94%E0%B8%B2%E0%B8%81%E0%B8%B4%E0%B8%88%E0%B8%A1%E0%B8%9B%E0%B8%B5%E0%B9%83%E0%B8%AB%E0%B8%A5%E0%B8%B8%E0%B9%89%E0%B8%82%E0%B8%87%E0%B8%8D"
+      rel="stylesheet"
+    />
 
     <style>
       /* ======================================================================
-         AI Kickoff — Official Hamster Hub Holiday Landing Page (v31)
+         AI Kickoff — Official Hamster Hub Holiday Landing Page (v33)
          - Star Pass card rendered in real-time WebGL (Three.js + GSAP, lazy CDN):
            metal slab, iridescent face, pop-out official art layers, 3D logo coin,
            bloom, spark burst; CSS 3D card below is the fallback
@@ -4105,13 +4110,51 @@
           opacity 320ms var(--ease-out) 360ms;
       }
 
+      .star-meta__head {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .star-meta__ornament {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .star-meta__ornament i {
+        width: 36px;
+        height: 1.5px;
+        border-radius: 2px;
+        background: linear-gradient(90deg, rgba(246, 210, 122, 0), #f6d27a);
+      }
+
+      .star-meta__ornament i:last-child {
+        background: linear-gradient(90deg, #f6d27a, rgba(246, 210, 122, 0));
+      }
+
+      .star-meta__flake {
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+        color: #f6d27a;
+        filter: drop-shadow(0 0 6px rgba(255, 210, 120, 0.6));
+      }
+
       .star-meta__title {
         margin: 0;
-        font-family: var(--font-heading);
-        font-size: clamp(1.02rem, 3.8vw, 1.24rem);
-        font-weight: 700;
-        line-height: 1.35;
-        color: #fff6dc;
+        font-family: 'Pattaya', var(--font-heading);
+        font-size: clamp(1.3rem, 5.4vw, 1.85rem);
+        font-weight: 400;
+        line-height: 1.32;
+        letter-spacing: 0.01em;
+        text-wrap: balance;
+        background: linear-gradient(180deg, #fffaf0 0%, #ffe6a3 45%, #e7a93e 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        filter: drop-shadow(0 2px 0 #8e1526) drop-shadow(0 0 16px rgba(255, 196, 90, 0.35));
       }
 
       .star-meta__hint {
@@ -5053,7 +5096,6 @@
                   <img src="img/logo.png?v=14" alt="" width="26" height="26" />
                   <span class="sm-gold-text">HAMSTER HUB</span>
                 </span>
-                <span class="sm-no sm-gold-text">N°10</span>
               </div>
 
               <div class="sm-portal" aria-hidden="true">
@@ -5070,7 +5112,6 @@
 
               <div class="sm-foot" aria-hidden="true">
                 <span class="sm-title sm-gold-text">STAR PASS</span>
-                <span class="sm-sub">ชวนเพื่อน 10 คน รับบัตรสอยดาว</span>
               </div>
             </div>
           </div>
@@ -5079,7 +5120,14 @@
       </div>
 
       <div class="star-meta">
-        <h3 id="starModalTitle" class="star-meta__title" data-course="starMission"></h3>
+        <div class="star-meta__head">
+          <span class="star-meta__ornament" aria-hidden="true">
+            <i></i>
+            <svg class="star-meta__flake" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M10 4l2-2 2 2M10 20l2 2 2-2" /></svg>
+            <i></i>
+          </span>
+          <h3 id="starModalTitle" class="star-meta__title" data-course="starMission"></h3>
+        </div>
         <div class="star-actions">
           <button type="button" class="star-btn star-btn--primary" id="copyInviteBtn">
             <span id="copyInviteLabel">คัดลอกลิงก์ชวนเพื่อน</span>
@@ -6537,7 +6585,6 @@
         if (!glModules) {
           glModules = Promise.all([
             import('three'),
-            import('three/addons/geometries/RoundedBoxGeometry.js'),
             import('three/addons/environments/RoomEnvironment.js'),
             import('three/addons/postprocessing/EffectComposer.js'),
             import('three/addons/postprocessing/RenderPass.js'),
@@ -6588,6 +6635,92 @@
         if ('letterSpacing' in ctx) ctx.letterSpacing = px + 'px';
       }
 
+      // Ticket perforation sits here on the 1024x1412 texture (matches NOTCH_Y)
+      const PERF_Y = 1101;
+      const TICKET_TITLE = '\u0e1a\u0e31\u0e15\u0e23\u0e2a\u0e2d\u0e22\u0e14\u0e32\u0e27';
+
+      function star4(x, cx, cy, r) {
+        x.beginPath();
+        x.moveTo(cx, cy - r);
+        x.quadraticCurveTo(cx, cy, cx + r, cy);
+        x.quadraticCurveTo(cx, cy, cx, cy + r);
+        x.quadraticCurveTo(cx, cy, cx - r, cy);
+        x.quadraticCurveTo(cx, cy, cx, cy - r);
+        x.fill();
+      }
+
+      // Red velvet tear-off stub with a tiny gold star print
+      function paintStub(x, W, H) {
+        const g = x.createLinearGradient(0, PERF_Y, 0, H);
+        g.addColorStop(0, '#a8192e');
+        g.addColorStop(1, '#5c0a18');
+        x.fillStyle = g;
+        x.fillRect(0, PERF_Y, W, H - PERF_Y);
+        x.fillStyle = 'rgba(255, 214, 120, 0.14)';
+        let row = 0;
+        for (let yy = PERF_Y + 34; yy < H; yy += 44, row++) {
+          for (let xx = 30 + (row % 2) * 22; xx < W; xx += 44) star4(x, xx, yy, 6);
+        }
+      }
+
+      function paintPerforation(x, W) {
+        x.fillStyle = 'rgba(18, 6, 10, 0.9)';
+        for (let px = 118; px <= W - 118; px += 26) {
+          x.beginPath();
+          x.arc(px, PERF_Y, 5.5, 0, Math.PI * 2);
+          x.fill();
+        }
+      }
+
+      function paintStubText(x, W) {
+        x.textAlign = 'center';
+        x.textBaseline = 'middle';
+        x.lineJoin = 'round';
+        x.font = '400 112px Pattaya, Prompt, sans-serif';
+        setSpacing(x, 0);
+        x.lineWidth = 14;
+        x.strokeStyle = 'rgba(64, 4, 14, 0.95)';
+        x.strokeText(TICKET_TITLE, W / 2, 1200);
+        const tg = x.createLinearGradient(0, 1140, 0, 1262);
+        tg.addColorStop(0, '#fff8de');
+        tg.addColorStop(0.5, '#f6d27a');
+        tg.addColorStop(1, '#c58a26');
+        x.fillStyle = tg;
+        x.fillText(TICKET_TITLE, W / 2, 1200);
+
+        x.font = '700 30px Prompt, sans-serif';
+        setSpacing(x, 10);
+        x.fillStyle = '#ffe7b0';
+        x.fillText('STAR PASS 2026', W / 2 + 5, 1302);
+        x.fillStyle = '#f6d27a';
+        star4(x, W / 2 - 196, 1302, 13);
+        star4(x, W / 2 + 206, 1302, 13);
+      }
+
+      function paintFrame(x, W, H, inset, gradDir) {
+        x.fillStyle = gradDir ? goldGradient(x, W, 0, 0, H) : goldGradient(x, 0, 0, W, H);
+        x.fillRect(0, 0, W, H);
+      }
+
+      function paintBorders(x, W, H, inset) {
+        roundRectPath(x, inset, inset, W - inset * 2, H - inset * 2, 54);
+        x.lineWidth = 5;
+        x.strokeStyle = 'rgba(255, 240, 196, 0.9)';
+        x.stroke();
+        roundRectPath(x, inset + 16, inset + 16, W - (inset + 16) * 2, H - (inset + 16) * 2, 42);
+        x.lineWidth = 2;
+        x.strokeStyle = 'rgba(255, 220, 140, 0.45)';
+        x.stroke();
+        // Corner sparkles like a printed fair ticket
+        x.fillStyle = '#f6d27a';
+        [
+          [inset + 44, inset + 44],
+          [W - inset - 44, inset + 44],
+          [inset + 44, H - inset - 44],
+          [W - inset - 44, H - inset - 44],
+        ].forEach(([cx, cy]) => star4(x, cx, cy, 12));
+      }
+
       function paintFront() {
         const W = 1024;
         const H = 1412;
@@ -6597,40 +6730,36 @@
         const x = c.getContext('2d');
         const inset = 44;
 
-        x.fillStyle = goldGradient(x, 0, 0, W, H);
-        x.fillRect(0, 0, W, H);
+        paintFrame(x, W, H, inset, false);
 
         roundRectPath(x, inset, inset, W - inset * 2, H - inset * 2, 54);
-        const sky = x.createLinearGradient(0, inset, 0, H - inset);
+        const sky = x.createLinearGradient(0, inset, 0, PERF_Y);
         sky.addColorStop(0, '#0b0820');
-        sky.addColorStop(0.42, '#231550');
-        sky.addColorStop(0.7, '#45285c');
-        sky.addColorStop(1, '#0f0a18');
+        sky.addColorStop(0.5, '#231550');
+        sky.addColorStop(1, '#4a2a5e');
         x.fillStyle = sky;
         x.fill();
-
         x.save();
         x.clip();
 
         const halo = x.createRadialGradient(W / 2, 282, 10, W / 2, 282, 360);
-        halo.addColorStop(0, 'rgba(255, 236, 190, 0.55)');
+        halo.addColorStop(0, 'rgba(255, 236, 190, 0.5)');
         halo.addColorStop(1, 'rgba(255, 236, 190, 0)');
         x.fillStyle = halo;
         x.fillRect(0, 0, W, H);
 
         const warm = x.createRadialGradient(W / 2, 840, 30, W / 2, 840, 560);
-        warm.addColorStop(0, 'rgba(255, 186, 96, 0.5)');
+        warm.addColorStop(0, 'rgba(255, 186, 96, 0.45)');
         warm.addColorStop(1, 'rgba(255, 186, 96, 0)');
         x.fillStyle = warm;
         x.fillRect(0, 0, W, H);
 
-        // Deterministic starfield
         let seed = 11;
         const rnd = () => {
           seed = (seed * 16807) % 2147483647;
           return seed / 2147483647;
         };
-        for (let i = 0; i < 160; i++) {
+        for (let i = 0; i < 150; i++) {
           const px = inset + rnd() * (W - inset * 2);
           const py = inset + rnd() * 760;
           const r = rnd() * 2.4 + 0.4;
@@ -6640,67 +6769,64 @@
           x.fill();
         }
 
-        // Snowbank the mascots sit on
-        const snow = x.createLinearGradient(0, 930, 0, 1090);
+        const snow = x.createLinearGradient(0, 930, 0, PERF_Y);
         snow.addColorStop(0, '#f4f7ff');
-        snow.addColorStop(1, '#b9c6ea');
+        snow.addColorStop(1, '#c3cfee');
         x.fillStyle = snow;
         x.beginPath();
         x.moveTo(inset, 1000);
         x.bezierCurveTo(240, 930, 420, 980, 520, 960);
         x.bezierCurveTo(660, 932, 820, 990, W - inset, 950);
-        x.lineTo(W - inset, 1120);
-        x.lineTo(inset, 1120);
+        x.lineTo(W - inset, PERF_Y);
+        x.lineTo(inset, PERF_Y);
         x.closePath();
         x.fill();
 
-        // Bottom info panel
-        const panel = x.createLinearGradient(0, 1030, 0, H);
-        panel.addColorStop(0, 'rgba(10, 8, 18, 0)');
-        panel.addColorStop(0.2, 'rgba(10, 8, 18, 0.9)');
-        panel.addColorStop(1, 'rgba(10, 8, 18, 0.97)');
-        x.fillStyle = panel;
-        x.fillRect(0, 1030, W, H - 1030);
+        paintStub(x, W, H);
         x.restore();
 
-        // Engraved double inner border
-        roundRectPath(x, inset, inset, W - inset * 2, H - inset * 2, 54);
-        x.lineWidth = 5;
-        x.strokeStyle = 'rgba(255, 240, 196, 0.9)';
-        x.stroke();
-        roundRectPath(x, inset + 16, inset + 16, W - (inset + 16) * 2, H - (inset + 16) * 2, 42);
-        x.lineWidth = 2;
-        x.strokeStyle = 'rgba(255, 220, 140, 0.45)';
-        x.stroke();
+        paintBorders(x, W, H, inset);
+        paintPerforation(x, W);
 
         // Header
         x.textBaseline = 'middle';
+        x.textAlign = 'left';
         x.font = '700 38px Prompt, sans-serif';
         setSpacing(x, 6);
         x.fillStyle = goldGradient(x, 80, 90, 420, 140);
-        x.textAlign = 'left';
-        x.fillText('HAMSTER HUB', 100, 120);
-        x.textAlign = 'right';
-        x.fillText('N\u00b010', W - 100, 120);
+        x.fillText('HAMSTER HUB', 112, 122);
 
-        // Title
+        // Red "lucky draw" stamp
+        x.save();
+        x.translate(836, 322);
+        x.rotate(-0.26);
+        x.beginPath();
+        x.arc(0, 0, 88, 0, Math.PI * 2);
+        x.fillStyle = '#c62337';
+        x.fill();
+        x.lineWidth = 6;
+        x.strokeStyle = '#f6d27a';
+        x.stroke();
+        x.beginPath();
+        x.arc(0, 0, 74, 0, Math.PI * 2);
+        x.setLineDash([6, 7]);
+        x.lineWidth = 2.5;
+        x.strokeStyle = 'rgba(255, 231, 176, 0.85)';
+        x.stroke();
+        x.setLineDash([]);
+        x.fillStyle = '#fff3d6';
         x.textAlign = 'center';
-        x.font = '800 124px Prompt, sans-serif';
-        setSpacing(x, 16);
-        x.lineWidth = 10;
-        x.strokeStyle = 'rgba(40, 24, 4, 0.9)';
-        x.strokeText('STAR PASS', W / 2 + 8, 1180);
-        const tg = x.createLinearGradient(0, 1120, 0, 1240);
-        tg.addColorStop(0, '#fff7d6');
-        tg.addColorStop(0.5, '#f3cf72');
-        tg.addColorStop(1, '#b07c22');
-        x.fillStyle = tg;
-        x.fillText('STAR PASS', W / 2 + 8, 1180);
-
-        x.font = '600 46px Prompt, sans-serif';
+        x.font = '400 46px Pattaya, Prompt, sans-serif';
         setSpacing(x, 0);
-        x.fillStyle = '#fff1cc';
-        x.fillText('\u0e0a\u0e27\u0e19\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e19 10 \u0e04\u0e19 \u0e23\u0e31\u0e1a\u0e1a\u0e31\u0e15\u0e23\u0e2a\u0e2d\u0e22\u0e14\u0e32\u0e27', W / 2, 1275);
+        x.fillText('\u0e25\u0e38\u0e49\u0e19', 0, -18);
+        x.font = '400 34px Pattaya, Prompt, sans-serif';
+        x.fillText('\u0e02\u0e2d\u0e07\u0e02\u0e27\u0e31\u0e0d', 0, 26);
+        x.fillStyle = '#f6d27a';
+        star4(x, 0, -60, 8);
+        star4(x, 0, 62, 8);
+        x.restore();
+
+        paintStubText(x, W);
         return c;
       }
 
@@ -6712,10 +6838,9 @@
         c.height = H;
         const x = c.getContext('2d');
         const inset = 44;
-        x.fillStyle = goldGradient(x, W, 0, 0, H);
-        x.fillRect(0, 0, W, H);
+        paintFrame(x, W, H, inset, true);
         roundRectPath(x, inset, inset, W - inset * 2, H - inset * 2, 54);
-        const bg = x.createRadialGradient(W / 2, H / 2, 40, W / 2, H / 2, 820);
+        const bg = x.createRadialGradient(W / 2, 600, 40, W / 2, 600, 760);
         bg.addColorStop(0, '#2c2112');
         bg.addColorStop(0.6, '#0e0b12');
         bg.addColorStop(1, '#08070b');
@@ -6727,36 +6852,35 @@
         x.lineWidth = 2;
         for (let r = 60; r < 900; r += 34) {
           x.beginPath();
-          x.arc(W / 2, H / 2, r, 0, Math.PI * 2);
+          x.arc(W / 2, 600, r, 0, Math.PI * 2);
           x.stroke();
         }
+        paintStub(x, W, H);
         x.restore();
-        roundRectPath(x, inset, inset, W - inset * 2, H - inset * 2, 54);
-        x.lineWidth = 5;
-        x.strokeStyle = 'rgba(255, 240, 196, 0.9)';
-        x.stroke();
+        paintBorders(x, W, H, inset);
+        paintPerforation(x, W);
 
-        const R = 190;
+        const R = 170;
         x.save();
         x.beginPath();
-        x.arc(W / 2, H / 2, R + 18, 0, Math.PI * 2);
-        x.fillStyle = goldGradient(x, W / 2 - R, H / 2 - R, W / 2 + R, H / 2 + R);
+        x.arc(W / 2, 600, R + 18, 0, Math.PI * 2);
+        x.fillStyle = goldGradient(x, W / 2 - R, 600 - R, W / 2 + R, 600 + R);
         x.fill();
         x.beginPath();
-        x.arc(W / 2, H / 2, R, 0, Math.PI * 2);
+        x.arc(W / 2, 600, R, 0, Math.PI * 2);
         x.fillStyle = '#ffffff';
         x.fill();
         x.clip();
-        x.drawImage(logoImg, W / 2 - R, H / 2 - R, R * 2, R * 2);
+        x.drawImage(logoImg, W / 2 - R, 600 - R, R * 2, R * 2);
         x.restore();
 
         x.textAlign = 'center';
         x.textBaseline = 'middle';
-        x.font = '700 60px Prompt, sans-serif';
+        x.font = '700 56px Prompt, sans-serif';
         setSpacing(x, 14);
         x.fillStyle = goldGradient(x, 200, 0, 820, 0);
-        x.fillText('HAMSTER HUB', W / 2 + 7, 300);
-        x.fillText('STAR PASS', W / 2 + 7, H - 300);
+        x.fillText('HAMSTER HUB', W / 2 + 7, 250);
+        paintStubText(x, W);
         return c;
       }
 
@@ -6848,7 +6972,6 @@
       async function buildEngine(canvas, anchor) {
         const [
           THREE,
-          { RoundedBoxGeometry },
           { RoomEnvironment },
           { EffectComposer },
           { RenderPass },
@@ -6859,7 +6982,8 @@
         const gsap = gsapMod.gsap || gsapMod.default;
 
         await Promise.all([
-          document.fonts.load('800 124px Prompt'),
+          document.fonts.load('400 112px Pattaya'),
+          document.fonts.load('700 30px Prompt'),
           document.fonts.load('700 38px Prompt'),
           document.fonts.load('600 46px Prompt'),
         ]).catch(() => {});
@@ -6883,7 +7007,8 @@
         ]);
 
         const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+        const SMALL_SCREEN = Math.min(window.innerWidth, window.innerHeight) < 600;
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, SMALL_SCREEN ? 1.5 : 1.75));
         renderer.outputColorSpace = THREE.SRGBColorSpace;
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
         renderer.toneMappingExposure = 1.05;
@@ -6939,23 +7064,42 @@
           clearcoat: 0.7,
           clearcoatRoughness: 0.2,
         });
-        const body = new THREE.Mesh(new RoundedBoxGeometry(CW, CH, CD, 6, 0.2), goldMat);
+        // Real ticket silhouette: rounded corners + tear-off notches on both sides
+        const NOTCH_Y = CH / 2 - (1101 / 1412) * CH;
+        const NOTCH_R = 0.16;
+        function ticketShape(hw, hh, r) {
+          const s = new THREE.Shape();
+          s.moveTo(-hw + r, -hh);
+          s.lineTo(hw - r, -hh);
+          s.quadraticCurveTo(hw, -hh, hw, -hh + r);
+          s.lineTo(hw, NOTCH_Y - NOTCH_R);
+          s.absarc(hw, NOTCH_Y, NOTCH_R, -Math.PI / 2, Math.PI / 2, true);
+          s.lineTo(hw, hh - r);
+          s.quadraticCurveTo(hw, hh, hw - r, hh);
+          s.lineTo(-hw + r, hh);
+          s.quadraticCurveTo(-hw, hh, -hw, hh - r);
+          s.lineTo(-hw, NOTCH_Y + NOTCH_R);
+          s.absarc(-hw, NOTCH_Y, NOTCH_R, Math.PI / 2, -Math.PI / 2, true);
+          s.lineTo(-hw, -hh + r);
+          s.quadraticCurveTo(-hw, -hh, -hw + r, -hh);
+          return s;
+        }
+
+        const hw = CW / 2 - 0.012;
+        const hh = CH / 2 - 0.012;
+        const bodyGeo = new THREE.ExtrudeGeometry(ticketShape(hw, hh, 0.19), {
+          depth: CD - 0.02,
+          bevelEnabled: true,
+          bevelThickness: 0.01,
+          bevelSize: 0.012,
+          bevelSegments: 3,
+          curveSegments: 20,
+        });
+        bodyGeo.translate(0, 0, -(CD - 0.02) / 2);
+        const body = new THREE.Mesh(bodyGeo, goldMat);
         tilt.add(body);
 
-        const shape = new THREE.Shape();
-        const r = 0.19;
-        const hw = CW / 2 - 0.004;
-        const hh = CH / 2 - 0.004;
-        shape.moveTo(-hw + r, -hh);
-        shape.lineTo(hw - r, -hh);
-        shape.quadraticCurveTo(hw, -hh, hw, -hh + r);
-        shape.lineTo(hw, hh - r);
-        shape.quadraticCurveTo(hw, hh, hw - r, hh);
-        shape.lineTo(-hw + r, hh);
-        shape.quadraticCurveTo(-hw, hh, -hw, hh - r);
-        shape.lineTo(-hw, -hh + r);
-        shape.quadraticCurveTo(-hw, -hh, -hw + r, -hh);
-        const faceGeo = new THREE.ShapeGeometry(shape, 10);
+        const faceGeo = new THREE.ShapeGeometry(ticketShape(hw, hh, 0.19), 20);
         const uv = faceGeo.attributes.uv;
         const pos = faceGeo.attributes.position;
         for (let i = 0; i < uv.count; i++) {
@@ -6977,7 +7121,7 @@
           iridescenceThicknessRange: [160, 640],
         });
         const front = new THREE.Mesh(faceGeo, frontMat);
-        front.position.z = CD / 2 + 0.003;
+        front.position.z = CD / 2 + 0.002;
         tilt.add(front);
 
         const backTex = canvasTex(paintBack(logoImg));
@@ -6993,7 +7137,7 @@
           iridescenceIOR: 1.4,
         });
         const back = new THREE.Mesh(faceGeo, backMat);
-        back.position.z = -(CD / 2 + 0.003);
+        back.position.z = -(CD / 2 + 0.002);
         back.rotation.y = Math.PI;
         tilt.add(back);
 
@@ -7063,8 +7207,8 @@
         bob.add(glow);
 
         // Sparks: ambient drift + landing burst
-        const N_AMB = 110;
-        const N_BURST = 260;
+        const N_AMB = SMALL_SCREEN ? 70 : 110;
+        const N_BURST = SMALL_SCREEN ? 170 : 260;
         const N = N_AMB + N_BURST;
         const pPos = new Float32Array(N * 3);
         const pCol = new Float32Array(N * 3);
@@ -7348,10 +7492,26 @@
             }, null, 1.5);
         }
 
+        let pausedByHide = false;
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) {
+            if (raf) {
+              cancelAnimationFrame(raf);
+              raf = 0;
+              pausedByHide = true;
+            }
+          } else if (pausedByHide) {
+            pausedByHide = false;
+            last = 0;
+            raf = requestAnimationFrame(frame);
+          }
+        });
+
         function stop() {
           if (tl) tl.kill();
           cancelAnimationFrame(raf);
           raf = 0;
+          pausedByHide = false;
         }
 
         window.addEventListener(

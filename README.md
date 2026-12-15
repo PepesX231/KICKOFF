@@ -8,9 +8,8 @@ Single-file, zero-build, single-screen Christmas landing page for **AI Kickoff**
 - `img/star-*.webp` — Custom 3D Star Pass pop-out sprites (`star-hamster-pole.webp` soidao hamster + `star-cat-friends.webp` cat holding lucky ticket with cheering friends).
 - `img/title-aikickoff.webp` — Bespoke snow-capped festive hand-lettered `AI Kickoff` display logotype.
 - `img/icon-*.webp` — Official Hamster Hub fluffy illustrated navigation icons (`icon-overview`, `icon-schedule`, `icon-benefits`, `icon-vibe`).
-- `img/chip-*.webp` — Official Hamster Hub fluffy illustrated modal highlight chip icons (`chip-ai`, `chip-media`, `chip-portfolio`, `chip-game`, `chip-friends`, `chip-laptop`).
 - `img/step-*.webp` — 3-step illustrated story creation visual flow (`step-image`, `step-audio`, `step-story`) for the `เนื้อหา` tab.
-- `img/art-*.webp` — Festive modal accents (`art-gift.webp`, `art-bauble.webp`, `art-holly.webp`).
+- `img/art-*.webp` — Festive modal accents (`art-bauble.webp`, `art-holly.webp`).
 - `img/logo.png` & `img/favicon.png` — Official Hamster Hub mascot logo and browser tab icon.
 - `img/og.jpg` — `1200×630` Open Graph social preview image for Facebook / LINE.
 - `img/benefits-poster.jpg` & `img/vibe-poster.jpg` — Poster preview frames for the example AI story and Discord classroom videos.

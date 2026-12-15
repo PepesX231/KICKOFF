@@ -49,7 +49,7 @@
 
     <style>
       /* ======================================================================
-         AI Kickoff — Official Hamster Hub Holiday Landing Page (v34)
+         AI Kickoff — Official Hamster Hub Holiday Landing Page (v35)
          - Star Pass card rendered in real-time WebGL (Three.js + GSAP, lazy CDN):
            metal slab, iridescent face, custom soidao & friends sprites, 3D logo coin,
            Hamster Hub orange matte-grain backdrop, bloom, spark burst; CSS 3D fallback
@@ -1706,62 +1706,145 @@
         color: var(--ink-primary);
       }
 
-      /* Bottom Gold Lucky Prize Ticket */
+      /* Bottom Star Pass Ticket Banner (Dark Obsidian + Hamster Hub Orange Glow) */
       .bento-tile--prize {
+        position: relative;
         flex-direction: row;
         align-items: center;
         justify-content: space-between;
-        padding: 13px 24px 12px;
-        background: linear-gradient(135deg, #fff9e5 0%, #ffedc0 100%);
+        gap: 18px;
+        padding: 14px 22px;
+        border-radius: 20px;
+        border: 1px solid rgba(246, 189, 78, 0.44);
+        background:
+          radial-gradient(ellipse 56% 145% at 8% 55%, rgba(245, 130, 32, 0.44) 0%, rgba(196, 84, 16, 0.18) 46%, rgba(16, 13, 20, 0) 76%),
+          linear-gradient(108deg, #211510 0%, #15121a 54%, #100e15 100%);
+        box-shadow:
+          0 12px 28px rgba(14, 10, 22, 0.24),
+          inset 0 1px 0 rgba(255, 224, 150, 0.22);
         -webkit-mask-image:
-          radial-gradient(circle 10px at 0% 50%, transparent 0, transparent 10px, #000 10.5px),
-          radial-gradient(circle 10px at 100% 50%, transparent 0, transparent 10px, #000 10.5px);
+          radial-gradient(circle 9px at 0% 50%, transparent 0, transparent 9px, #000 9.5px),
+          radial-gradient(circle 9px at 100% 50%, transparent 0, transparent 9px, #000 9.5px);
         -webkit-mask-composite: source-in;
         mask-image:
-          radial-gradient(circle 10px at 0% 50%, transparent 0, transparent 10px, #000 10.5px),
-          radial-gradient(circle 10px at 100% 50%, transparent 0, transparent 10px, #000 10.5px);
+          radial-gradient(circle 9px at 0% 50%, transparent 0, transparent 9px, #000 9.5px),
+          radial-gradient(circle 9px at 100% 50%, transparent 0, transparent 9px, #000 9.5px);
         mask-composite: intersect;
       }
 
       .bento-tile--prize::before {
         content: '';
         position: absolute;
-        inset: 6px 14px;
-        border-radius: 16px;
-        border: 1.5px dashed rgba(196, 134, 24, 0.38);
+        inset: 5px 12px;
+        border-radius: 15px;
+        border: 1px solid rgba(246, 189, 78, 0.18);
         pointer-events: none;
       }
 
+      .prize-mini-pass {
+        position: relative;
+        width: 48px;
+        height: 60px;
+        border-radius: 10px;
+        flex-shrink: 0;
+        padding: 3px;
+        background: linear-gradient(145deg, #ffe7a3 0%, #d8962e 52%, #fff2c6 100%);
+        box-shadow:
+          0 8px 18px rgba(0, 0, 0, 0.42),
+          0 0 18px rgba(245, 130, 32, 0.28);
+        transform: rotate(-5deg);
+        transition: transform 220ms var(--ease-out);
+      }
+
+      .prize-mini-pass__inner {
+        width: 100%;
+        height: 100%;
+        border-radius: 7px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        padding: 5px 3px 0;
+        background:
+          radial-gradient(circle at 50% 34%, rgba(255, 178, 72, 0.34), rgba(20, 22, 54, 0) 70%),
+          linear-gradient(180deg, #1a2154 0%, #101433 100%);
+      }
+
+      .prize-mini-pass__logo {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 1.5px solid #ffd978;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+      }
+
+      .prize-mini-pass__stub {
+        width: 100%;
+        height: 14px;
+        background: linear-gradient(180deg, #c92434 0%, #981322 100%);
+        border-top: 1.5px dotted rgba(255, 224, 152, 0.85);
+        display: grid;
+        place-items: center;
+      }
+
+      .prize-mini-pass__stub::after {
+        content: '';
+        width: 18px;
+        height: 3px;
+        border-radius: 999px;
+        background: rgba(255, 236, 178, 0.9);
+      }
+
+      .prize-tile__copy {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 3px;
+      }
+
       .bento-kicker {
-        display: inline-block;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
         font-family: var(--font-heading);
-        font-size: 0.75rem;
+        font-size: 0.72rem;
         font-weight: 700;
         color: var(--accent-blue);
-        margin-bottom: 2px;
       }
 
       .bento-kicker--gold {
-        color: var(--accent-gold-ink);
+        padding: 2px 9px 2px 7px;
+        border-radius: var(--radius-pill);
+        background: rgba(245, 130, 32, 0.18);
+        border: 1px solid rgba(255, 186, 86, 0.34);
+        color: #ffcf7d;
+        letter-spacing: 0.01em;
+      }
+
+      .bento-kicker--gold svg {
+        width: 11px;
+        height: 11px;
+        color: #ffb84d;
+        flex-shrink: 0;
       }
 
       .bento-title {
         margin: 0;
         font-family: var(--font-heading);
-        font-size: 1rem;
+        font-size: 1.02rem;
         font-weight: 700;
-        line-height: 1.32;
-        color: var(--ink-primary);
+        line-height: 1.3;
+        color: #fffaf0;
       }
 
-      .chibi-prop-img {
-        width: 60px;
-        height: 60px;
-        object-fit: contain;
-        flex-shrink: 0;
-        filter: drop-shadow(0 8px 14px rgba(130, 82, 10, 0.18));
-        animation: gentleBob 4s ease-in-out infinite;
-        user-select: none;
+      .prize-tile__sub {
+        font-size: 0.78rem;
+        line-height: 1.35;
+        color: rgba(255, 230, 194, 0.72);
       }
 
       /* Tab 2: Schedule */
@@ -2019,32 +2102,70 @@
       .point-chip {
         display: flex;
         align-items: center;
-        gap: 10px;
+        gap: 12px;
         padding: 11px 14px;
         border-radius: 16px;
-        background: var(--surface-soft);
-        border: 1px solid #e6eefc;
+        background: #f8faff;
+        border: 1px solid #e4ecfb;
       }
 
       .point-chip--gold {
-        background: linear-gradient(135deg, #fff9e6 0%, #ffefc2 100%);
-        border-color: #f3d997;
+        background:
+          radial-gradient(ellipse 80% 140% at 6% 50%, rgba(245, 130, 32, 0.34) 0%, rgba(18, 14, 22, 0) 72%),
+          linear-gradient(115deg, #211510 0%, #15121a 100%);
+        border-color: rgba(246, 189, 78, 0.45);
+        box-shadow: 0 8px 18px rgba(16, 12, 22, 0.16);
+      }
+
+      .point-chip--gold .point-chip__title {
+        color: #fff9ed;
       }
 
       .point-chip__icon {
         width: 38px;
         height: 38px;
+        border-radius: 11px;
         display: grid;
         place-items: center;
         flex-shrink: 0;
+        border: 1px solid transparent;
       }
 
-      .point-chip__art {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
+      .point-chip__icon svg {
+        width: 20px;
+        height: 20px;
         display: block;
-        filter: drop-shadow(0 3px 6px rgba(24, 44, 92, 0.14));
+      }
+
+      .point-chip__icon--blue {
+        background: linear-gradient(145deg, #edf3ff 0%, #dce8ff 100%);
+        border-color: rgba(38, 81, 181, 0.16);
+        color: var(--accent-blue);
+      }
+
+      .point-chip__icon--violet {
+        background: linear-gradient(145deg, #f2eeff 0%, #e4dcff 100%);
+        border-color: rgba(99, 83, 183, 0.18);
+        color: var(--accent-violet);
+      }
+
+      .point-chip__icon--berry {
+        background: linear-gradient(145deg, #fff0f2 0%, #ffdce1 100%);
+        border-color: rgba(204, 56, 70, 0.18);
+        color: var(--accent-berry);
+      }
+
+      .point-chip__icon--orange {
+        background: linear-gradient(145deg, #fff3e6 0%, #ffe2c2 100%);
+        border-color: rgba(217, 107, 20, 0.2);
+        color: #c85a08;
+      }
+
+      .point-chip__icon--star {
+        background: linear-gradient(145deg, #ffe394 0%, #f09524 100%);
+        border-color: rgba(255, 240, 196, 0.5);
+        color: #241103;
+        box-shadow: 0 4px 12px rgba(245, 130, 32, 0.34);
       }
 
       .point-chip__title {
@@ -2514,13 +2635,8 @@
         }
 
         .bento-tile--prize {
-          padding: 14px 16px;
-          gap: 10px;
-        }
-
-        .chibi-prop-img {
-          width: 58px;
-          height: 58px;
+          padding: 14px 18px;
+          gap: 12px;
         }
 
         .sched-row {
@@ -3405,26 +3521,27 @@
       .prize-tile__right {
         display: flex;
         align-items: center;
-        gap: 10px;
+        padding-left: 18px;
+        border-left: 1.5px dashed rgba(246, 189, 78, 0.34);
         flex-shrink: 0;
       }
 
       .prize-cta-pill {
         display: inline-flex;
         align-items: center;
-        gap: 4px;
-        padding: 6px 13px;
+        gap: 5px;
+        padding: 9px 16px;
         border-radius: var(--radius-pill);
-        background: linear-gradient(135deg, #6858f0 0%, #c84ee0 100%);
-        color: #ffffff;
+        background: linear-gradient(135deg, #ffe394 0%, #f59b2a 100%);
+        color: #1e0f04;
         font-family: var(--font-heading);
-        font-size: 0.76rem;
+        font-size: 0.82rem;
         font-weight: 700;
         white-space: nowrap;
         box-shadow:
-          0 3px 0 #4732a8,
-          0 8px 16px rgba(104, 88, 240, 0.28);
-        transition: transform 160ms var(--ease-out);
+          0 3px 0 #b35c0a,
+          0 8px 18px rgba(245, 130, 32, 0.32);
+        transition: transform 160ms var(--ease-out), filter 160ms ease;
       }
 
       .point-chip--interactive {
@@ -3461,30 +3578,38 @@
         display: inline-flex;
         align-items: center;
         gap: 3px;
-        padding: 2px 9px;
+        padding: 2px 10px;
         border-radius: var(--radius-pill);
-        background: linear-gradient(135deg, #6858f0 0%, #c84ee0 100%);
-        color: #ffffff;
+        background: linear-gradient(135deg, #ffe394 0%, #f59b2a 100%);
+        color: #1e0f04;
         font-family: var(--font-heading);
-        font-size: 0.68rem;
+        font-size: 0.7rem;
         font-weight: 700;
-        line-height: 1.35;
+        line-height: 1.4;
       }
 
       @media (hover: hover) and (pointer: fine) {
         .bento-tile--interactive:hover {
           transform: translate3d(0, -2px, 0);
-          box-shadow: 0 12px 24px rgba(196, 134, 24, 0.2);
+          border-color: rgba(255, 212, 118, 0.72);
+          box-shadow:
+            0 16px 32px rgba(14, 10, 22, 0.34),
+            0 0 24px rgba(245, 130, 32, 0.2);
+        }
+
+        .bento-tile--interactive:hover .prize-mini-pass {
+          transform: rotate(-1deg) translate3d(0, -2px, 0);
         }
 
         .bento-tile--interactive:hover .prize-cta-pill {
           transform: translate3d(2px, 0, 0);
+          filter: brightness(1.04);
         }
 
         .point-chip--interactive:hover {
           transform: translate3d(0, -1px, 0);
-          border-color: #d9a84e;
-          box-shadow: 0 8px 18px rgba(196, 134, 24, 0.16);
+          border-color: rgba(255, 212, 118, 0.75);
+          box-shadow: 0 10px 22px rgba(16, 12, 22, 0.24);
         }
       }
 
@@ -4314,27 +4439,45 @@
 
       @media (max-width: 760px) {
         .bento-tile--prize {
-          padding: 11px 14px;
-          gap: 10px;
+          padding: 10px 12px;
+          gap: 9px;
+        }
+
+        .prize-mini-pass {
+          width: 36px;
+          height: 46px;
+          border-radius: 8px;
+        }
+
+        .prize-mini-pass__logo {
+          width: 20px;
+          height: 20px;
+        }
+
+        .prize-mini-pass__stub {
+          height: 10px;
+        }
+
+        .bento-tile--prize .bento-kicker--gold {
+          font-size: 0.65rem;
+          padding: 1px 7px 1px 5px;
         }
 
         .bento-tile--prize .bento-title {
-          font-size: 0.86rem;
-          line-height: 1.32;
+          font-size: 0.82rem;
+          line-height: 1.25;
         }
 
-        .bento-tile--prize .chibi-prop-img {
-          width: 44px;
-          height: 44px;
+        .prize-tile__sub {
+          display: none;
         }
 
         .prize-tile__right {
-          flex-direction: column-reverse;
-          gap: 5px;
+          padding-left: 9px;
         }
 
         .prize-cta-pill {
-          padding: 4px 10px;
+          padding: 6px 10px;
           font-size: 0.68rem;
         }
 
@@ -5204,6 +5347,22 @@
         const ICONS = {
           volume:
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
+          star4:
+            '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2c.8 5.2 4.6 9 9.8 9.8-5.2.8-9 4.6-9.8 9.8-.8-5.2-4.6-9-9.8-9.8 5.2-.8 9-4.6 9.8-9.8Z"/></svg>',
+          chipAi:
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 3.5c.8 4 3 6.2 7 7-4 .8-6.2 3-7 7-.8-4-3-6.2-7-7 4-.8 6.2-3 7-7Z" fill="currentColor" fill-opacity="0.16"/><path d="M18.5 14.5c.4 1.8 1.2 2.6 3 3-1.8.4-2.6 1.2-3 3-.4-1.8-1.2-2.6-3-3 1.8-.4 2.6-1.2 3-3Z" fill="currentColor" stroke="none"/></svg>',
+          chipMedia:
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3.5" fill="currentColor" fill-opacity="0.14"/><path d="M10.2 9.4 15.2 12l-5 2.6V9.4Z" fill="currentColor" stroke="none"/></svg>',
+          chipPortfolio:
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5A2.5 2.5 0 0 1 6 5h3.6l1.9 2.2H18a2.5 2.5 0 0 1 2.5 2.5v7A2.5 2.5 0 0 1 18 19.2H6a2.5 2.5 0 0 1-2.5-2.5v-9.2Z" fill="currentColor" fill-opacity="0.14"/><path d="M12 10.6c.4 1.6 1.2 2.4 2.8 2.8-1.6.4-2.4 1.2-2.8 2.8-.4-1.6-1.2-2.4-2.8-2.8 1.6-.4 2.4-1.2 2.8-2.8Z" fill="currentColor" stroke="none"/></svg>',
+          chipStarTicket:
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v2.3a2.2 2.2 0 0 0 0 4.4v2.3A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5v-2.3a2.2 2.2 0 0 0 0-4.4V7.5Z" fill="currentColor" fill-opacity="0.14"/><path d="M12 8.4c.4 2 1.6 3.2 3.6 3.6-2 .4-3.2 1.6-3.6 3.6-.4-2-1.6-3.2-3.6-3.6 2-.4 3.2-1.6 3.6-3.6Z" fill="currentColor" stroke="none"/></svg>',
+          chipGame:
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.8 8h10.4a4 4 0 0 1 3.9 4.8l-.6 3a2.8 2.8 0 0 1-4.8 1.3l-1.5-1.6H9.8l-1.5 1.6a2.8 2.8 0 0 1-4.8-1.3l-.6-3A4 4 0 0 1 6.8 8Z" fill="currentColor" fill-opacity="0.14"/><path d="M8.5 11.2v2.6M7.2 12.5h2.6"/><circle cx="15.4" cy="11.6" r="0.9" fill="currentColor" stroke="none"/><circle cx="17.2" cy="13.4" r="0.9" fill="currentColor" stroke="none"/></svg>',
+          chipFriends:
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="3" fill="currentColor" fill-opacity="0.16"/><path d="M3.8 18.5a5.2 5.2 0 0 1 10.4 0"/><circle cx="16.4" cy="10" r="2.3" fill="currentColor" fill-opacity="0.14"/><path d="M15.8 18.5h4.4a3.6 3.6 0 0 0-3.8-3.6c-.9 0-1.7.3-2.3.8"/></svg>',
+          chipLaptop:
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="5.5" width="15" height="10.5" rx="2.2" fill="currentColor" fill-opacity="0.14"/><path d="M2.5 18.5h19"/><path d="M9.5 10.8h5"/></svg>',
         };
 
         const SNOW_RIMS = {
@@ -5264,15 +5423,23 @@
             '</article>' +
             '</div>' +
             '<button type="button" class="bento-tile bento-tile--prize bento-tile--interactive" data-open-star-ticket>' +
-            '<div>' +
-            '<span class="bento-kicker bento-kicker--gold">ภารกิจพิเศษ วันปีใหม่</span>' +
+            '<span class="prize-mini-pass" aria-hidden="true">' +
+            '<span class="prize-mini-pass__inner">' +
+            '<img class="prize-mini-pass__logo" src="img/logo.png?v=14" alt="" width="28" height="28" />' +
+            '<span class="prize-mini-pass__stub"></span>' +
+            '</span>' +
+            '</span>' +
+            '<div class="prize-tile__copy">' +
+            '<span class="bento-kicker bento-kicker--gold">' +
+            ICONS.star4 +
+            '<span>ภารกิจพิเศษ วันปีใหม่</span></span>' +
             '<h4 class="bento-title">' +
             escapeHtml(COURSE.starMission) +
             '</h4>' +
+            '<span class="prize-tile__sub">กดเพื่อเปิดดูบัตรสอยดาว 3 มิติ และคัดลอกลิงก์ชวนเพื่อน</span>' +
             '</div>' +
             '<div class="prize-tile__right">' +
             '<span class="prize-cta-pill">ดูบัตรสอยดาว →</span>' +
-            '<img class="chibi-prop-img" src="img/art-gift.webp" alt="" aria-hidden="true" />' +
             '</div>' +
             '</button>' +
             '</div>'
@@ -5346,19 +5513,27 @@
             '</div>' +
             '<div class="benefits-list">' +
             '<div class="point-chip">' +
-            '<span class="point-chip__icon" aria-hidden="true"><img class="point-chip__art" src="img/chip-ai.webp" alt="" width="38" height="38" /></span>' +
+            '<span class="point-chip__icon point-chip__icon--blue" aria-hidden="true">' +
+            ICONS.chipAi +
+            '</span>' +
             '<span class="point-chip__title">พื้นฐานการใช้ AI ตั้งแต่เริ่มต้น</span>' +
             '</div>' +
             '<div class="point-chip">' +
-            '<span class="point-chip__icon" aria-hidden="true"><img class="point-chip__art" src="img/chip-media.webp" alt="" width="38" height="38" /></span>' +
+            '<span class="point-chip__icon point-chip__icon--violet" aria-hidden="true">' +
+            ICONS.chipMedia +
+            '</span>' +
             '<span class="point-chip__title">วิธีใช้ AI สร้างสื่อเหมือนในโซเชียล</span>' +
             '</div>' +
             '<div class="point-chip">' +
-            '<span class="point-chip__icon" aria-hidden="true"><img class="point-chip__art" src="img/chip-portfolio.webp" alt="" width="38" height="38" /></span>' +
+            '<span class="point-chip__icon point-chip__icon--berry" aria-hidden="true">' +
+            ICONS.chipPortfolio +
+            '</span>' +
             '<span class="point-chip__title">ได้ผลงานจริง นำไปใส่พอร์ตได้</span>' +
             '</div>' +
             '<button type="button" class="point-chip point-chip--gold point-chip--interactive" data-open-star-ticket>' +
-            '<span class="point-chip__icon" aria-hidden="true"><img class="point-chip__art" src="img/icon-benefits.webp" alt="" width="38" height="38" /></span>' +
+            '<span class="point-chip__icon point-chip__icon--star" aria-hidden="true">' +
+            ICONS.chipStarTicket +
+            '</span>' +
             '<span class="point-chip__body">' +
             '<span class="point-chip__title">' +
             escapeHtml(COURSE.starMission) +
@@ -5383,15 +5558,21 @@
             '</div>' +
             '<div class="vibe-highlights">' +
             '<div class="point-chip">' +
-            '<span class="point-chip__icon" aria-hidden="true"><img class="point-chip__art" src="img/chip-game.webp" alt="" width="38" height="38" /></span>' +
+            '<span class="point-chip__icon point-chip__icon--blue" aria-hidden="true">' +
+            ICONS.chipGame +
+            '</span>' +
             '<span class="point-chip__title">เรียนสนุกผ่านเกม พี่ๆ ใจดี จับมือทำ</span>' +
             '</div>' +
             '<div class="point-chip">' +
-            '<span class="point-chip__icon" aria-hidden="true"><img class="point-chip__art" src="img/chip-friends.webp" alt="" width="38" height="38" /></span>' +
+            '<span class="point-chip__icon point-chip__icon--violet" aria-hidden="true">' +
+            ICONS.chipFriends +
+            '</span>' +
             '<span class="point-chip__title">สภาพแวดล้อมดี เรียนไปพร้อมเพื่อน</span>' +
             '</div>' +
             '<div class="point-chip">' +
-            '<span class="point-chip__icon" aria-hidden="true"><img class="point-chip__art" src="img/chip-laptop.webp" alt="" width="38" height="38" /></span>' +
+            '<span class="point-chip__icon point-chip__icon--orange" aria-hidden="true">' +
+            ICONS.chipLaptop +
+            '</span>' +
             '<span class="point-chip__title">เรียนออนไลน์ผ่าน Discord งานเดี่ยว</span>' +
             '</div>' +
             '</div>' +

@@ -34,9 +34,11 @@
     <meta name="theme-color" content="#CBE0FF" />
     <link rel="icon" type="image/png" href="img/favicon.png?v=14" />
 
-    <!-- Typography -->
+    <!-- Typography & Resource Hints -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
+    <link rel="preload" as="image" href="img/title-aikickoff.webp" fetchpriority="high" />
     <link
       href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@500;600;700&display=swap"
       rel="stylesheet"
@@ -49,7 +51,7 @@
 
     <style>
       /* ======================================================================
-         AI Kickoff — Official Hamster Hub Holiday Landing Page (v38)
+         AI Kickoff — Official Hamster Hub Holiday Landing Page (v39)
          - Star Pass card rendered in real-time WebGL (Three.js + GSAP, lazy CDN):
            metal slab, iridescent face, custom soidao & friends sprites, 3D logo coin,
            Hamster Hub orange matte-grain backdrop, bloom, spark burst; CSS 3D fallback
@@ -2761,7 +2763,8 @@
         .scene-glow,
         .btn-cta::after,
         .schedule-bauble-img,
-        .chibi-prop-img {
+        .bento-tile--prize::after,
+        .prize-mini-pass {
           animation-play-state: paused;
         }
 
@@ -4633,7 +4636,7 @@
             </svg>
           </p>
           <h1 class="m-title">
-            <img src="img/title-aikickoff.webp" alt="AI Kickoff" width="920" height="268" />
+            <img src="img/title-aikickoff.webp" alt="AI Kickoff" width="920" height="259" fetchpriority="high" decoding="async" />
           </h1>
           <p class="m-tagline" data-course="coreMessageMain"></p>
         </div>
@@ -4998,6 +5001,8 @@
           <img
             class="title-artwork"
             src="img/title-aikickoff.webp"
+            fetchpriority="high"
+            decoding="async"
             alt="AI Kickoff"
             width="920"
             height="268"
@@ -5469,21 +5474,21 @@
             '<div class="overview-steps">' +
             '<article class="step-card step-card--blue">' +
             '<div class="step-card__media">' +
-            '<img class="step-card__img" src="img/step-image.webp" alt="สร้างรูปภาพด้วย AI" width="640" height="480" />' +
+            '<img class="step-card__img" src="img/step-image.webp" alt="สร้างรูปภาพด้วย AI" width="640" height="480" loading="lazy" decoding="async" />' +
             '<span class="step-card__num" aria-hidden="true">1</span>' +
             '</div>' +
             '<div class="step-card__foot"><h4 class="step-card__title">สร้างรูปภาพด้วย AI</h4></div>' +
             '</article>' +
             '<article class="step-card step-card--violet">' +
             '<div class="step-card__media">' +
-            '<img class="step-card__img" src="img/step-audio.webp" alt="สร้างเสียงและพากย์เสียง" width="640" height="480" />' +
+            '<img class="step-card__img" src="img/step-audio.webp" alt="สร้างเสียงและพากย์เสียง" width="640" height="480" loading="lazy" decoding="async" />' +
             '<span class="step-card__num" aria-hidden="true">2</span>' +
             '</div>' +
             '<div class="step-card__foot"><h4 class="step-card__title">สร้างเสียงและพากย์เสียง</h4></div>' +
             '</article>' +
             '<article class="step-card step-card--berry">' +
             '<div class="step-card__media">' +
-            '<img class="step-card__img" src="img/step-story.webp" alt="ได้นิทานของตัวเอง 1 เรื่อง" width="640" height="480" />' +
+            '<img class="step-card__img" src="img/step-story.webp" alt="ได้นิทานของตัวเอง 1 เรื่อง" width="640" height="480" loading="lazy" decoding="async" />' +
             '<span class="step-card__num" aria-hidden="true">3</span>' +
             '</div>' +
             '<div class="step-card__foot"><h4 class="step-card__title">ได้นิทานของตัวเอง 1 เรื่อง</h4></div>' +
@@ -5542,7 +5547,7 @@
             escapeHtml(COURSE.time) +
             ')</span>' +
             '</div>' +
-            '<img class="schedule-bauble-img" src="img/art-bauble.webp" alt="" aria-hidden="true" />' +
+            '<img class="schedule-bauble-img" src="img/art-bauble.webp" alt="" width="64" height="64" loading="lazy" decoding="async" aria-hidden="true" />' +
             '</div>' +
             '<div class="schedule-list">' +
             rows +
@@ -6459,9 +6464,9 @@
           }
 
           function resize() {
-            const dpr = Math.min(window.devicePixelRatio || 1, 2);
             width = window.innerWidth;
             height = window.innerHeight;
+            const dpr = Math.min(window.devicePixelRatio || 1, width < 640 ? 1.5 : 2);
 
             [backCanvas, frontCanvas].forEach((c) => {
               c.width = Math.floor(width * dpr);
@@ -6507,17 +6512,26 @@
           }
 
           function render(now) {
-            if (!document.hidden) {
+            // Skip dual-canvas snow painting while full-screen opaque Star Pass modal covers the viewport
+            if (!document.hidden && (!starModal || starModal.hidden)) {
               const dt = lastTime ? Math.min(2.4, Math.max(0.25, (now - lastTime) / 16.667)) : 1;
               lastTime = now;
               drawPlane(bCtx, backFlakes, dt);
               drawPlane(fCtx, frontFlakes, dt);
+            } else {
+              lastTime = 0;
             }
             rafId = requestAnimationFrame(render);
           }
 
+          let snowResizeTimer = 0;
+          function onSnowResize() {
+            window.clearTimeout(snowResizeTimer);
+            snowResizeTimer = window.setTimeout(resize, 120);
+          }
+
           resize();
-          window.addEventListener('resize', resize, { passive: true });
+          window.addEventListener('resize', onSnowResize, { passive: true });
           rafId = requestAnimationFrame(render);
 
           document.addEventListener('visibilitychange', () => {
@@ -6654,7 +6668,11 @@
           });
 
           function stepPhysics(now) {
-            if (!document.hidden && window.innerWidth > 960) {
+            if (document.hidden || window.innerWidth <= 960) {
+              rafId = 0;
+              return;
+            }
+            if (!starModal || starModal.hidden) {
               const dt = lastFrame ? Math.min(0.033, Math.max(0.004, (now - lastFrame) / 1000)) : 0.016;
               lastFrame = now;
               const t = now * 0.001;
@@ -6685,9 +6703,18 @@
             rafId = requestAnimationFrame(stepPhysics);
           }
 
-          if (!prefersReduced) {
-            rafId = requestAnimationFrame(stepPhysics);
+          function syncPhysicsLoop() {
+            const shouldRun = !prefersReduced && !document.hidden && window.innerWidth > 960;
+            if (shouldRun && !rafId) {
+              lastFrame = 0;
+              rafId = requestAnimationFrame(stepPhysics);
+            } else if (!shouldRun && rafId) {
+              cancelAnimationFrame(rafId);
+              rafId = 0;
+            }
           }
+
+          syncPhysicsLoop();
 
           function triggerWave() {
             if (document.hidden || !detailSheet.hidden || isInteracting) return;
@@ -6717,18 +6744,17 @@
             });
           }
 
-          window.addEventListener('resize', clearWave, { passive: true });
-          document.addEventListener('visibilitychange', () => {
-            if (document.hidden) {
+          window.addEventListener(
+            'resize',
+            () => {
               clearWave();
-              if (rafId) {
-                cancelAnimationFrame(rafId);
-                rafId = 0;
-              }
-            } else if (!prefersReduced && !rafId) {
-              lastFrame = 0;
-              rafId = requestAnimationFrame(stepPhysics);
-            }
+              syncPhysicsLoop();
+            },
+            { passive: true }
+          );
+          document.addEventListener('visibilitychange', () => {
+            if (document.hidden) clearWave();
+            syncPhysicsLoop();
           });
 
           window.setTimeout(() => {
@@ -7313,7 +7339,7 @@
         renderer.outputColorSpace = THREE.SRGBColorSpace;
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
         renderer.toneMappingExposure = 1.05;
-        const maxAniso = renderer.capabilities.getMaxAnisotropy();
+        const maxAniso = Math.min(renderer.capabilities.getMaxAnisotropy(), 4);
 
         const canvasTex = (cv) => {
           const t = new THREE.CanvasTexture(cv);
@@ -7581,7 +7607,8 @@
           const h = window.innerHeight;
           renderer.setSize(w, h, false);
           composer.setSize(w, h);
-          bloom.resolution.set(Math.round(w / 2), Math.round(h / 2));
+          const bloomDiv = SMALL_SCREEN ? 3 : 2;
+          bloom.resolution.set(Math.round(w / bloomDiv), Math.round(h / bloomDiv));
           camera.aspect = w / h;
           const rect = anchor.getBoundingClientRect();
           const cardPx = rect.height > 40 ? rect.height : h * 0.5;
